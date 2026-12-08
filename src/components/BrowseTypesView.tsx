@@ -89,7 +89,7 @@ export function BrowseTypesView({ lang, activeCode, onSelectType }: BrowseTypesV
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#A8A298] hover:text-[#F3EFE6] cursor-pointer"
+              className="absolute right-0 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-[#A8A298] hover:text-[#F3EFE6] cursor-pointer"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -101,13 +101,13 @@ export function BrowseTypesView({ lang, activeCode, onSelectType }: BrowseTypesV
         <div
           role="group"
           aria-label="Type group filter"
-          className="inline-flex flex-wrap items-center border border-[#F3EFE6]/14 rounded-md bg-[#191714]/85 p-1 gap-1"
+          className="inline-flex flex-wrap items-center w-full sm:w-auto border border-[#F3EFE6]/14 rounded-md bg-[#191714]/85 p-1 gap-1"
         >
           <button
             type="button"
             aria-pressed={groupFilter === 'ALL'}
             onClick={() => setGroupFilter('ALL')}
-            className={`min-h-[36px] px-3 py-1.5 text-xs font-medium tracking-wider uppercase whitespace-nowrap cursor-pointer rounded-[5px] transition-colors duration-150 ${
+            className={`min-h-[40px] sm:min-h-[36px] px-3 py-1.5 text-xs font-medium tracking-wider uppercase whitespace-nowrap cursor-pointer rounded-[5px] transition-colors duration-150 ${
               groupFilter === 'ALL'
                 ? 'bg-[#D99B43] text-[#12110F] font-semibold'
                 : 'text-[#A8A298] hover:text-[#F3EFE6]'
@@ -121,7 +121,7 @@ export function BrowseTypesView({ lang, activeCode, onSelectType }: BrowseTypesV
               type="button"
               aria-pressed={groupFilter === group.id}
               onClick={() => setGroupFilter(group.id)}
-              className={`min-h-[36px] px-3 py-1.5 text-xs font-medium tracking-wider uppercase whitespace-nowrap cursor-pointer rounded-[5px] transition-colors duration-150 ${
+              className={`min-h-[40px] sm:min-h-[36px] min-w-[46px] px-3 py-1.5 text-xs font-medium tracking-wider uppercase whitespace-nowrap cursor-pointer rounded-[5px] transition-colors duration-150 ${
                 groupFilter === group.id
                   ? 'bg-[#D99B43] text-[#12110F] font-semibold'
                   : 'text-[#A8A298] hover:text-[#F3EFE6]'
@@ -133,12 +133,12 @@ export function BrowseTypesView({ lang, activeCode, onSelectType }: BrowseTypesV
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#A8A298]">
-          <span className="mr-1">{copy.browse.filterByFn}</span>
+          <span className="w-full sm:w-auto mr-1">{copy.browse.filterByFn}</span>
           <button
             type="button"
             aria-pressed={fnFilter === 'ALL'}
             onClick={() => setFnFilter('ALL')}
-            className={`min-h-[32px] px-2.5 py-1 border rounded-md whitespace-nowrap cursor-pointer transition-colors duration-150 ${
+            className={`min-h-[38px] px-3 py-1 border rounded-md whitespace-nowrap cursor-pointer transition-colors duration-150 ${
               fnFilter === 'ALL'
                 ? 'border-[#D99B43] text-[#D99B43] bg-[#D99B43]/10'
                 : 'border-[#F3EFE6]/12 text-[#A8A298] hover:text-[#F3EFE6]'
@@ -153,7 +153,7 @@ export function BrowseTypesView({ lang, activeCode, onSelectType }: BrowseTypesV
               aria-pressed={fnFilter === fn}
               onClick={() => setFnFilter(fn)}
               title={FUNCTIONS[fn].name[lang]}
-              className={`min-h-[32px] px-2.5 py-1 border rounded-md whitespace-nowrap cursor-pointer transition-colors duration-150 ${
+              className={`min-h-[38px] min-w-[44px] px-2.5 py-1 border rounded-md whitespace-nowrap cursor-pointer transition-colors duration-150 ${
                 fnFilter === fn
                   ? 'border-[#D99B43] text-[#D99B43] bg-[#D99B43]/10'
                   : 'border-[#F3EFE6]/12 text-[#A8A298] hover:text-[#F3EFE6]'

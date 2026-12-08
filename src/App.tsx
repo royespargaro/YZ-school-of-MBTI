@@ -40,7 +40,7 @@ export default function App() {
   const [stepIndex, setStepIndex] = useState<number>(0);
   const [selectedType, setSelectedType] = useState<MbtiCode>(initialRoute.typeCode);
   const [compareA, setCompareA] = useState<MbtiCode>('ENTJ');
-  const [compareB, setCompareB] = useState<MbtiCode>('ESTJ');
+  const [compareB, setCompareB] = useState<MbtiCode>('INTP');
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -156,7 +156,7 @@ export default function App() {
       <div className="relative min-h-screen bg-[#12110F] text-[#F3EFE6] overflow-x-hidden">
         <EngravedPlate lang={lang} prominent={screen === 'home'} />
 
-        <main className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-2 pb-0">
+        <main className="relative z-10 max-w-3xl lg:max-w-4xl mx-auto px-4 sm:px-6 pt-2 pb-20 md:pb-0">
           <TopNav
             lang={lang}
             screen={screen}

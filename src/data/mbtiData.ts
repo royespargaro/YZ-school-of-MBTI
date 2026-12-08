@@ -62,32 +62,255 @@ export const TEMPERAMENTS: {
 ];
 
 export const COMPAT_ORDER: MbtiCode[] = [
-  'ENFJ', 'ENFP', 'ENTJ', 'ENTP', 'ESFJ', 'ESFP', 'ESTJ', 'ESTP',
-  'INFJ', 'INFP', 'INTJ', 'INTP', 'ISFJ', 'ISFP', 'ISTJ', 'ISTP',
+  'ENFJ', 'ENFP', 'ENTJ', 'ENTP',
+  'ESFJ', 'ESFP', 'ESTJ', 'ESTP',
+  'INFJ', 'INFP', 'INTJ', 'INTP',
+  'ISFJ', 'ISFP', 'ISTJ', 'ISTP',
 ];
 
 export const COMPAT_MATRIX: readonly (readonly number[])[] = [
-  [86,91,42,73,64,80,22,41,74,73,16,35,30,40,18,9],
-  [91,97,37,85,42,93,27,76,51,73,13,36,11,49,4,14],
-  [42,37,91,81,53,51,87,74,25,13,46,47,29,6,66,41],
-  [73,85,81,94,32,87,70,92,11,35,22,51,5,14,11,35],
-  [64,42,53,32,94,40,77,37,74,17,32,5,79,57,71,19],
-  [80,93,51,87,40,70,39,75,43,58,22,39,12,58,8,26],
-  [22,27,87,70,77,39,96,78,14,3,33,22,48,22,79,55],
-  [41,76,74,92,37,75,78,95,5,24,17,39,12,43,20,62],
-  [74,51,25,11,74,43,14,5,95,85,65,50,85,58,53,23],
-  [73,73,13,35,17,58,3,24,85,97,70,84,46,78,21,49],
-  [16,13,46,22,32,22,33,17,65,70,86,89,79,45,85,78],
-  [35,36,47,51,5,39,22,39,50,84,89,96,38,43,51,81],
-  [30,11,29,5,79,12,48,12,85,46,79,38,95,76,93,62],
-  [40,49,6,14,57,58,22,43,58,78,45,43,76,97,47,76],
-  [18,4,66,11,71,8,79,20,53,21,85,51,93,47,96,78],
-  [9,14,41,35,19,26,55,62,23,49,78,81,62,76,78,96],
+  [76,88,76,76,82,76,82,64,70,94,76,76,76,82,82,64],
+  [88,76,76,82,76,76,64,82,94,70,82,76,76,76,64,82],
+  [76,76,76,88,82,64,82,76,76,76,70,94,82,64,76,82],
+  [76,82,88,76,64,82,76,76,82,76,94,70,64,82,76,76],
+  [82,76,82,64,76,88,76,76,76,82,82,64,70,94,76,76],
+  [76,76,64,82,88,76,76,82,76,76,64,82,94,70,82,76],
+  [82,64,82,76,76,76,76,88,82,64,76,82,76,76,70,94],
+  [64,82,76,76,76,82,88,76,64,82,76,76,82,76,94,70],
+
+  [70,94,76,82,76,76,82,64,76,88,82,76,76,76,82,64],
+  [94,70,76,76,82,76,64,82,88,76,76,82,76,82,64,82],
+  [76,82,70,94,82,64,76,76,82,76,76,88,82,64,76,76],
+  [76,76,94,70,64,82,76,82,76,82,88,76,64,82,76,82],
+  [76,76,82,64,70,94,82,76,76,76,82,64,76,88,82,76],
+  [82,76,64,82,94,70,76,76,76,82,64,82,88,76,76,76],
+  [82,64,76,76,76,82,70,94,82,64,76,76,82,76,76,88],
+  [64,82,82,76,76,76,94,70,64,82,76,82,76,76,88,76],
+];
+
+export interface CompatibilityLevel {
+  min: number;
+  max: number;
+  label: { id: string; en: string };
+  description: { id: string; en: string };
+}
+
+export const COMPATIBILITY_LEVELS: readonly CompatibilityLevel[] = [
+  {
+    min: 90,
+    max: 100,
+    label: { id: 'Istimewa', en: 'Exceptional' },
+    description: {
+      id: 'Arsitektur kognitif yang saling melengkapi dengan kuat.',
+      en: 'Strong complementary cognitive architecture.',
+    },
+  },
+  {
+    min: 85,
+    max: 89,
+    label: { id: 'Tinggi', en: 'High' },
+    description: {
+      id: 'Keselarasan kuat dengan perbedaan yang mudah dikelola.',
+      en: 'Strong alignment with manageable differences.',
+    },
+  },
+  {
+    min: 80,
+    max: 84,
+    label: { id: 'Kuat', en: 'Strong' },
+    description: {
+      id: 'Keseimbangan yang baik antara fungsi bersama dan fungsi pelengkap.',
+      en: 'Good balance of shared and complementary functions.',
+    },
+  },
+  {
+    min: 75,
+    max: 79,
+    label: { id: 'Sedang', en: 'Moderate' },
+    description: {
+      id: 'Dinamika kognitif yang akrab dengan kekuatan yang berpotensi tumpang tindih.',
+      en: 'Familiar cognitive dynamics with potentially redundant strengths.',
+    },
+  },
+  {
+    min: 65,
+    max: 74,
+    label: { id: 'Perkembangan', en: 'Developmental' },
+    description: {
+      id: 'Membutuhkan pemahaman bersama dan penyesuaian yang lebih besar.',
+      en: 'Requires greater mutual understanding and adjustment.',
+    },
+  },
+  {
+    min: 0,
+    max: 64,
+    label: { id: 'Menantang', en: 'Challenging' },
+    description: {
+      id: 'Potensi gesekan kognitif yang lebih besar.',
+      en: 'Greater potential for cognitive friction.',
+    },
+  },
+];
+
+export interface SpecialPairing {
+  pair: readonly [MbtiCode, MbtiCode];
+  score: number;
+  relationship: { id: string; en: string };
+  reason: string;
+}
+
+export const SPECIAL_PAIRINGS: readonly SpecialPairing[] = [
+  {
+    pair: ['ENFP', 'INFJ'],
+    score: 94,
+    relationship: { id: 'Pasangan Cermin', en: 'Mirror Pair' },
+    reason: 'Ne-Ni, Fi-Fe, Te-Ti, Si-Se.',
+  },
+  {
+    pair: ['ENFJ', 'INFP'],
+    score: 94,
+    relationship: { id: 'Pasangan Cermin', en: 'Mirror Pair' },
+    reason: 'Fe-Fi, Ni-Ne, Se-Si, Ti-Te.',
+  },
+  {
+    pair: ['ENTJ', 'INTP'],
+    score: 94,
+    relationship: { id: 'Pasangan Cermin', en: 'Mirror Pair' },
+    reason: 'Te-Ti, Ni-Ne, Se-Si, Fi-Fe.',
+  },
+  {
+    pair: ['ENTP', 'INTJ'],
+    score: 94,
+    relationship: { id: 'Pasangan Cermin', en: 'Mirror Pair' },
+    reason: 'Ne-Ni, Ti-Te, Fe-Fi, Si-Se.',
+  },
+  {
+    pair: ['ESFJ', 'ISFP'],
+    score: 94,
+    relationship: { id: 'Pasangan Cermin', en: 'Mirror Pair' },
+    reason: 'Fe-Fi, Si-Se, Ne-Ni, Ti-Te.',
+  },
+  {
+    pair: ['ESFP', 'ISFJ'],
+    score: 94,
+    relationship: { id: 'Pasangan Cermin', en: 'Mirror Pair' },
+    reason: 'Se-Si, Fi-Fe, Te-Ti, Ni-Ne.',
+  },
+  {
+    pair: ['ESTJ', 'ISTP'],
+    score: 94,
+    relationship: { id: 'Pasangan Cermin', en: 'Mirror Pair' },
+    reason: 'Te-Ti, Si-Se, Ne-Ni, Fi-Fe.',
+  },
+  {
+    pair: ['ESTP', 'ISTJ'],
+    score: 94,
+    relationship: { id: 'Pasangan Cermin', en: 'Mirror Pair' },
+    reason: 'Se-Si, Ti-Te, Fe-Fi, Ni-Ne.',
+  },
+];
+
+export const COMPATIBILITY_DIMENSIONS = [
+  {
+    key: 'similarity',
+    weight: '25%',
+    name: { id: 'Kesamaan Kognitif', en: 'Cognitive Similarity' },
+    description: {
+      id: 'Mengukur kesamaan fungsi kognitif, orientasi, dan prioritas psikologis.',
+      en: 'Measures shared cognitive functions, orientations, and psychological priorities.',
+    },
+    interpretation: {
+      id: 'Kesamaan yang lebih tinggi menunjukkan keakraban dan potensi saling memahami yang lebih besar.',
+      en: 'Higher similarity indicates greater familiarity and potential mutual understanding.',
+    },
+  },
+  {
+    key: 'complementarity',
+    weight: '50%',
+    name: { id: 'Komplementaritas Kognitif', en: 'Cognitive Complementarity' },
+    description: {
+      id: 'Mengukur bagaimana orientasi fungsi yang berlawanan dan kekuatan kognitif yang berbeda saling menyeimbangkan.',
+      en: 'Measures how opposing function orientations and different cognitive strengths balance one another.',
+    },
+    interpretation: {
+      id: 'Komplementaritas yang lebih tinggi menunjukkan potensi perkembangan bersama dan keseimbangan psikologis yang lebih besar.',
+      en: 'Higher complementarity indicates greater potential for mutual development and psychological balance.',
+    },
+  },
+  {
+    key: 'friction',
+    weight: '25%',
+    name: { id: 'Gesekan Kognitif', en: 'Cognitive Friction' },
+    description: {
+      id: 'Mengukur potensi ketegangan akibat perbedaan hierarki kognitif, prioritas, dan kerentanan fungsi inferior.',
+      en: 'Measures potential tension arising from differences in cognitive hierarchy, priorities, and inferior-function vulnerabilities.',
+    },
+    interpretation: {
+      id: 'Gesekan yang lebih tinggi menunjukkan potensi salah paham dan kebutuhan penyesuaian yang lebih besar.',
+      en: 'Higher friction indicates greater potential for misunderstanding and adjustment.',
+    },
+  },
+] as const;
+
+export const SCORING_MODEL = {
+  version: '2.0',
+  modelName: 'YZ School MBTI Cognitive Compatibility',
+  formula: 'Overall = 60 + (0.16 * Similarity) + (0.34 * Complementarity) - (0.18 * Friction)',
+  note: {
+    id: 'Matriks kecocokan di atas berisi skor heuristik sementara. Bobot dimensi dan rumus di bawah mendefinisikan arsitektur penilaian lanjutan; nilai tiap dimensi perlu dikalibrasi sebelum mengklaim bahwa setiap skor matriks dihitung langsung oleh rumus.',
+    en: 'The compatibility matrix contains provisional heuristic scores. The dimension weights and formula define the intended future scoring architecture; individual dimension values must be calibrated before claiming that every matrix score is calculated by the formula.',
+  },
+} as const;
+
+export const DESIGN_PRINCIPLES: readonly { id: string; en: string }[] = [
+  {
+    id: 'Kesamaan menciptakan pengenalan dan saling pengertian.',
+    en: 'Similarity creates recognition and mutual understanding.',
+  },
+  {
+    id: 'Komplementaritas menciptakan keseimbangan dan perkembangan bersama.',
+    en: 'Complementarity creates balance and mutual development.',
+  },
+  {
+    id: 'Gesekan menentukan usaha yang diperlukan untuk menjaga pemahaman.',
+    en: 'Friction determines the effort required to maintain understanding.',
+  },
+  {
+    id: 'Susunan kognitif yang identik memberi keakraban tetapi bisa berbagi titik buta yang sama.',
+    en: 'Identical cognitive stacks can provide familiarity but may share blind spots.',
+  },
+  {
+    id: 'Tipe cermin menawarkan orientasi saling melengkapi di keempat keluarga fungsi kognitif.',
+    en: 'Mirror types offer complementary orientations across all four cognitive-function families.',
+  },
+  {
+    id: 'Fungsi dominan yang sama dapat memberi fondasi kuat meski fungsi lainnya berbeda.',
+    en: 'Shared dominant functions can provide a strong foundation even when the remaining functions differ.',
+  },
+  {
+    id: 'Tidak ada pasangan yang menjamin keberhasilan hubungan.',
+    en: 'No pairing guarantees relationship success.',
+  },
 ];
 
 export function getCompatibility(a: MbtiCode, b: MbtiCode): number {
   const row = COMPAT_MATRIX[COMPAT_ORDER.indexOf(a)];
   return row ? row[COMPAT_ORDER.indexOf(b)] ?? 0 : 0;
+}
+
+export function getCompatibilityLevel(score: number): CompatibilityLevel {
+  return (
+    COMPATIBILITY_LEVELS.find((lvl) => score >= lvl.min && score <= lvl.max) ??
+    COMPATIBILITY_LEVELS[COMPATIBILITY_LEVELS.length - 1]
+  );
+}
+
+export function getSpecialPairing(a: MbtiCode, b: MbtiCode): SpecialPairing | null {
+  return (
+    SPECIAL_PAIRINGS.find(
+      ({ pair }) => (pair[0] === a && pair[1] === b) || (pair[0] === b && pair[1] === a)
+    ) ?? null
+  );
 }
 
 export function getRankedMatches(
@@ -778,8 +1001,8 @@ export const UI_COPY = {
       axisPairsNote: 'Setiap fungsi selalu berpasangan dengan kutub lawannya dalam susunan kognitif seseorang.',
     },
     compatibility: {
-      title: 'Kecocokan Interaktif',
-      subtitle: 'Pilih pasangan tipe atau ketuk tipe mana saja di spektrum dan matriks 16×16 untuk melihat kecocokan, dinamika sumbu, dan irisan fungsi.',
+      title: 'Kecocokan Kognitif',
+      subtitle: 'Model kecocokan berbasis fungsi kognitif untuk menimbang kesamaan, komplementaritas, dan potensi gesekan antartipe.',
       modeStudio: 'Studio Pasangan',
       modeMatrix: 'Matriks 16×16',
       primaryType: 'Tipe Utama',
@@ -789,28 +1012,27 @@ export const UI_COPY = {
       sameType: 'Tipe sama',
       openProfile: 'Buka profil',
       filterAll: 'Semua',
-      filterHigh: 'Tinggi (75%+)',
-      filterBalanced: 'Sedang (40–74%)',
-      filterLow: 'Menantang (<40%)',
+      filterTop: 'Istimewa & Tinggi (85+)',
+      filterMid: 'Kuat & Sedang (75–84)',
+      filterDev: 'Perkembangan & Menantang (<75)',
       sortHigh: 'Tertinggi dulu',
       sortLow: 'Terendah dulu',
       sortGroup: 'Urut kode',
       sharedLetters: 'Kesamaan huruf',
       sharedFuncs: 'Fungsi bersama',
-      axisNotes: 'Dinamika sumbu pasangan ini',
+      mirrorBridges: 'Pasangan fungsi cermin',
+      axisNotes: 'Dinamika sumbu & susunan fungsi',
       same: 'Selaras',
       different: 'Berlawanan kutub',
-      spectrumTitle: 'Jelajahi Kecocokan dengan Semua Tipe',
+      spectrumTitle: 'Peringkat Kecocokan',
       spectrumHint: 'Ketuk baris untuk menguji pasangan di atas, atau buka profil lengkapnya.',
       matrixHint: 'Ketuk sel mana saja pada matriks 16×16 untuk membukanya di Studio Pasangan.',
-      tierHigh: 'Harmoni Kuat',
-      tierGood: 'Selaras & Saling Melengkapi',
-      tierModerate: 'Dinamika Seimbang',
-      tierLow: 'Kontras Tinggi',
+      mirrorPairsHeading: '8 Pasangan Cermin (94%)',
+      dimensionsHeading: 'Dimensi & Arsitektur Model',
+      levelsHeading: 'Tingkat Kecocokan',
+      principlesHeading: 'Prinsip Desain',
+      modelDetailsToggle: 'Metodologi & Prinsip Model',
       noMatches: 'Tidak ada tipe di rentang filter ini.',
-      sourceNotePrefix: 'Perkiraan kecocokan berdasarkan data',
-      sourceLicense: 'lisensi CC BY 4.0',
-      sourceDisclaimer: 'Ini perkiraan umum, bukan ramalan untuk hubungan tertentu.',
     },
   },
   en: {
@@ -901,8 +1123,8 @@ export const UI_COPY = {
       axisPairsNote: 'Each function always travels alongside its opposite pole inside a person’s cognitive stack.',
     },
     compatibility: {
-      title: 'Interactive Compatibility',
-      subtitle: 'Pick any pair or tap across the live spectrum and 16×16 matrix to explore estimated compatibility, axis contrasts, and shared functions.',
+      title: 'Cognitive Compatibility',
+      subtitle: 'A cognitive-function-based compatibility model measuring similarity, complementarity, and potential friction between MBTI types.',
       modeStudio: 'Pair Studio',
       modeMatrix: '16×16 Matrix',
       primaryType: 'Primary Type',
@@ -912,28 +1134,27 @@ export const UI_COPY = {
       sameType: 'Same type',
       openProfile: 'Open profile',
       filterAll: 'All',
-      filterHigh: 'High (75%+)',
-      filterBalanced: 'Balanced (40–74%)',
-      filterLow: 'Challenging (<40%)',
+      filterTop: 'Exceptional & High (85+)',
+      filterMid: 'Strong & Moderate (75–84)',
+      filterDev: 'Developmental & Challenging (<75)',
       sortHigh: 'Highest first',
       sortLow: 'Lowest first',
       sortGroup: 'A–Z code',
       sharedLetters: 'Shared letters',
       sharedFuncs: 'Shared functions',
-      axisNotes: 'Pair dichotomy dynamic',
+      mirrorBridges: 'Complementary pairs',
+      axisNotes: 'Pair dichotomy & cognitive stack dynamic',
       same: 'Aligned',
       different: 'Opposite poles',
-      spectrumTitle: 'Test Against All Types',
+      spectrumTitle: 'Compatibility Spectrum',
       spectrumHint: 'Tap any row to load that pairing above, or jump straight to its full profile.',
       matrixHint: 'Tap any cell in the 16×16 chart to inspect that pair in Pair Studio.',
-      tierHigh: 'High Resonance',
-      tierGood: 'Strong Compatibility',
-      tierModerate: 'Balanced Dynamic',
-      tierLow: 'High Contrast',
+      mirrorPairsHeading: '8 Mirror Pairs (94%)',
+      dimensionsHeading: 'Dimensions & Scoring Model',
+      levelsHeading: 'Compatibility Levels',
+      principlesHeading: 'Design Principles',
+      modelDetailsToggle: 'Model Methodology & Principles',
       noMatches: 'No types in this filter range.',
-      sourceNotePrefix: 'Estimated compatibility based on data from',
-      sourceLicense: 'licensed CC BY 4.0',
-      sourceDisclaimer: 'A general estimate, not a prediction for any one relationship.',
     },
   },
 } as const;

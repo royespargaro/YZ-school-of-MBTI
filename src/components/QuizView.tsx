@@ -106,12 +106,12 @@ export function QuizView({
         </p>
       )}
 
-      <div className="space-y-4">
+      <div className="space-y-3 sm:space-y-4">
         <button
           type="button"
           aria-pressed={currentAnswer === valueForPosition(1)}
           onClick={() => onAnswer(qIndex, valueForPosition(1))}
-          className={`group relative w-full min-h-[118px] px-6 py-7 border-y text-center font-serif text-2xl sm:text-[2.1rem] font-medium leading-tight transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D99B43] focus-visible:outline-offset-3 ${
+          className={`group relative w-full min-h-[104px] sm:min-h-[118px] px-4 sm:px-6 py-5 sm:py-7 border-y text-center font-serif text-xl sm:text-[2.1rem] font-medium leading-tight transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D99B43] focus-visible:outline-offset-3 ${
             currentAnswer === valueForPosition(1)
               ? 'border-[#D99B43] bg-[#D99B43]/12 text-[#D99B43]'
               : 'border-[#F3EFE6]/14 text-[#F3EFE6] hover:border-[#D99B43] hover:bg-[#D99B43]/8'
@@ -132,7 +132,7 @@ export function QuizView({
             type="button"
             aria-pressed={currentAnswer === valueForPosition(2)}
             onClick={() => onAnswer(qIndex, valueForPosition(2))}
-            className={`min-h-[50px] px-2 py-3.5 text-[11px] sm:text-xs font-medium tracking-[0.08em] uppercase transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#D99B43] ${
+            className={`min-h-[52px] px-1.5 sm:px-2 py-3 text-[10px] sm:text-xs font-medium tracking-[0.03em] sm:tracking-[0.08em] uppercase transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#D99B43] ${
               currentAnswer === valueForPosition(2)
                 ? 'bg-[#D99B43]/14 text-[#D99B43] border border-[#D99B43]'
                 : 'text-[#A8A298] hover:text-[#F3EFE6] hover:bg-[#D99B43]/8 border border-transparent'
@@ -146,7 +146,7 @@ export function QuizView({
               type="button"
               aria-pressed={currentAnswer === valueForPosition(3)}
               onClick={() => onAnswer(qIndex, valueForPosition(3))}
-              className={`min-h-[50px] px-2 py-3.5 text-[11px] sm:text-xs font-medium tracking-[0.08em] uppercase border-x border-[#F3EFE6]/12 transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#D99B43] ${
+              className={`min-h-[52px] px-1.5 sm:px-2 py-3 text-[10px] sm:text-xs font-medium tracking-[0.03em] sm:tracking-[0.08em] uppercase border-x border-[#F3EFE6]/12 transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#D99B43] ${
                 currentAnswer === valueForPosition(3)
                   ? 'bg-[#D99B43]/14 text-[#D99B43] border-[#D99B43]'
                   : 'text-[#A8A298] hover:text-[#F3EFE6] hover:bg-[#D99B43]/8 border border-transparent'
@@ -160,7 +160,7 @@ export function QuizView({
             type="button"
             aria-pressed={currentAnswer === valueForPosition(4)}
             onClick={() => onAnswer(qIndex, valueForPosition(4))}
-            className={`min-h-[50px] px-2 py-3.5 text-[11px] sm:text-xs font-medium tracking-[0.08em] uppercase transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#D99B43] ${
+            className={`min-h-[52px] px-1.5 sm:px-2 py-3 text-[10px] sm:text-xs font-medium tracking-[0.03em] sm:tracking-[0.08em] uppercase transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#D99B43] ${
               isTiebreaker ? 'border-l border-[#F3EFE6]/12 ' : ''
             }${
               currentAnswer === valueForPosition(4)
@@ -176,7 +176,7 @@ export function QuizView({
           type="button"
           aria-pressed={currentAnswer === valueForPosition(5)}
           onClick={() => onAnswer(qIndex, valueForPosition(5))}
-          className={`group relative w-full min-h-[118px] px-6 py-7 border-y text-center font-serif text-2xl sm:text-[2.1rem] font-medium leading-tight transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D99B43] focus-visible:outline-offset-3 ${
+          className={`group relative w-full min-h-[104px] sm:min-h-[118px] px-4 sm:px-6 py-5 sm:py-7 border-y text-center font-serif text-xl sm:text-[2.1rem] font-medium leading-tight transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D99B43] focus-visible:outline-offset-3 ${
             currentAnswer === valueForPosition(5)
               ? 'border-[#D99B43] bg-[#D99B43]/12 text-[#D99B43]'
               : 'border-[#F3EFE6]/14 text-[#F3EFE6] hover:border-[#D99B43] hover:bg-[#D99B43]/8'
@@ -189,11 +189,11 @@ export function QuizView({
         </button>
       </div>
 
-      <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
         <button
           type="button"
           onClick={stepIndex > 0 ? onBack : onExitHome}
-          className="inline-flex items-center gap-1.5 py-2 text-sm text-[#A8A298] hover:text-[#F3EFE6] underline underline-offset-4 cursor-pointer transition-colors duration-150"
+          className="inline-flex items-center gap-1.5 min-h-[44px] pr-2 text-sm text-[#A8A298] hover:text-[#F3EFE6] underline underline-offset-4 cursor-pointer transition-colors duration-150"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{stepIndex > 0 ? copy.quiz.back : copy.quiz.home}</span>

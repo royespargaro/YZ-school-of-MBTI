@@ -59,28 +59,28 @@ export function FunctionsView({ lang, onSelectType }: FunctionsViewProps) {
               </p>
 
               <div className="pt-2 flex flex-wrap gap-x-6 gap-y-2 text-xs text-[#A8A298]">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                   <span>{copy.functions.domIn}:</span>
                   {domTypes.map((typeCode) => (
                     <button
                       key={typeCode}
                       type="button"
                       onClick={() => onSelectType(typeCode)}
-                      className="font-serif text-sm font-semibold text-[#F3EFE6] hover:text-[#D99B43] underline underline-offset-4 cursor-pointer"
+                      className="min-h-[36px] inline-flex items-center font-serif text-sm font-semibold text-[#F3EFE6] hover:text-[#D99B43] underline underline-offset-4 cursor-pointer"
                     >
                       {typeCode}
                     </button>
                   ))}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                   <span>{copy.functions.auxIn}:</span>
                   {auxTypes.map((typeCode) => (
                     <button
                       key={typeCode}
                       type="button"
                       onClick={() => onSelectType(typeCode)}
-                      className="font-serif text-sm font-semibold text-[#F3EFE6] hover:text-[#D99B43] underline underline-offset-4 cursor-pointer"
+                      className="min-h-[36px] inline-flex items-center font-serif text-sm font-semibold text-[#F3EFE6] hover:text-[#D99B43] underline underline-offset-4 cursor-pointer"
                     >
                       {typeCode}
                     </button>

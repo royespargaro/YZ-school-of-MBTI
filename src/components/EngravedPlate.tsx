@@ -50,9 +50,9 @@ export function EngravedPlate({ lang, prominent = true }: EngravedPlateProps) {
       {/* Subtle warm ambient radial glow behind Jung engraving — zero rectangular box edges */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_66%_26%,rgba(217,155,67,0.08),transparent_72%)]" />
 
-      <div className="relative max-w-4xl mx-auto [mask-image:radial-gradient(ellipse_92%_84%_at_58%_34%,#000_34%,transparent_94%)]">
+      <div className="relative max-w-4xl mx-auto overflow-hidden [mask-image:radial-gradient(ellipse_92%_84%_at_58%_34%,#000_34%,transparent_94%)]">
         <svg
-          className="block w-full h-[300px] sm:h-[360px] md:h-[400px]"
+          className="block w-[540px] sm:w-full h-[255px] sm:h-[360px] md:h-[400px] ml-auto mr-[-32px] sm:mx-auto"
           viewBox="0 0 720 340"
           preserveAspectRatio="xMidYMin slice"
           role="img"

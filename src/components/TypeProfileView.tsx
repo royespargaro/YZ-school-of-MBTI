@@ -110,11 +110,11 @@ export function TypeProfileView({
           <p className="text-sm text-[#A8A298]">{copy.profile.near}</p>
           <div className="flex flex-wrap gap-2">
             {nearTypes.map((alt) => (
-              <div key={alt} className="inline-flex items-stretch border border-[#F3EFE6]/15 bg-[#191714]">
+              <div key={alt} className="inline-flex items-stretch border border-[#F3EFE6]/15 rounded-md bg-[#191714]">
                 <button
                   type="button"
                   onClick={() => onSelectType(alt)}
-                  className="px-3.5 py-1.5 text-sm font-serif font-semibold tracking-wider text-[#F3EFE6] hover:text-[#D99B43] transition-colors duration-150 cursor-pointer whitespace-nowrap"
+                  className="min-h-[42px] px-3.5 py-1.5 text-sm font-serif font-semibold tracking-wider text-[#F3EFE6] hover:text-[#D99B43] transition-colors duration-150 cursor-pointer whitespace-nowrap"
                 >
                   {alt} · {TYPES[alt].title[lang]}
                 </button>
@@ -123,7 +123,7 @@ export function TypeProfileView({
                     type="button"
                     onClick={() => onComparePair(code, alt)}
                     title={`${code} × ${alt}`}
-                    className="px-2.5 py-1.5 border-l border-[#F3EFE6]/12 text-xs text-[#A8A298] hover:text-[#D99B43] transition-colors cursor-pointer whitespace-nowrap"
+                    className="min-w-[40px] min-h-[42px] px-2.5 py-1.5 border-l border-[#F3EFE6]/12 text-xs text-[#A8A298] hover:text-[#D99B43] transition-colors cursor-pointer whitespace-nowrap"
                   >
                     ×
                   </button>
@@ -198,7 +198,7 @@ export function TypeProfileView({
                         }
                       />
                     </div>
-                    <div className="flex items-center justify-between text-xs text-[#A8A298] tabular-nums">
+                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[#A8A298] tabular-nums">
                       <span className={isFirst ? 'text-[#F3EFE6] font-semibold' : ''}>
                         {firstPct}% {firstLetter} · {LETTER_INFO[firstLetter].name[lang]}
                       </span>
@@ -229,7 +229,7 @@ export function TypeProfileView({
 
             return (
               <div key={fnCode} className="py-6 border-b border-[#F3EFE6]/12 space-y-2">
-                <div className="flex items-baseline justify-between gap-2 text-xs tracking-[0.16em] uppercase text-[#A8A298] tabular-nums">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-xs tracking-[0.16em] uppercase text-[#A8A298] tabular-nums">
                   <span>
                     {idx + 1}. {copy.profile.roles[idx]}
                   </span>
@@ -286,12 +286,12 @@ export function TypeProfileView({
       </section>
 
       <footer className="no-print pt-2 space-y-4">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
           {scores && (
             <button
               type="button"
               onClick={handleCopyResult}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#D99B43] text-[#12110F] font-semibold text-sm rounded-md hover:bg-[#E4A852] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#D99B43] text-[#12110F] font-semibold text-sm rounded-md hover:bg-[#E4A852] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
             >
               <Copy className="w-4 h-4" aria-hidden="true" />
               <span>{copy.profile.copy}</span>
@@ -302,7 +302,7 @@ export function TypeProfileView({
             <button
               type="button"
               onClick={onReturnToResult}
-              className="px-4 py-2.5 bg-[#D99B43] text-[#12110F] font-semibold text-sm rounded-md hover:bg-[#E4A852] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+              className="min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 bg-[#D99B43] text-[#12110F] font-semibold text-sm rounded-md hover:bg-[#E4A852] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
             >
               {copy.profile.backResult} ({userResultCode})
             </button>
@@ -311,7 +311,7 @@ export function TypeProfileView({
           <button
             type="button"
             onClick={handleDownloadCard}
-            className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#D99B43]/60 text-[#D99B43] text-sm font-medium rounded-md hover:bg-[#D99B43]/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-[#D99B43]/60 text-[#D99B43] text-sm font-medium rounded-md hover:bg-[#D99B43]/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>{copy.profile.downloadCard}</span>
@@ -320,7 +320,7 @@ export function TypeProfileView({
           <button
             type="button"
             onClick={() => onCompareType(code)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#F3EFE6]/15 text-[#F3EFE6] text-sm font-medium rounded-md hover:border-[#D99B43] hover:bg-[#D99B43]/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-[#F3EFE6]/15 text-[#F3EFE6] text-sm font-medium rounded-md hover:border-[#D99B43] hover:bg-[#D99B43]/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
           >
             <HeartHandshake className="w-4 h-4" aria-hidden="true" />
             <span>{copy.profile.checkCompatibility}</span>
@@ -329,7 +329,7 @@ export function TypeProfileView({
           <button
             type="button"
             onClick={handleCopyLink}
-            className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#F3EFE6]/15 text-[#F3EFE6] text-sm font-medium rounded-md hover:border-[#D99B43] hover:bg-[#D99B43]/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-[#F3EFE6]/15 text-[#F3EFE6] text-sm font-medium rounded-md hover:border-[#D99B43] hover:bg-[#D99B43]/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
           >
             <Link2 className="w-4 h-4" aria-hidden="true" />
             <span>{copy.profile.copyLink}</span>
@@ -338,7 +338,7 @@ export function TypeProfileView({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#F3EFE6]/15 text-[#F3EFE6] text-sm font-medium rounded-md hover:border-[#D99B43] hover:bg-[#D99B43]/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-[#F3EFE6]/15 text-[#F3EFE6] text-sm font-medium rounded-md hover:border-[#D99B43] hover:bg-[#D99B43]/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
           >
             <Printer className="w-4 h-4" aria-hidden="true" />
             <span>{copy.profile.print}</span>
@@ -347,7 +347,7 @@ export function TypeProfileView({
           <button
             type="button"
             onClick={onBrowseAll}
-            className="px-4 py-2.5 border border-[#F3EFE6]/15 text-[#A8A298] text-sm font-medium rounded-md hover:text-[#F3EFE6] hover:border-[#D99B43] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 border border-[#F3EFE6]/15 text-[#A8A298] text-sm font-medium rounded-md hover:text-[#F3EFE6] hover:border-[#D99B43] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
           >
             {copy.home.browse}
           </button>
@@ -355,7 +355,7 @@ export function TypeProfileView({
           <button
             type="button"
             onClick={onRetake}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#F3EFE6]/15 text-[#A8A298] text-sm font-medium rounded-md hover:text-[#F3EFE6] hover:border-[#D99B43] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 border border-[#F3EFE6]/15 text-[#A8A298] text-sm font-medium rounded-md hover:text-[#F3EFE6] hover:border-[#D99B43] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{copy.profile.retake}</span>
