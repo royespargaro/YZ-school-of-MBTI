@@ -131,18 +131,18 @@ export function HomeView({
 
         <div className="space-y-1.5">
           <p className="text-xs tracking-[0.2em] uppercase text-[#A8A298] tabular-nums">
-            03 · {lang === 'id' ? 'Studi Banding' : 'Comparison'}
+            03 · {lang === 'id' ? 'Kecocokan' : 'Compatibility'}
           </p>
           <h2 className="font-serif text-xl font-medium text-[#F3EFE6]">
-            {copy.compare.title}
+            {copy.compatibility.title}
           </h2>
           <p className="text-sm text-[#A8A298] leading-relaxed">{copy.home.studyNote}</p>
           <button
             type="button"
-            onClick={() => onNavigate('compare')}
+            onClick={() => onNavigate('compatibility')}
             className="pt-1 text-sm text-[#D99B43] hover:underline underline-offset-4 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#D99B43] focus-visible:outline-offset-3"
           >
-            {lang === 'id' ? 'Bandingkan dua tipe →' : 'Compare two types →'}
+            {lang === 'id' ? 'Jelajahi kecocokan →' : 'Explore compatibility →'}
           </button>
         </div>
       </section>
@@ -153,10 +153,19 @@ export function HomeView({
         </h2>
 
         <div className="space-y-4 max-w-[60ch]">
-          <p className="editorial-dropcap text-[14.5px] text-[#A8A298] leading-[1.7]">
-            {copy.about.p1}
+          <p className="text-[14.5px] text-[#A8A298] leading-[1.7]">
+            {copy.about.p1.startsWith('YZ ') ? (
+              <>
+                <span className="float-left mr-2.5 mt-0.5 font-serif text-[2.75rem] font-semibold leading-[0.82] tracking-[-0.02em] text-[#D99B43]">
+                  YZ
+                </span>
+                {copy.about.p1.slice(3)}
+              </>
+            ) : (
+              copy.about.p1
+            )}
           </p>
-          <p className="text-[14.5px] text-[#A8A298] leading-[1.7]">{copy.about.p2}</p>
+          <p className="clear-both text-[14.5px] text-[#A8A298] leading-[1.7]">{copy.about.p2}</p>
         </div>
 
         <div className="pt-1 space-y-2 text-[13.5px] text-[#A8A298] leading-relaxed">

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { MotionConfig, motion } from 'motion/react';
-import { Lang, MbtiCode, QUESTIONS, TYPES } from './data/mbtiData';
+import { getRankedMatches, Lang, MbtiCode, QUESTIONS, TYPES } from './data/mbtiData';
 import { buildPlan, computeScores, isAssessmentComplete } from './utils/scoring';
 import { Screen, TopNav } from './components/TopNav';
 import { EngravedPlate } from './components/EngravedPlate';
@@ -9,7 +9,7 @@ import { QuizView } from './components/QuizView';
 import { TypeProfileView } from './components/TypeProfileView';
 import { BrowseTypesView } from './components/BrowseTypesView';
 import { FunctionsView } from './components/FunctionsView';
-import { CompareView } from './components/CompareView';
+import { CompatibilityView } from './components/CompatibilityView';
 import { WaveFooter } from './components/WaveFooter';
 
 function readInitialRoute(): { screen: Screen; typeCode: MbtiCode } {
@@ -25,20 +25,22 @@ function readInitialRoute(): { screen: Screen; typeCode: MbtiCode } {
   }
   if (hash === 'browse') return { screen: 'browse', typeCode: 'INTJ' };
   if (hash === 'functions') return { screen: 'functions', typeCode: 'INTJ' };
-  if (hash === 'compare') return { screen: 'compare', typeCode: 'INTJ' };
+  if (hash === 'compatibility' || hash === 'compare') {
+    return { screen: 'compatibility', typeCode: 'INTJ' };
+  }
   return { screen: 'home', typeCode: 'INTJ' };
 }
 
 export default function App() {
   const initialRoute = useMemo(() => readInitialRoute(), []);
 
-  const [lang, setLang] = useState<Lang>('id');
+  const [lang, setLang] = useState<Lang>('en');
   const [screen, setScreen] = useState<Screen>(initialRoute.screen);
   const [answers, setAnswers] = useState<number[]>(() => Array(QUESTIONS.length).fill(0));
   const [stepIndex, setStepIndex] = useState<number>(0);
   const [selectedType, setSelectedType] = useState<MbtiCode>(initialRoute.typeCode);
-  const [compareA, setCompareA] = useState<MbtiCode>('INTJ');
-  const [compareB, setCompareB] = useState<MbtiCode>('ENFP');
+  const [compareA, setCompareA] = useState<MbtiCode>('ENTJ');
+  const [compareB, setCompareB] = useState<MbtiCode>('ESTJ');
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -63,7 +65,11 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (nextScreen === 'home') {
         history.replaceState(null, '', window.location.pathname);
-      } else if (nextScreen === 'browse' || nextScreen === 'functions' || nextScreen === 'compare') {
+      } else if (
+        nextScreen === 'browse' ||
+        nextScreen === 'functions' ||
+        nextScreen === 'compatibility'
+      ) {
         history.replaceState(null, '', `#${nextScreen}`);
       }
     }
@@ -117,19 +123,20 @@ export default function App() {
       setCompareA(code);
       if (result && result.code !== code) {
         setCompareB(result.code);
-      } else if (compareB === code) {
-        setCompareB(code === 'INTJ' ? 'ENFP' : 'INTJ');
+      } else {
+        const topMatch = getRankedMatches(code)[0]?.code;
+        setCompareB(topMatch ?? (code === 'INTJ' ? 'ENFP' : 'INTJ'));
       }
-      navigate('compare');
+      navigate('compatibility');
     },
-    [result, compareB, navigate]
+    [result, navigate]
   );
 
   const handleComparePair = useCallback(
     (a: MbtiCode, b: MbtiCode) => {
       setCompareA(a);
       setCompareB(b);
-      navigate('compare');
+      navigate('compatibility');
     },
     [navigate]
   );
@@ -230,11 +237,12 @@ export default function App() {
               <FunctionsView lang={lang} onSelectType={handleSelectType} />
             )}
 
-            {screen === 'compare' && (
-              <CompareView
+            {screen === 'compatibility' && (
+              <CompatibilityView
                 lang={lang}
                 typeA={compareA}
                 typeB={compareB}
+                userResultCode={result?.code ?? null}
                 onChangeTypeA={setCompareA}
                 onChangeTypeB={setCompareB}
                 onSelectType={handleSelectType}

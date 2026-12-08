@@ -58,15 +58,6 @@ export function QuizView({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [qIndex, flipped, isTiebreaker, stepIndex, onAnswer, onBack]);
 
-  const pairLabel =
-    question.pairFirst === 'E'
-      ? 'E / I'
-      : question.pairFirst === 'S'
-      ? 'S / N'
-      : question.pairFirst === 'T'
-      ? 'T / F'
-      : 'J / P';
-
   const maxReachableStep = plan.reduce((acc, idx, sIdx) => (answers[idx] > 0 ? sIdx + 1 : acc), 0);
 
   return (
@@ -75,9 +66,9 @@ export function QuizView({
         <span className="tabular-nums">
           {String(stepIndex + 1).padStart(2, '0')} / {String(plan.length).padStart(2, '0')}
         </span>
-        <span className="tabular-nums">
-          {isTiebreaker ? `${copy.quiz.tiebreaker} · ${pairLabel}` : pairLabel}
-        </span>
+        {isTiebreaker && (
+          <span className="tabular-nums text-[#D99B43]">{copy.quiz.tiebreaker}</span>
+        )}
       </div>
 
       {/* Interactive segmented step rail */}

@@ -1,6 +1,6 @@
 import { Lang, UI_COPY } from '../data/mbtiData';
 
-export type Screen = 'home' | 'quiz' | 'result' | 'browse' | 'type' | 'functions' | 'compare';
+export type Screen = 'home' | 'quiz' | 'result' | 'browse' | 'type' | 'functions' | 'compatibility';
 
 interface TopNavProps {
   lang: Lang;
@@ -24,7 +24,7 @@ export function TopNav({
   const navItems: { id: Screen; label: string }[] = [
     { id: 'browse', label: copy.nav.browse },
     { id: 'functions', label: copy.nav.functions },
-    { id: 'compare', label: copy.nav.compare },
+    { id: 'compatibility', label: copy.nav.compatibility },
     ...(hasResult ? [{ id: 'result' as Screen, label: copy.nav.result }] : []),
   ];
 
@@ -80,7 +80,7 @@ export function TopNav({
           aria-label="Language"
           className="order-2 md:order-3 inline-flex items-center border border-[#F3EFE6]/14 rounded-md bg-[#191714]/75 backdrop-blur-sm p-0.5 shrink-0"
         >
-          {(['id', 'en'] as const).map((code) => {
+          {(['en', 'id'] as const).map((code) => {
             const active = lang === code;
             return (
               <button

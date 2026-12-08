@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import {
-  ArrowLeftRight,
   Check,
   Copy,
   Download,
+  HeartHandshake,
   Link2,
   Printer,
   RotateCcw,
@@ -122,10 +122,10 @@ export function TypeProfileView({
                   <button
                     type="button"
                     onClick={() => onComparePair(code, alt)}
-                    title={`${code} vs ${alt}`}
+                    title={`${code} × ${alt}`}
                     className="px-2.5 py-1.5 border-l border-[#F3EFE6]/12 text-xs text-[#A8A298] hover:text-[#D99B43] transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    vs
+                    ×
                   </button>
                 )}
               </div>
@@ -322,8 +322,8 @@ export function TypeProfileView({
             onClick={() => onCompareType(code)}
             className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#F3EFE6]/15 text-[#F3EFE6] text-sm font-medium rounded-md hover:border-[#D99B43] hover:bg-[#D99B43]/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <ArrowLeftRight className="w-4 h-4" aria-hidden="true" />
-            <span>{copy.profile.compareThis}</span>
+            <HeartHandshake className="w-4 h-4" aria-hidden="true" />
+            <span>{copy.profile.checkCompatibility}</span>
           </button>
 
           <button

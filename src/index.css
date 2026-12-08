@@ -39,17 +39,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.editorial-dropcap::first-letter {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 3.1rem;
-  font-weight: 600;
-  line-height: 0.85;
-  float: left;
-  margin-right: 0.65rem;
-  margin-top: 0.15rem;
-  color: #D99B43;
-}
-
 @media print {
   body {
     background: #FFFFFF !important;
