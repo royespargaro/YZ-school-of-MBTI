@@ -1,0 +1,6 @@
+{
+  "name": "YZ school of MBTI",
+  "description": "Bilingual (Indonesian & English) personality-type assessment with letter breakdowns, cognitive function stacks, and side-by-side type comparison.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

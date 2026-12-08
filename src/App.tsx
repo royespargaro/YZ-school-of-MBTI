@@ -1,0 +1,252 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { MotionConfig, motion } from 'motion/react';
+import { Lang, MbtiCode, QUESTIONS, TYPES } from './data/mbtiData';
+import { buildPlan, computeScores, isAssessmentComplete } from './utils/scoring';
+import { Screen, TopNav } from './components/TopNav';
+import { EngravedPlate } from './components/EngravedPlate';
+import { HomeView } from './components/HomeView';
+import { QuizView } from './components/QuizView';
+import { TypeProfileView } from './components/TypeProfileView';
+import { BrowseTypesView } from './components/BrowseTypesView';
+import { FunctionsView } from './components/FunctionsView';
+import { CompareView } from './components/CompareView';
+import { WaveFooter } from './components/WaveFooter';
+
+function readInitialRoute(): { screen: Screen; typeCode: MbtiCode } {
+  if (typeof window === 'undefined') {
+    return { screen: 'home', typeCode: 'INTJ' };
+  }
+  const hash = window.location.hash.replace(/^#/, '');
+  if (hash.startsWith('type=')) {
+    const candidate = hash.slice(5).toUpperCase() as MbtiCode;
+    if (candidate in TYPES) {
+      return { screen: 'type', typeCode: candidate };
+    }
+  }
+  if (hash === 'browse') return { screen: 'browse', typeCode: 'INTJ' };
+  if (hash === 'functions') return { screen: 'functions', typeCode: 'INTJ' };
+  if (hash === 'compare') return { screen: 'compare', typeCode: 'INTJ' };
+  return { screen: 'home', typeCode: 'INTJ' };
+}
+
+export default function App() {
+  const initialRoute = useMemo(() => readInitialRoute(), []);
+
+  const [lang, setLang] = useState<Lang>('id');
+  const [screen, setScreen] = useState<Screen>(initialRoute.screen);
+  const [answers, setAnswers] = useState<number[]>(() => Array(QUESTIONS.length).fill(0));
+  const [stepIndex, setStepIndex] = useState<number>(0);
+  const [selectedType, setSelectedType] = useState<MbtiCode>(initialRoute.typeCode);
+  const [compareA, setCompareA] = useState<MbtiCode>('INTJ');
+  const [compareB, setCompareB] = useState<MbtiCode>('ENFP');
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  const plan = useMemo(() => buildPlan(answers), [answers]);
+  const completed = useMemo(() => isAssessmentComplete(answers), [answers]);
+  const result = useMemo(
+    () => (completed ? computeScores(answers) : null),
+    [completed, answers]
+  );
+
+  const answeredCount = useMemo(
+    () => plan.filter((idx) => answers[idx] > 0).length,
+    [plan, answers]
+  );
+  const hasProgress = answeredCount > 0 && !completed;
+
+  const navigate = useCallback((nextScreen: Screen) => {
+    setScreen(nextScreen);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (nextScreen === 'home') {
+        history.replaceState(null, '', window.location.pathname);
+      } else if (nextScreen === 'browse' || nextScreen === 'functions' || nextScreen === 'compare') {
+        history.replaceState(null, '', `#${nextScreen}`);
+      }
+    }
+  }, []);
+
+  const handleStartQuiz = useCallback(() => {
+    setAnswers(Array(QUESTIONS.length).fill(0));
+    setStepIndex(0);
+    setScreen('quiz');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleResumeQuiz = useCallback(() => {
+    const firstUnanswered = plan.findIndex((idx) => answers[idx] === 0);
+    setStepIndex(firstUnanswered >= 0 ? firstUnanswered : 0);
+    setScreen('quiz');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [plan, answers]);
+
+  const handleAnswer = useCallback(
+    (questionIdx: number, value: number) => {
+      const nextAnswers = [...answers];
+      nextAnswers[questionIdx] = value;
+      setAnswers(nextAnswers);
+
+      const nextPlan = buildPlan(nextAnswers);
+      if (stepIndex < nextPlan.length - 1) {
+        setStepIndex(stepIndex + 1);
+      } else {
+        const computed = computeScores(nextAnswers);
+        setSelectedType(computed.code);
+        setCompareA(computed.code);
+        setScreen('result');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [answers, stepIndex]
+  );
+
+  const handleSelectType = useCallback((code: MbtiCode) => {
+    setSelectedType(code);
+    setScreen('type');
+    if (typeof window !== 'undefined') {
+      history.replaceState(null, '', `#type=${code}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  const handleCompareType = useCallback(
+    (code: MbtiCode) => {
+      setCompareA(code);
+      if (result && result.code !== code) {
+        setCompareB(result.code);
+      } else if (compareB === code) {
+        setCompareB(code === 'INTJ' ? 'ENFP' : 'INTJ');
+      }
+      navigate('compare');
+    },
+    [result, compareB, navigate]
+  );
+
+  const handleComparePair = useCallback(
+    (a: MbtiCode, b: MbtiCode) => {
+      setCompareA(a);
+      setCompareB(b);
+      navigate('compare');
+    },
+    [navigate]
+  );
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const route = readInitialRoute();
+      setSelectedType(route.typeCode);
+      setScreen(route.screen);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[#12110F] text-[#F3EFE6] overflow-x-hidden">
+        <EngravedPlate lang={lang} prominent={screen === 'home'} />
+
+        <main className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-2 pb-0">
+          <TopNav
+            lang={lang}
+            screen={screen}
+            hasResult={Boolean(result)}
+            onNavigate={navigate}
+            onStartQuiz={hasProgress ? handleResumeQuiz : handleStartQuiz}
+            onSetLang={setLang}
+          />
+
+          <motion.div
+            key={`${screen}-${screen === 'type' ? selectedType : ''}-${screen === 'quiz' ? stepIndex : ''}`}
+            initial={{ opacity: 0.35 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="pt-8 sm:pt-12"
+          >
+            {screen === 'home' && (
+              <HomeView
+                lang={lang}
+                hasProgress={hasProgress}
+                answeredCount={answeredCount}
+                totalPlanned={plan.length}
+                onStartQuiz={handleStartQuiz}
+                onResumeQuiz={handleResumeQuiz}
+                onNavigate={navigate}
+              />
+            )}
+
+            {screen === 'quiz' && (
+              <QuizView
+                lang={lang}
+                stepIndex={stepIndex}
+                plan={plan}
+                answers={answers}
+                onAnswer={handleAnswer}
+                onJumpToStep={setStepIndex}
+                onBack={() => setStepIndex((prev) => Math.max(0, prev - 1))}
+                onExitHome={() => navigate('home')}
+              />
+            )}
+
+            {screen === 'result' && result && (
+              <TypeProfileView
+                lang={lang}
+                code={result.code}
+                scores={result.scores}
+                onSelectType={handleSelectType}
+                onBrowseAll={() => navigate('browse')}
+                onCompareType={handleCompareType}
+                onComparePair={handleComparePair}
+                onRetake={handleStartQuiz}
+              />
+            )}
+
+            {screen === 'type' && (
+              <TypeProfileView
+                lang={lang}
+                code={selectedType}
+                userResultCode={result?.code ?? null}
+                onSelectType={handleSelectType}
+                onBrowseAll={() => navigate('browse')}
+                onCompareType={handleCompareType}
+                onComparePair={handleComparePair}
+                onRetake={handleStartQuiz}
+                onReturnToResult={() => navigate('result')}
+              />
+            )}
+
+            {screen === 'browse' && (
+              <BrowseTypesView
+                lang={lang}
+                activeCode={result?.code ?? selectedType}
+                onSelectType={handleSelectType}
+              />
+            )}
+
+            {screen === 'functions' && (
+              <FunctionsView lang={lang} onSelectType={handleSelectType} />
+            )}
+
+            {screen === 'compare' && (
+              <CompareView
+                lang={lang}
+                typeA={compareA}
+                typeB={compareB}
+                onChangeTypeA={setCompareA}
+                onChangeTypeB={setCompareB}
+                onSelectType={handleSelectType}
+              />
+            )}
+          </motion.div>
+
+          <footer className="mt-10">
+            <WaveFooter />
+          </footer>
+        </main>
+      </div>
+    </MotionConfig>
+  );
+}
