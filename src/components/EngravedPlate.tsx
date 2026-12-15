@@ -41,7 +41,7 @@ export function EngravedPlate({ lang, prominent = true }: EngravedPlateProps) {
     <div
       aria-hidden="true"
       className={`yz-engraved-plate no-print pointer-events-none select-none absolute top-0 right-0 z-0 w-[320px] sm:w-[480px] md:w-[600px] h-[270px] sm:h-[360px] md:h-[420px] overflow-hidden transition-opacity duration-300 [mask-image:radial-gradient(ellipse_92%_90%_at_76%_30%,#000_46%,rgba(0,0,0,0.45)_74%,transparent_98%)] ${
-        prominent ? 'opacity-60 sm:opacity-90' : 'opacity-24 sm:opacity-32'
+        prominent ? 'opacity-75 sm:opacity-100' : 'opacity-40 sm:opacity-48'
       }`}
     >
       <svg

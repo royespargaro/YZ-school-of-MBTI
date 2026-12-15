@@ -175,21 +175,13 @@ export function BrowseTypesView({
 
   return (
     <section className="space-y-14 sm:space-y-16">
-      <header className="relative pb-6 space-y-4">
-        <div className="space-y-1.5">
-          <h1
-            tabIndex={-1}
-            className="font-serif text-[clamp(1.75rem,4.5vw,2.5rem)] font-medium text-ivory leading-tight focus:outline-none"
-          >
-            {copy.browse.title}
-          </h1>
-          <p className="text-[15px] sm:text-base text-stone max-w-2xl leading-relaxed">
-            {copy.browse.subtitle}
-          </p>
-          <p className="text-[11px] sm:text-xs text-stone/70 tracking-wide">
+      <header className="relative pb-2 space-y-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h1 tabIndex={-1} className="text-[10px] sm:text-[11px] uppercase tracking-[.2em] text-stone/75 focus:outline-none">THE TYPE ARCHIVE / 16</h1>
+          <p className="text-[11px] sm:text-xs text-stone/65">
             {lang === 'en'
-              ? 'Population figures are indicative estimates; prevalence varies by sample and region.'
-              : 'Angka populasi merupakan perkiraan indikatif; prevalensi dapat berbeda menurut sampel dan wilayah.'}
+              ? 'Population figures are estimates; prevalence varies by sample and region.'
+              : 'Angka populasi adalah perkiraan; prevalensi berbeda menurut sampel dan wilayah.'}
           </p>
         </div>
 

@@ -11,7 +11,7 @@ export function LetterStrip({ lang, code, scores }: LetterStripProps) {
   const copy = UI_COPY[lang];
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 items-start">
+    <div className="grid grid-cols-4 gap-1.5 sm:gap-4 items-start">
       {code.split('').map((rawLetter, idx) => {
         const letter = rawLetter as DichotomyLetter;
         const pair = PAIRS[idx];
@@ -21,13 +21,13 @@ export function LetterStrip({ lang, code, scores }: LetterStripProps) {
         const leanLabel = copy.profile.lean[getLeanLevel(pairScore.d)];
 
         return (
-          <div key={pair} className="flex flex-col items-center gap-2 sm:gap-2.5 min-w-0">
-            <div className="font-serif font-medium leading-none text-[clamp(44px,12.5vw,96px)] text-ivory select-none">
+          <div key={pair} className="flex min-w-0 flex-col items-center gap-1.5 sm:gap-2.5 text-center">
+            <div className="font-serif font-medium leading-none text-2xl sm:text-4xl text-ivory select-none">
               {letter}
             </div>
 
             <div
-              className="relative h-[6px] w-full max-w-[132px] bg-ink/85 border border-ivory/15 rounded-full"
+              className="relative h-[5px] w-full max-w-[132px] bg-ink/85 border border-ivory/15 rounded-full"
               role="img"
               aria-label={`${LETTER_INFO[letter].name[lang]}: ${leanLabel}`}
             >
@@ -49,11 +49,11 @@ export function LetterStrip({ lang, code, scores }: LetterStripProps) {
               />
             </div>
 
-            <div className="space-y-0.5 px-0.5">
-              <p className="font-bold text-xs sm:text-sm text-ivory leading-snug">
+            <div className="w-full min-w-0 space-y-0.5 px-0 sm:px-0.5">
+              <p className="font-bold text-[11px] sm:text-sm text-ivory leading-tight break-words">
                 {LETTER_INFO[letter].name[lang]}
               </p>
-              <p className="text-xs sm:text-[13px] text-stone leading-snug">{leanLabel}</p>
+              <p className="text-[10px] sm:text-xs text-stone leading-tight">{leanLabel}</p>
             </div>
           </div>
         );
