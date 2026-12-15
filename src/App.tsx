@@ -1,84 +1,48 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { MotionConfig, motion } from 'motion/react';
-import {
-  getRankedMatches,
-  Lang,
-  MbtiCode,
-  QUESTIONS,
-  SLUG_TO_TEMPERAMENT,
-  Temperament,
-  TEMPERAMENT_SLUGS,
-  TYPES,
-} from './data/mbtiData';
+import { FunctionCode, getRankedMatches, MbtiCode } from './data/mbtiData';
 import { buildPlan, computeScores, isAssessmentComplete } from './utils/scoring';
-import { Screen, TopNav } from './components/TopNav';
+import { usePersistentState } from './hooks/usePersistentState';
+import { useHashRoute } from './hooks/useHashRoute';
+import { TopNav } from './components/TopNav';
 import { EngravedPlate } from './components/EngravedPlate';
 import { HomeView } from './components/HomeView';
 import { QuizView } from './components/QuizView';
-import { TypeProfileView } from './components/TypeProfileView';
+import { MePage } from './components/MePage';
+import { TypePage } from './components/TypePage';
 import { BrowseTypesView } from './components/BrowseTypesView';
 import { FunctionsView } from './components/FunctionsView';
 import { CompatibilityView } from './components/CompatibilityView';
+import { FunctionSheet } from './components/FunctionSheet';
 import { WaveFooter } from './components/WaveFooter';
 
-interface RouteState {
-  screen: Screen;
-  typeCode: MbtiCode;
-  browseGroup: 'ALL' | Temperament;
-}
-
-function readInitialRoute(): RouteState {
-  if (typeof window === 'undefined') {
-    return { screen: 'home', typeCode: 'INTJ', browseGroup: 'ALL' };
-  }
-  const hash = window.location.hash.replace(/^#/, '').toLowerCase();
-
-  if (hash.startsWith('type-')) {
-    const candidate = hash.slice(5).toUpperCase() as MbtiCode;
-    if (candidate in TYPES) {
-      return { screen: 'type', typeCode: candidate, browseGroup: 'ALL' };
-    }
-  }
-  if (hash.startsWith('type=')) {
-    const candidate = hash.slice(5).toUpperCase() as MbtiCode;
-    if (candidate in TYPES) {
-      return { screen: 'type', typeCode: candidate, browseGroup: 'ALL' };
-    }
-  }
-  if (hash === 'browse' || hash === 'types-all' || hash === 'types') {
-    return { screen: 'browse', typeCode: 'INTJ', browseGroup: 'ALL' };
-  }
-  if (hash.startsWith('types-')) {
-    const slug = hash.slice(6);
-    const matched = SLUG_TO_TEMPERAMENT[slug];
-    if (matched) {
-      return { screen: 'browse', typeCode: 'INTJ', browseGroup: matched };
-    }
-  }
-  if (hash === 'functions') {
-    return { screen: 'functions', typeCode: 'INTJ', browseGroup: 'ALL' };
-  }
-  if (hash === 'compatibility' || hash === 'compare') {
-    return { screen: 'compatibility', typeCode: 'INTJ', browseGroup: 'ALL' };
-  }
-  return { screen: 'home', typeCode: 'INTJ', browseGroup: 'ALL' };
-}
-
 export default function App() {
-  const initialRoute = useMemo(() => readInitialRoute(), []);
+  const {
+    answers,
+    stepIndex,
+    lang,
+    setLang,
+    setStepIndex,
+    updateQuizProgress,
+    resetQuiz,
+  } = usePersistentState();
 
-  const [lang, setLang] = useState<Lang>('en');
-  const [screen, setScreen] = useState<Screen>(initialRoute.screen);
-  const [answers, setAnswers] = useState<number[]>(() => Array(QUESTIONS.length).fill(0));
-  const [stepIndex, setStepIndex] = useState<number>(0);
-  const [selectedType, setSelectedType] = useState<MbtiCode>(initialRoute.typeCode);
-  const [browseGroup, setBrowseGroup] = useState<'ALL' | Temperament>(initialRoute.browseGroup);
-  const [compareA, setCompareA] = useState<MbtiCode>('ENTJ');
-  const [compareB, setCompareB] = useState<MbtiCode>('INTP');
+  const { route, routeKey, navigate } = useHashRoute();
+  const [sheetFn, setSheetFn] = useState<FunctionCode | null>(null);
+  const [matrixA, setMatrixA] = useState<MbtiCode>('ENTJ');
+  const [matrixB, setMatrixB] = useState<MbtiCode>('INTP');
 
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+
+  // Sync #pair-<a>-<b> route params into CompatibilityView state
+  useEffect(() => {
+    if (route.page === 'matrix' && route.typeA && route.typeB) {
+      setMatrixA(route.typeA);
+      setMatrixB(route.typeB);
+    }
+  }, [route]);
 
   const plan = useMemo(() => buildPlan(answers), [answers]);
   const completed = useMemo(() => isAssessmentComplete(answers), [answers]);
@@ -93,116 +57,91 @@ export default function App() {
   );
   const hasProgress = answeredCount > 0 && !completed;
 
-  const navigate = useCallback(
-    (nextScreen: Screen) => {
-      setScreen(nextScreen);
-      if (typeof window !== 'undefined') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        if (nextScreen === 'home') {
-          history.replaceState(null, '', window.location.pathname);
-        } else if (nextScreen === 'browse') {
-          const hash =
-            browseGroup === 'ALL' ? '#browse' : `#types-${TEMPERAMENT_SLUGS[browseGroup]}`;
-          history.replaceState(null, '', hash);
-        } else if (nextScreen === 'functions' || nextScreen === 'compatibility') {
-          history.replaceState(null, '', `#${nextScreen}`);
-        }
-      }
-    },
-    [browseGroup]
-  );
+  // Never overwrite a finished result by visiting #quiz; redirect #me -> #home when no result exists
+  useEffect(() => {
+    if (route.page === 'quiz' && completed) {
+      navigate({ page: 'me' });
+    } else if (route.page === 'me' && !completed) {
+      navigate({ page: 'home' });
+    }
+  }, [route.page, completed, navigate]);
 
-  const handleStartQuiz = useCallback(() => {
-    setAnswers(Array(QUESTIONS.length).fill(0));
-    setStepIndex(0);
-    setScreen('quiz');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const effectivePage =
+    route.page === 'quiz' && completed
+      ? 'me'
+      : route.page === 'me' && !completed
+      ? 'home'
+      : route.page;
 
-  const handleResumeQuiz = useCallback(() => {
-    const firstUnanswered = plan.findIndex((idx) => answers[idx] === 0);
-    setStepIndex(firstUnanswered >= 0 ? firstUnanswered : 0);
-    setScreen('quiz');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [plan, answers]);
+  const handleStartFreshQuiz = useCallback(() => {
+    resetQuiz();
+    navigate({ page: 'quiz' });
+  }, [resetQuiz, navigate]);
+
+  const handleOpenTestOrResult = useCallback(() => {
+    if (completed) {
+      navigate({ page: 'me' });
+      return;
+    }
+    if (hasProgress) {
+      const firstUnanswered = plan.findIndex((idx) => answers[idx] === 0);
+      setStepIndex(firstUnanswered >= 0 ? firstUnanswered : 0);
+    } else {
+      setStepIndex(0);
+    }
+    navigate({ page: 'quiz' });
+  }, [completed, hasProgress, plan, answers, setStepIndex, navigate]);
 
   const handleAnswer = useCallback(
     (questionIdx: number, value: number) => {
       const nextAnswers = [...answers];
       nextAnswers[questionIdx] = value;
-      setAnswers(nextAnswers);
-
       const nextPlan = buildPlan(nextAnswers);
+
       if (stepIndex < nextPlan.length - 1) {
-        setStepIndex(stepIndex + 1);
+        updateQuizProgress(nextAnswers, stepIndex + 1);
       } else {
         const computed = computeScores(nextAnswers);
-        setSelectedType(computed.code);
-        setCompareA(computed.code);
-        setScreen('result');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setMatrixA(computed.code);
+        setMatrixB(getRankedMatches(computed.code)[0]?.code ?? 'ENFP');
+        updateQuizProgress(nextAnswers, stepIndex);
+        navigate({ page: 'me' });
       }
     },
-    [answers, stepIndex]
+    [answers, stepIndex, updateQuizProgress, navigate]
   );
 
-  const handleSelectType = useCallback((code: MbtiCode) => {
-    setSelectedType(code);
-    setScreen('type');
-    if (typeof window !== 'undefined') {
-      history.replaceState(null, '', `#type-${code.toLowerCase()}`);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }, []);
+  const handleRetake = useCallback(() => {
+    resetQuiz();
+    navigate({ page: 'quiz' });
+  }, [resetQuiz, navigate]);
 
-  const handleSelectBrowseGroup = useCallback(
-    (group: 'ALL' | Temperament, shouldScroll = false) => {
-      setBrowseGroup(group);
-      setScreen('browse');
-      if (typeof window !== 'undefined') {
-        const hash = group === 'ALL' ? '#browse' : `#types-${TEMPERAMENT_SLUGS[group]}`;
-        history.replaceState(null, '', hash);
-        if (shouldScroll) {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      }
-    },
-    []
-  );
-
-  const handleCompareType = useCallback(
+  const handleSelectType = useCallback(
     (code: MbtiCode) => {
-      setCompareA(code);
-      if (result && result.code !== code) {
-        setCompareB(result.code);
-      } else {
-        const topMatch = getRankedMatches(code)[0]?.code;
-        setCompareB(topMatch ?? (code === 'INTJ' ? 'ENFP' : 'INTJ'));
-      }
-      navigate('compatibility');
-    },
-    [result, navigate]
-  );
-
-  const handleComparePair = useCallback(
-    (a: MbtiCode, b: MbtiCode) => {
-      setCompareA(a);
-      setCompareB(b);
-      navigate('compatibility');
+      navigate({ page: 'type', code, tab: 'overview' });
     },
     [navigate]
   );
 
-  useEffect(() => {
-    const onHashChange = () => {
-      const route = readInitialRoute();
-      setSelectedType(route.typeCode);
-      setBrowseGroup(route.browseGroup);
-      setScreen(route.screen);
-    };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+  const handleOpenMatchPair = useCallback(
+    (code: MbtiCode, partner: MbtiCode) => {
+      navigate({ page: 'type', code, tab: 'compat', partner });
+    },
+    [navigate]
+  );
+
+  const handleCheckCompatibility = useCallback(
+    (code: MbtiCode) => {
+      setMatrixA(code);
+      if (result && result.code !== code) {
+        setMatrixB(result.code);
+      } else {
+        setMatrixB(getRankedMatches(code)[0]?.code ?? (code === 'INTJ' ? 'ENFP' : 'INTJ'));
+      }
+      navigate({ page: 'matrix' });
+    },
+    [result, navigate]
+  );
 
   return (
     <MotionConfig reducedMotion="user">
@@ -211,44 +150,40 @@ export default function App() {
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_80%_45%_at_50%_-8%,color-mix(in_srgb,var(--color-amber-gold)_8%,transparent),transparent_72%)]"
         />
-        <EngravedPlate lang={lang} prominent={screen === 'home'} />
+        <EngravedPlate lang={lang} prominent={effectivePage === 'home'} />
 
-        <main
-          className={`relative z-10 max-w-3xl lg:max-w-4xl mx-auto px-4 sm:px-6 pt-2 ${
-            screen === 'quiz'
-              ? 'pb-8'
-              : 'pb-[calc(100px+env(safe-area-inset-bottom))] md:pb-8'
-          }`}
-        >
+        <main className="relative z-10 max-w-3xl lg:max-w-4xl mx-auto px-4 sm:px-6 pt-2 pb-[calc(32px+env(safe-area-inset-bottom))]">
           <TopNav
             lang={lang}
-            screen={screen}
+            route={route}
             hasResult={Boolean(result)}
             onNavigate={navigate}
-            onStartQuiz={hasProgress ? handleResumeQuiz : handleStartQuiz}
+            onOpenTestOrResult={handleOpenTestOrResult}
             onSetLang={setLang}
           />
 
           <motion.div
-            key={`${screen}-${screen === 'type' ? selectedType : ''}-${screen === 'quiz' ? stepIndex : ''}`}
+            key={`${effectivePage}-${route.page === 'type' ? route.code : ''}-${effectivePage === 'quiz' ? stepIndex : ''}`}
             initial={{ opacity: 0.35 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="pt-8 sm:pt-12"
+            className="pt-5 sm:pt-10"
           >
-            {screen === 'home' && (
+            {effectivePage === 'home' && (
               <HomeView
                 lang={lang}
+                hasResult={Boolean(result)}
                 hasProgress={hasProgress}
                 answeredCount={answeredCount}
                 totalPlanned={plan.length}
-                onStartQuiz={handleStartQuiz}
-                onResumeQuiz={handleResumeQuiz}
-                onNavigate={navigate}
+                onStartQuiz={handleStartFreshQuiz}
+                onResumeQuiz={handleOpenTestOrResult}
+                onSeeResult={() => navigate({ page: 'me' })}
+                onBrowseTypes={() => navigate({ page: 'types', group: 'ALL' })}
               />
             )}
 
-            {screen === 'quiz' && (
+            {effectivePage === 'quiz' && (
               <QuizView
                 lang={lang}
                 stepIndex={stepIndex}
@@ -257,70 +192,85 @@ export default function App() {
                 onAnswer={handleAnswer}
                 onJumpToStep={setStepIndex}
                 onBack={() => setStepIndex((prev) => Math.max(0, prev - 1))}
-                onExitHome={() => navigate('home')}
+                onExitHome={() => navigate({ page: 'home' })}
               />
             )}
 
-            {screen === 'result' && result && (
-              <TypeProfileView
+            {effectivePage === 'me' && result && (
+              <MePage
                 lang={lang}
                 code={result.code}
                 scores={result.scores}
                 onSelectType={handleSelectType}
-                onBrowseAll={() => handleSelectBrowseGroup('ALL', true)}
-                onSelectTemperamentGroup={(group) => handleSelectBrowseGroup(group, true)}
-                onCompareType={handleCompareType}
-                onComparePair={handleComparePair}
-                onRetake={handleStartQuiz}
+                onOpenMatchPair={handleOpenMatchPair}
+                onCheckCompatibility={handleCheckCompatibility}
+                onOpenFunction={setSheetFn}
+                onRetake={handleRetake}
               />
             )}
 
-            {screen === 'type' && (
-              <TypeProfileView
+            {effectivePage === 'type' && route.page === 'type' && (
+              <TypePage
                 lang={lang}
-                code={selectedType}
+                code={route.code}
+                tab={route.tab}
+                partner={route.partner}
                 userResultCode={result?.code ?? null}
+                onChangeTab={(nextTab, partner) =>
+                  navigate({ page: 'type', code: route.code, tab: nextTab, partner })
+                }
                 onSelectType={handleSelectType}
-                onBrowseAll={() => handleSelectBrowseGroup('ALL', true)}
-                onSelectTemperamentGroup={(group) => handleSelectBrowseGroup(group, true)}
-                onCompareType={handleCompareType}
-                onComparePair={handleComparePair}
-                onRetake={handleStartQuiz}
-                onReturnToResult={() => navigate('result')}
+                onSelectTemperamentGroup={(group) => navigate({ page: 'types', group })}
+                onCheckCompatibility={handleCheckCompatibility}
+                onOpenFunction={setSheetFn}
+                onOpenLearnFn={(fnCode) => navigate({ page: 'learn', fn: fnCode })}
+                onReturnToResult={() => navigate({ page: 'me' })}
               />
             )}
 
-            {screen === 'browse' && (
+            {effectivePage === 'types' && route.page === 'types' && (
               <BrowseTypesView
                 lang={lang}
                 userResultCode={result?.code ?? null}
-                groupFilter={browseGroup}
-                onSelectGroupFilter={(group) => handleSelectBrowseGroup(group, false)}
+                groupFilter={route.group}
+                onSelectGroupFilter={(group) => navigate({ page: 'types', group })}
                 onSelectType={handleSelectType}
               />
             )}
 
-            {screen === 'functions' && (
-              <FunctionsView lang={lang} onSelectType={handleSelectType} />
-            )}
-
-            {screen === 'compatibility' && (
+            {effectivePage === 'matrix' && (
               <CompatibilityView
                 lang={lang}
-                typeA={compareA}
-                typeB={compareB}
+                typeA={matrixA}
+                typeB={matrixB}
                 userResultCode={result?.code ?? null}
-                onChangeTypeA={setCompareA}
-                onChangeTypeB={setCompareB}
+                onChangeTypeA={setMatrixA}
+                onChangeTypeB={setMatrixB}
+                onSelectType={handleSelectType}
+                onOpenFunction={setSheetFn}
+              />
+            )}
+
+            {effectivePage === 'learn' && (
+              <FunctionsView
+                lang={lang}
+                highlightedFn={route.page === 'learn' ? route.fn : undefined}
                 onSelectType={handleSelectType}
               />
             )}
           </motion.div>
 
-          <footer className="mt-10">
+          <footer className="mt-10" data-route={routeKey}>
             <WaveFooter />
           </footer>
         </main>
+
+        <FunctionSheet
+          fnCode={sheetFn}
+          lang={lang}
+          onClose={() => setSheetFn(null)}
+          onOpenInLearn={(fnCode) => navigate({ page: 'learn', fn: fnCode })}
+        />
       </div>
     </MotionConfig>
   );

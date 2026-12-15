@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { Lang } from '../data/mbtiData';
+import { Lang, UI_COPY } from '../data/mbtiData';
 
 interface EngravedPlateProps {
   lang: Lang;
@@ -35,130 +35,121 @@ export function EngravedPlate({ lang, prominent = true }: EngravedPlateProps) {
   const maskGradId = `mg-${uid}`;
   const svgMaskId = `sm-${uid}`;
 
-  const label =
-    lang === 'id'
-      ? 'Ilustrasi ukiran profil Carl Jung dengan pipa'
-      : 'Engraved illustration of Carl Jung in profile with a pipe';
+  const label = UI_COPY[lang].engravedAlt;
 
   return (
     <div
       aria-hidden="true"
-      className={`no-print pointer-events-none select-none absolute inset-x-0 top-0 z-0 overflow-hidden transition-opacity duration-300 ${
-        prominent ? 'opacity-90' : 'opacity-28'
+      className={`no-print pointer-events-none select-none absolute top-0 right-0 z-0 w-[320px] sm:w-[480px] md:w-[600px] h-[270px] sm:h-[360px] md:h-[420px] overflow-hidden transition-opacity duration-300 [mask-image:radial-gradient(ellipse_92%_90%_at_76%_30%,#000_46%,rgba(0,0,0,0.45)_74%,transparent_98%)] ${
+        prominent ? 'opacity-60 sm:opacity-90' : 'opacity-24 sm:opacity-32'
       }`}
     >
-      {/* Subtle warm ambient radial glow behind Jung engraving — zero rectangular box edges */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_66%_26%,rgba(217,155,67,0.08),transparent_72%)]" />
+      <svg
+        className="block w-full h-full"
+        viewBox="240 -10 480 375"
+        preserveAspectRatio="xMaxYMin slice"
+        role="img"
+        aria-label={label}
+      >
+        <defs>
+          <clipPath id={clipId}>
+            <path d={JUNG_SILHOUETTE} />
+          </clipPath>
+          <linearGradient id={maskGradId} x1="1" y1="0" x2="0" y2="0.95">
+            <stop offset="0" stopColor="white" stopOpacity="1" />
+            <stop offset="0.68" stopColor="white" stopOpacity="0.82" />
+            <stop offset="1" stopColor="white" stopOpacity="0.06" />
+          </linearGradient>
+          <mask id={svgMaskId}>
+            <rect x="240" y="-10" width="480" height="375" fill={`url(#${maskGradId})`} />
+          </mask>
+        </defs>
 
-      <div className="relative max-w-4xl mx-auto overflow-hidden [mask-image:radial-gradient(ellipse_92%_84%_at_58%_34%,#000_34%,transparent_94%)]">
-        <svg
-          className="block w-[540px] sm:w-full h-[255px] sm:h-[360px] md:h-[400px] ml-auto mr-[-32px] sm:mx-auto"
-          viewBox="0 0 720 340"
-          preserveAspectRatio="xMidYMin slice"
-          role="img"
-          aria-label={label}
-        >
-          <defs>
-            <clipPath id={clipId}>
-              <path d={JUNG_SILHOUETTE} />
-            </clipPath>
-            <linearGradient id={maskGradId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="white" stopOpacity="0.45" />
-              <stop offset="0.18" stopColor="white" stopOpacity="1" />
-              <stop offset="0.68" stopColor="white" stopOpacity="0.88" />
-              <stop offset="1" stopColor="white" stopOpacity="0" />
-            </linearGradient>
-            <mask id={svgMaskId}>
-              <rect width="720" height="340" fill={`url(#${maskGradId})`} />
-            </mask>
-          </defs>
-
-          <g mask={`url(#${svgMaskId})`}>
-            <g fill="none" stroke="#F3EFE6" strokeWidth="0.75">
-              {OFFSETS.map((dy, idx) => (
-                <path
-                  key={`top-${dy}`}
-                  d={TOP_WAVE}
-                  transform={`translate(0 ${dy})`}
-                  opacity={Number((0.18 - idx * 0.02).toFixed(2))}
-                />
-              ))}
-            </g>
-
-            <g fill="none" stroke="#D99B43" strokeWidth="0.8">
-              {OFFSETS.map((dy, idx) => (
-                <path
-                  key={`mid-${dy}`}
-                  d={MID_WAVE}
-                  transform={`translate(0 ${dy})`}
-                  opacity={Number((0.24 - idx * 0.026).toFixed(2))}
-                />
-              ))}
-            </g>
-
-            <g fill="none" stroke="#F3EFE6" strokeWidth="0.75">
-              {OFFSETS.map((dy, idx) => (
-                <path
-                  key={`low-${dy}`}
-                  d={LOW_WAVE}
-                  transform={`translate(0 ${dy})`}
-                  opacity={Number((0.14 - idx * 0.016).toFixed(2))}
-                />
-              ))}
-            </g>
-
-            <g transform="translate(300 12)">
-              <path d={JUNG_SILHOUETTE} fill="#1E1B16" fillOpacity="0.78" />
-              <g clipPath={`url(#${clipId})`}>
-                <g fill="none" stroke="#F3EFE6" strokeWidth="0.65">
-                  {HATCH_LINES.map((y) => (
-                    <path key={y} d={`M50 ${y.toFixed(1)}q100 33.6 200 -21.6`} opacity="0.34" />
-                  ))}
-                </g>
-                <g fill="none" stroke="#12110F" strokeWidth="1.6">
-                  {SHADE_CURVES.map((c, idx) => (
-                    <path
-                      key={idx}
-                      d={`M${c.x0} ${c.y0}C${c.cx1} ${c.cy1} ${c.cx2} ${c.cy2} ${c.x1} ${c.y1}`}
-                      opacity="0.55"
-                    />
-                  ))}
-                </g>
-              </g>
-
-              <g fill="none" stroke="#F3EFE6" strokeLinecap="round" strokeWidth="1.35">
-                <path d="M96 132q12-7 28-2M103 141q7-3 13 0" />
-                <circle cx="110" cy="145" r="13" />
-                <path d="M123 142q22-8 55 4M97 143l-6-2" />
-                <path d="M176 146c14-12 26 4 18 20-4 8-10 10-14 8M181 152c7-3 9 6 4 12" />
-                <path d="M90 183q16-6 30 7M92 186q13 0 23 7M96 205q8 3 16 1M126 230q30-8 48-42" />
-                <path d="M122 254l34 44 28-52M232 240l-42 62-34-4M156 298l-6 32M166 262l-10 36" />
-                <path d="M150 56q-34 8-48 50M162 60q-26 6-40 28M238 118q-22-4-34 20M232 158q-18 4-20 30M200 70q-18 22-6 48" />
-              </g>
-
-              <g fill="#1E1B16" stroke="#D99B43" strokeWidth="1.4">
-                <path d="M93 197q-18 8-30 24l5 4q11-13 28-20z" />
-                <path d="M42 214h30l-3 30q-12 9-23 0z" />
-              </g>
-
+        <g mask={`url(#${svgMaskId})`}>
+          <g fill="none" stroke="var(--color-stone)" strokeWidth="0.75">
+            {OFFSETS.map((dy, idx) => (
               <path
-                fill="none"
-                stroke="#F3EFE6"
-                strokeWidth="1"
-                opacity="0.35"
-                d="M56 208c-14-14 8-22-4-38s4-26 0-40"
+                key={`top-${dy}`}
+                d={TOP_WAVE}
+                transform={`translate(0 ${dy})`}
+                opacity={Number((0.24 - idx * 0.022).toFixed(2))}
               />
-              <path
-                fill="none"
-                stroke="#D99B43"
-                strokeWidth="1.8"
-                opacity="0.85"
-                d="M150 52C118 56 98 84 95 114C92 119 93 124 94 131C88 142 78 153 72 163C70 170 77 172 86 172"
-              />
-            </g>
+            ))}
           </g>
-        </svg>
-      </div>
+
+          <g fill="none" stroke="var(--color-amber-gold)" strokeWidth="0.8">
+            {OFFSETS.map((dy, idx) => (
+              <path
+                key={`mid-${dy}`}
+                d={MID_WAVE}
+                transform={`translate(0 ${dy})`}
+                opacity={Number((0.24 - idx * 0.024).toFixed(2))}
+              />
+            ))}
+          </g>
+
+          <g fill="none" stroke="var(--color-ivory)" strokeWidth="0.7">
+            {OFFSETS.map((dy, idx) => (
+              <path
+                key={`low-${dy}`}
+                d={LOW_WAVE}
+                transform={`translate(0 ${dy})`}
+                opacity={Number((0.18 - idx * 0.018).toFixed(2))}
+              />
+            ))}
+          </g>
+
+          <g transform="translate(360 12)">
+            <path d={JUNG_SILHOUETTE} fill="var(--color-ink)" fillOpacity="0.88" />
+            <g clipPath={`url(#${clipId})`}>
+              <g fill="none" stroke="var(--color-ivory)" strokeWidth="0.7">
+                {HATCH_LINES.map((y) => (
+                  <path key={y} d={`M50 ${y.toFixed(1)}q100 33.6 200 -21.6`} opacity="0.42" />
+                ))}
+              </g>
+              <g fill="none" stroke="var(--color-ink)" strokeWidth="1.7">
+                {SHADE_CURVES.map((c, idx) => (
+                  <path
+                    key={idx}
+                    d={`M${c.x0} ${c.y0}C${c.cx1} ${c.cy1} ${c.cx2} ${c.cy2} ${c.x1} ${c.y1}`}
+                    opacity="0.72"
+                  />
+                ))}
+              </g>
+            </g>
+
+            <g fill="none" stroke="var(--color-ivory)" strokeLinecap="round" strokeWidth="1.45">
+              <path d="M96 132q12-7 28-2M103 141q7-3 13 0" />
+              <circle cx="110" cy="145" r="13" stroke="var(--color-amber-gold)" strokeWidth="1.4" />
+              <path d="M123 142q22-8 55 4M97 143l-6-2" stroke="var(--color-amber-gold)" strokeWidth="1.35" />
+              <path d="M176 146c14-12 26 4 18 20-4 8-10 10-14 8M181 152c7-3 9 6 4 12" />
+              <path d="M90 183q16-6 30 7M92 186q13 0 23 7M96 205q8 3 16 1M126 230q30-8 48-42" />
+              <path d="M122 254l34 44 28-52M232 240l-42 62-34-4M156 298l-6 32M166 262l-10 36" />
+              <path d="M150 56q-34 8-48 50M162 60q-26 6-40 28M238 118q-22-4-34 20M232 158q-18 4-20 30M200 70q-18 22-6 48" />
+            </g>
+
+            <g fill="var(--color-vellum)" stroke="var(--color-amber-gold)" strokeWidth="1.35">
+              <path d="M93 197q-18 8-30 24l5 4q11-13 28-20z" />
+              <path d="M42 214h30l-3 30q-12 9-23 0z" />
+            </g>
+
+            <path
+              fill="none"
+              stroke="var(--color-ivory)"
+              strokeWidth="1.15"
+              opacity="0.52"
+              d="M56 208c-14-14 8-22-4-38s4-26 0-40"
+            />
+            <path
+              fill="none"
+              stroke="var(--color-amber-gold)"
+              strokeWidth="1.65"
+              opacity="0.82"
+              d="M150 52C118 56 98 84 95 114C92 119 93 124 94 131C88 142 78 153 72 163C70 170 77 172 86 172"
+            />
+          </g>
+        </g>
+      </svg>
     </div>
   );
 }

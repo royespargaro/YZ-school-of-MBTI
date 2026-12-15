@@ -100,8 +100,11 @@ export function computeScores(answers: number[]): {
     };
   });
 
-  const rawCode = scores.map((s) => s.letter).join('') as MbtiCode;
-  const code: MbtiCode = rawCode in TYPES ? rawCode : 'INTJ';
+  const rawCode = scores.map((s) => s.letter).join('');
+  if (!(rawCode in TYPES)) {
+    throw new Error(`Invalid MBTI code derived: ${rawCode}`);
+  }
+  const code = rawCode as MbtiCode;
   return { scores, code };
 }
 

@@ -1,5 +1,6 @@
 import {
   CORE_FUNCTION_GROUPS,
+  FunctionCode,
   FUNCTIONS,
   Lang,
   MbtiCode,
@@ -11,18 +12,26 @@ import { MbtiEmblem } from './MbtiEmblem';
 
 interface FunctionsViewProps {
   lang: Lang;
+  highlightedFn?: FunctionCode;
   onSelectType: (code: MbtiCode) => void;
 }
 
 const ALL_CODES = Object.keys(TYPES) as MbtiCode[];
 
-export function FunctionsView({ lang, onSelectType }: FunctionsViewProps) {
+export function FunctionsView({ lang, highlightedFn, onSelectType }: FunctionsViewProps) {
   const copy = UI_COPY[lang];
 
   return (
-    <section className="space-y-12">
-      <header className="pb-6 border-b border-ivory/12 space-y-2">
-        <h1 className="font-serif text-[clamp(1.85rem,3.6vw,2.5rem)] font-medium text-ivory leading-tight">
+    <section className="space-y-10">
+      <header className="relative pb-6 space-y-2">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-amber-gold/50 via-ivory/15 to-transparent"
+        />
+        <h1
+          tabIndex={-1}
+          className="font-serif text-[clamp(1.75rem,4.5vw,2.5rem)] font-medium text-ivory leading-tight focus:outline-none"
+        >
           {copy.functions.title}
         </h1>
         <p className="text-[15px] sm:text-base text-stone max-w-2xl leading-relaxed">
@@ -30,7 +39,7 @@ export function FunctionsView({ lang, onSelectType }: FunctionsViewProps) {
         </p>
       </header>
 
-      <div className="space-y-12">
+      <div className="space-y-10">
         {CORE_FUNCTION_GROUPS.map((group) => {
           const parentCategoryLabel =
             group.category === 'Perceiving'
@@ -38,22 +47,22 @@ export function FunctionsView({ lang, onSelectType }: FunctionsViewProps) {
               : copy.functions.parentJudging;
 
           return (
-            <section key={group.id} className="space-y-5">
+            <section key={group.id} className="space-y-4">
               <div className="pb-3 border-b border-ivory/12 space-y-1">
-                <p className="text-xs font-medium tracking-[0.2em] uppercase text-amber-gold/90">
+                <p className="text-[13px] font-medium text-stone">
                   {parentCategoryLabel}
                 </p>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ivory leading-tight">
+                  <h2 className="font-serif text-2xl sm:text-[28px] font-medium text-ivory leading-tight">
                     {group.title[lang]}
                   </h2>
-                  <p className="font-serif text-lg sm:text-xl text-stone tracking-wide">
-                    {group.pair[0]} <span className="text-amber-gold/75">|</span> {group.pair[1]}
+                  <p className="font-serif text-lg sm:text-xl text-stone">
+                    {group.pair[0]} <span className="text-stone/60">|</span> {group.pair[1]}
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                 {group.pair.map((fnCode) => {
                   const fn = FUNCTIONS[fnCode];
                   const domTypes = ALL_CODES.filter((c) => deriveStack(c)[0] === fnCode);
@@ -62,20 +71,30 @@ export function FunctionsView({ lang, onSelectType }: FunctionsViewProps) {
                     fn.attitude === 'Introverted'
                       ? copy.functions.introvertedTag
                       : copy.functions.extravertedTag;
+                  const isHighlighted = highlightedFn === fnCode;
 
                   return (
                     <div
                       key={fnCode}
-                      className="p-5 rounded-xl border border-ivory/12 bg-gradient-to-b from-vellum-elevated/75 to-vellum/90 flex flex-col justify-between gap-4"
+                      id={`learn-${fnCode.toLowerCase()}`}
+                      className={`scroll-mt-20 p-6 rounded-xl border flex flex-col justify-between gap-4 backdrop-blur-sm transition-colors duration-150 ${
+                        isHighlighted
+                          ? 'border-amber-gold bg-gradient-to-b from-amber-gold/16 via-vellum-elevated/82 to-vellum/65'
+                          : 'border-ivory/14 bg-gradient-to-b from-vellum-elevated/72 to-vellum/55'
+                      }`}
                     >
                       <div className="space-y-3.5">
                         <div className="space-y-2">
-                          <span className="inline-block text-[11px] font-medium tracking-[0.18em] uppercase text-amber-gold">
+                          <span className="inline-block text-[13px] font-medium text-stone">
                             {directionLabel}
                           </span>
 
                           <div className="flex items-baseline gap-3.5">
-                            <span className="font-serif text-4xl font-medium text-amber-gold leading-none">
+                            <span
+                              className={`font-serif text-4xl font-medium leading-none ${
+                                isHighlighted ? 'text-amber-gold' : 'text-ivory'
+                              }`}
+                            >
                               {fnCode}
                             </span>
                             <div className="min-w-0">
@@ -89,27 +108,27 @@ export function FunctionsView({ lang, onSelectType }: FunctionsViewProps) {
                           </div>
                         </div>
 
-                        <div className="space-y-2 pt-2 border-t border-ivory/10 text-sm leading-relaxed">
+                        <div className="space-y-2 pt-2 border-t border-ivory/10 text-[15px] leading-relaxed">
                           <p className="text-stone">
-                            <span className="text-ivory/85 font-medium">
+                            <span className="text-ivory/90 font-medium">
                               {copy.functions.asksLabel}:
                             </span>{' '}
                             {fn.asks[lang]}
                           </p>
                           <p className="text-stone">
-                            <span className="text-ivory/85 font-medium">
+                            <span className="text-ivory/90 font-medium">
                               {copy.functions.looksLikeLabel}:
                             </span>{' '}
                             {fn.looksLike[lang]}
                           </p>
                         </div>
 
-                        <p className="text-sm text-stone/90 leading-relaxed pt-1">
+                        <p className="text-[15px] text-stone leading-relaxed pt-1">
                           {fn.studyNote[lang]}
                         </p>
                       </div>
 
-                      <div className="pt-3 border-t border-ivory/10 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-stone">
+                      <div className="pt-3 border-t border-ivory/10 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-stone">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                           <span>{copy.functions.domIn}:</span>
                           {domTypes.map((typeCode) => (
@@ -121,7 +140,7 @@ export function FunctionsView({ lang, onSelectType }: FunctionsViewProps) {
                             >
                               <MbtiEmblem
                                 code={typeCode}
-                                className="w-4 h-4 text-amber-gold/85 shrink-0"
+                                className="w-4 h-4 text-ivory/80 shrink-0"
                               />
                               <span>{typeCode}</span>
                             </button>
@@ -139,7 +158,7 @@ export function FunctionsView({ lang, onSelectType }: FunctionsViewProps) {
                             >
                               <MbtiEmblem
                                 code={typeCode}
-                                className="w-4 h-4 text-amber-gold/85 shrink-0"
+                                className="w-4 h-4 text-ivory/80 shrink-0"
                               />
                               <span>{typeCode}</span>
                             </button>
@@ -151,8 +170,8 @@ export function FunctionsView({ lang, onSelectType }: FunctionsViewProps) {
                 })}
               </div>
 
-              <p className="rounded-lg border border-ivory/10 bg-vellum/70 px-4 py-3 text-sm text-stone leading-relaxed">
-                <span className="text-amber-gold font-medium">
+              <p className="rounded-xl border border-ivory/12 bg-gradient-to-b from-vellum-elevated/60 to-vellum/45 backdrop-blur-sm px-5 py-4 text-[15px] text-stone leading-relaxed">
+                <span className="text-ivory font-medium">
                   {copy.functions.keyDifferenceLabel}:
                 </span>{' '}
                 {group.keyDifference[lang]}

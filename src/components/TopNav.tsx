@@ -1,191 +1,112 @@
-import {
-  Award,
-  ClipboardCheck,
-  Grid2X2,
-  HeartHandshake,
-  Layers,
-} from 'lucide-react';
 import { Lang, UI_COPY } from '../data/mbtiData';
-
-export type Screen = 'home' | 'quiz' | 'result' | 'browse' | 'type' | 'functions' | 'compatibility';
+import { Route } from '../hooks/useHashRoute';
 
 interface TopNavProps {
   lang: Lang;
-  screen: Screen;
+  route: Route;
   hasResult: boolean;
-  onNavigate: (screen: Screen) => void;
-  onStartQuiz: () => void;
+  onNavigate: (route: Route) => void;
+  onOpenTestOrResult: () => void;
   onSetLang: (lang: Lang) => void;
 }
 
 export function TopNav({
   lang,
-  screen,
+  route,
   hasResult,
   onNavigate,
-  onStartQuiz,
+  onOpenTestOrResult,
   onSetLang,
 }: TopNavProps) {
   const copy = UI_COPY[lang];
 
-  const navItems: { id: Screen; label: string }[] = [
-    { id: 'browse', label: copy.nav.browse },
-    { id: 'functions', label: copy.nav.functions },
-    { id: 'compatibility', label: copy.nav.compatibility },
-    ...(hasResult ? [{ id: 'result' as Screen, label: copy.nav.result }] : []),
-  ];
+  const isTestOrMeActive = hasResult ? route.page === 'me' : route.page === 'quiz';
+  const isTypesActive = route.page === 'types' || route.page === 'type';
+  const isMatchesActive = route.page === 'matrix';
+  const isLearnActive = route.page === 'learn';
 
-  const mobileTabs = [
-    hasResult
-      ? {
-          id: 'result' as Screen,
-          label: lang === 'id' ? 'Hasil' : 'Result',
-          icon: Award,
-          active: screen === 'result',
-          onClick: () => onNavigate('result'),
-        }
-      : {
-          id: 'quiz' as Screen,
-          label: lang === 'id' ? 'Tes' : 'Test',
-          icon: ClipboardCheck,
-          active: screen === 'quiz',
-          onClick: onStartQuiz,
-        },
+  const navItems = [
     {
-      id: 'browse' as Screen,
-      label: lang === 'id' ? 'Tipe' : 'Types',
-      icon: Grid2X2,
-      active: screen === 'browse' || screen === 'type',
-      onClick: () => onNavigate('browse'),
+      id: hasResult ? 'me' : 'quiz',
+      label: hasResult ? copy.nav.me : copy.nav.test,
+      active: isTestOrMeActive,
+      onClick: onOpenTestOrResult,
     },
     {
-      id: 'functions' as Screen,
-      label: lang === 'id' ? 'Fungsi' : 'Functions',
-      icon: Layers,
-      active: screen === 'functions',
-      onClick: () => onNavigate('functions'),
+      id: 'types',
+      label: copy.nav.types,
+      active: isTypesActive,
+      onClick: () => onNavigate({ page: 'types', group: 'ALL' }),
     },
     {
-      id: 'compatibility' as Screen,
-      label: lang === 'id' ? 'Cocok' : 'Matches',
-      icon: HeartHandshake,
-      active: screen === 'compatibility',
-      onClick: () => onNavigate('compatibility'),
+      id: 'matrix',
+      label: copy.nav.matches,
+      active: isMatchesActive,
+      onClick: () => onNavigate({ page: 'matrix' }),
+    },
+    {
+      id: 'learn',
+      label: copy.nav.learn,
+      active: isLearnActive,
+      onClick: () => onNavigate({ page: 'learn' }),
     },
   ];
 
   return (
-    <>
-      <header className="no-print relative border-b border-ivory/10 py-3 sm:py-4">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-amber-gold/30 to-transparent" />
-        <div className="flex items-center justify-between gap-4 md:gap-8">
-          <button
-            type="button"
-            onClick={() => onNavigate('home')}
-            className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ivory hover:text-amber-gold transition-colors duration-150 motion-reduce:transition-none whitespace-nowrap shrink-0 cursor-pointer min-h-[44px] flex items-center focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:outline-offset-4"
-          >
-            YZ school of MBTI
-          </button>
+    <header className="no-print relative border-b border-ivory/10 pt-3 pb-1 md:py-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 md:flex-nowrap md:gap-8">
+        <button
+          type="button"
+          onClick={() => onNavigate({ page: 'home' })}
+          className="order-1 font-serif text-lg sm:text-2xl font-semibold tracking-tight text-ivory hover:text-ivory/80 transition-colors duration-150 motion-reduce:transition-none whitespace-nowrap shrink-0 cursor-pointer min-h-[44px] flex items-center focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:outline-offset-4"
+        >
+          {copy.brandName}
+        </button>
 
-          <nav aria-label="Primary" className="hidden md:flex items-center gap-6 py-0.5">
+        <nav
+          aria-label={copy.nav.primaryAria}
+          className="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-start gap-2 sm:gap-6 border-t border-ivory/10 md:border-t-0 pt-1 md:pt-0"
+        >
+          {navItems.map((item) => (
             <button
+              key={item.id}
               type="button"
-              onClick={onStartQuiz}
-              className={`min-h-[44px] text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 motion-reduce:transition-none border-b focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:outline-offset-4 ${
-                screen === 'quiz'
+              aria-current={item.active ? 'page' : undefined}
+              onClick={item.onClick}
+              className={`min-h-[44px] px-1 text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 motion-reduce:transition-none border-b-2 md:border-b focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:outline-offset-4 ${
+                item.active
                   ? 'text-amber-gold border-amber-gold'
                   : 'text-ivory/80 border-transparent hover:text-ivory'
               }`}
             >
-              {copy.nav.quiz}
+              {item.label}
             </button>
-
-            {navItems.map((item) => {
-              const active =
-                screen === item.id || (item.id === 'browse' && screen === 'type');
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onNavigate(item.id)}
-                  className={`min-h-[44px] text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 motion-reduce:transition-none border-b focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:outline-offset-4 ${
-                    active
-                      ? 'text-amber-gold border-amber-gold'
-                      : 'text-ivory/80 border-transparent hover:text-ivory'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </nav>
-
-          <div
-            role="group"
-            aria-label="Language"
-            className="inline-flex items-center border border-ivory/15 rounded-md bg-vellum/80 backdrop-blur-sm p-0.5 shrink-0"
-          >
-            {(['en', 'id'] as const).map((code) => {
-              const active = lang === code;
-              return (
-                <button
-                  key={code}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => onSetLang(code)}
-                  className={`min-h-[40px] min-w-[42px] px-2.5 py-1 text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 motion-reduce:transition-none rounded-[5px] focus-visible:outline-2 focus-visible:outline-amber-gold ${
-                    active
-                      ? 'bg-gradient-to-r from-amber-gold to-amber-gold/85 text-ink'
-                      : 'text-stone hover:text-ivory'
-                  }`}
-                >
-                  {code.toUpperCase()}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile floating pill navigation (hidden during active quiz) */}
-      {screen !== 'quiz' && (
-        <nav
-          aria-label="Mobile navigation"
-          className="no-print md:hidden fixed left-3 right-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 h-16 rounded-2xl bg-vellum border border-ivory/20 [box-shadow:0_-10px_28px_-4px_color-mix(in_srgb,var(--color-ink)_85%,transparent),0_8px_24px_color-mix(in_srgb,var(--color-ink)_70%,transparent)] px-2"
-        >
-          <div className="grid grid-cols-4 items-center h-full">
-            {mobileTabs.map((tab) => {
-              const Icon = tab.icon;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  aria-current={tab.active ? 'page' : undefined}
-                  onClick={tab.onClick}
-                  className={`min-w-[44px] min-h-[44px] h-full flex flex-col items-center justify-center gap-1 px-1 cursor-pointer transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:rounded-xl ${
-                    tab.active ? 'text-amber-gold' : 'text-ivory/75 hover:text-ivory'
-                  }`}
-                >
-                  <span
-                    className={`inline-flex items-center justify-center rounded-full px-3.5 py-0.5 transition-colors duration-150 motion-reduce:transition-none ${
-                      tab.active ? 'bg-amber-gold/15' : 'bg-transparent'
-                    }`}
-                  >
-                    <Icon className="w-[22px] h-[22px] shrink-0" aria-hidden="true" />
-                  </span>
-                  <span
-                    className={`text-xs leading-none whitespace-nowrap ${
-                      tab.active ? 'font-semibold' : 'font-medium'
-                    }`}
-                  >
-                    {tab.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          ))}
         </nav>
-      )}
-    </>
+
+        <div
+          role="group"
+          aria-label={copy.nav.languageAria}
+          className="order-2 md:order-3 inline-flex items-center border border-ivory/15 rounded-md bg-vellum p-0.5 shrink-0"
+        >
+          {(['en', 'id'] as const).map((code) => {
+            const active = lang === code;
+            return (
+              <button
+                key={code}
+                type="button"
+                aria-pressed={active}
+                onClick={() => onSetLang(code)}
+                className={`min-h-[44px] min-w-[44px] px-2.5 py-1 text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 motion-reduce:transition-none rounded-[5px] focus-visible:outline-2 focus-visible:outline-amber-gold ${
+                  active ? 'bg-amber-gold text-ink' : 'text-stone hover:text-ivory'
+                }`}
+              >
+                {code.toUpperCase()}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </header>
   );
 }

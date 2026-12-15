@@ -7,7 +7,7 @@
   --color-vellum: #191714;
   --color-vellum-elevated: #211E19;
   --color-ivory: #F3EFE6;
-  --color-stone: #A8A298;
+  --color-stone: #B8B2A6;
   --color-amber-gold: #D99B43;
 }
 
@@ -25,19 +25,24 @@
     background-color: var(--color-ink);
     background-image:
       radial-gradient(
-        ellipse 85% 48% at 50% -6%,
-        color-mix(in srgb, var(--color-amber-gold) 10%, transparent),
-        transparent 70%
+        ellipse 75% 50% at 82% 8%,
+        color-mix(in srgb, var(--color-amber-gold) 13%, transparent),
+        transparent 68%
       ),
       radial-gradient(
-        ellipse 70% 42% at 88% 100%,
-        color-mix(in srgb, var(--color-vellum-elevated) 75%, transparent),
+        ellipse 85% 45% at 18% 0%,
+        color-mix(in srgb, var(--color-vellum-elevated) 85%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 75% 45% at 50% 100%,
+        color-mix(in srgb, var(--color-amber-gold) 6%, transparent),
         transparent 75%
       ),
       linear-gradient(
         180deg,
         var(--color-ink) 0%,
-        var(--color-vellum) 52%,
+        var(--color-vellum) 48%,
         var(--color-ink) 100%
       );
     background-attachment: fixed;
