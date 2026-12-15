@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDownRight, ArrowRight, Check, Copy, MoveUpRight } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { Lang, UI_COPY } from '../data/mbtiData';
 import { Button } from './ui';
 
@@ -52,10 +52,10 @@ export function HomeView({
             <p className="yz-cover__lead">{copy.home.lead}</p>
             <div className="yz-cover__actions">
               <Button variant="primary" className="yz-primary-action" onClick={primaryAction}>
-                <span>{primaryLabel}</span><ArrowRight size={17} aria-hidden="true" />
+                <span>{primaryLabel}</span><span className="yz-text-arrow" aria-hidden="true">→</span>
               </Button>
               <button type="button" className="yz-text-action" onClick={onBrowseTypes}>
-                {copy.home.browse}<MoveUpRight size={15} aria-hidden="true" />
+                {copy.home.browse}<span className="yz-text-arrow" aria-hidden="true">↗</span>
               </button>
             </div>
           </div>
@@ -76,7 +76,7 @@ export function HomeView({
         </div>
         <div className="yz-cover__foot">
           <span>A PERSONAL EXPLORATION OF COGNITIVE PREFERENCES</span>
-          <ArrowDownRight size={18} strokeWidth={1.2} />
+          <span className="yz-text-arrow" aria-hidden="true">↓</span>
         </div>
       </section>
 
@@ -97,7 +97,7 @@ export function HomeView({
             <p>{copy.about.p1}</p>
             <p>{copy.about.p2}</p>
             <button type="button" className="yz-inline-link" onClick={onBrowseTypes}>
-              Explore the type archive <MoveUpRight size={14}/>
+              Explore the type archive <span className="yz-text-arrow" aria-hidden="true">↗</span>
             </button>
           </div>
         </div>
@@ -109,7 +109,7 @@ export function HomeView({
           <h2>{lang === 'en' ? <>The first step is<br/><em>paying attention.</em></> : copy.home.title}</h2>
         </div>
         <button type="button" className="yz-cta-circle" onClick={primaryAction} aria-label={primaryLabel}>
-          <ArrowRight size={26} strokeWidth={1.2}/>
+          <span className="yz-text-arrow" aria-hidden="true">→</span>
         </button>
       </section>
 
@@ -118,7 +118,7 @@ export function HomeView({
         <div className="yz-contact__body">
           <div>
             <p className="yz-contact__eyebrow">{copy.about.igPrefix}</p>
-            <a href="https://instagram.com/yuqazette" target="_blank" rel="noopener noreferrer">{copy.about.igLabel} <MoveUpRight size={13}/></a>
+            <a href="https://instagram.com/yuqazette" target="_blank" rel="noopener noreferrer">{copy.about.igLabel} <span className="yz-text-arrow" aria-hidden="true">↗</span></a>
           </div>
           <div>
             <p className="yz-contact__eyebrow">CORRESPONDENCE</p>
