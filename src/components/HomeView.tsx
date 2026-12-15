@@ -41,7 +41,8 @@ export function HomeView({
 
   return (
     <div className="space-y-16 sm:space-y-20">
-      <section className="relative pt-5 sm:pt-12 pb-4 space-y-8 sm:space-y-10">
+      <section className="yz-home-spread relative pt-5 sm:pt-10 pb-4 space-y-8 sm:space-y-10">
+        <div className="yz-home-hero relative grid lg:grid-cols-[minmax(0,1.12fr)_minmax(280px,.88fr)] gap-8 lg:gap-10 items-center">
         <div className="relative max-w-4xl space-y-5 sm:space-y-6">
           <div
             aria-hidden="true"
@@ -57,6 +58,17 @@ export function HomeView({
           <p className="text-base sm:text-lg text-stone leading-[1.8] max-w-[58ch]">
             {copy.home.lead}
           </p>
+        </div>
+        <div className="yz-home-art relative hidden lg:flex items-center justify-center min-h-[330px]" aria-hidden="true">
+          <div className="yz-home-art__orbit yz-home-art__orbit--outer" />
+          <div className="yz-home-art__orbit yz-home-art__orbit--inner" />
+          <div className="yz-home-art__core"><span>YZ</span><small>HUMAN<br />PATTERNS</small></div>
+          <span className="yz-home-art__axis yz-home-art__axis--top">INTROVERSION</span>
+          <span className="yz-home-art__axis yz-home-art__axis--right">INTUITION</span>
+          <span className="yz-home-art__axis yz-home-art__axis--bottom">PERCEPTION</span>
+          <span className="yz-home-art__axis yz-home-art__axis--left">THINKING</span>
+          <span className="yz-home-art__index">01 — 16 / THE TYPE ARCHIVE</span>
+        </div>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
