@@ -2022,3 +2022,7 @@
 /* The four result dimensions remain a single row on narrow phones */
 .yz-editorial .yz-result-plate .grid.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .yz-editorial .yz-result-plate .grid.grid-cols-4 > div { min-width: 0; }
+
+
+/* Single-line masthead: the brand already lives in the persistent top navigation */
+.yz-editorial .yz-cover__meta { justify-content: flex-end; }
