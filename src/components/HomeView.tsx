@@ -52,10 +52,10 @@ export function HomeView({
             <p className="yz-cover__lead">{copy.home.lead}</p>
             <div className="yz-cover__actions">
               <Button variant="primary" className="yz-primary-action" onClick={primaryAction}>
-                <span>{primaryLabel}</span><span className="yz-text-arrow" aria-hidden="true">→</span>
+                <span>{primaryLabel}</span><EditorialIcon name="external" size={16} />
               </Button>
               <button type="button" className="yz-text-action" onClick={onBrowseTypes}>
-                {copy.home.browse}<span className="yz-text-arrow" aria-hidden="true">↗</span>
+                {copy.home.browse}<EditorialIcon name="external" size={16} />
               </button>
             </div>
           </div>
@@ -76,7 +76,7 @@ export function HomeView({
         </div>
         <div className="yz-cover__foot">
           <span>A PERSONAL EXPLORATION OF COGNITIVE PREFERENCES</span>
-          <span className="yz-text-arrow" aria-hidden="true">↓</span>
+          <EditorialIcon name="axis" size={14} />
         </div>
       </section>
 
@@ -97,7 +97,7 @@ export function HomeView({
             <p>{copy.about.p1}</p>
             <p>{copy.about.p2}</p>
             <button type="button" className="yz-inline-link" onClick={onBrowseTypes}>
-              Explore the type archive <span className="yz-text-arrow" aria-hidden="true">↗</span>
+              Explore the type archive <EditorialIcon name="external" size={16} />
             </button>
           </div>
         </div>
@@ -109,7 +109,7 @@ export function HomeView({
           <h2>{lang === 'en' ? <>The first step is<br/><em>paying attention.</em></> : copy.home.title}</h2>
         </div>
         <button type="button" className="yz-cta-circle" onClick={primaryAction} aria-label={primaryLabel}>
-          <span className="yz-text-arrow" aria-hidden="true">→</span>
+          <EditorialIcon name="external" size={16} />
         </button>
       </section>
 
@@ -118,7 +118,7 @@ export function HomeView({
         <div className="yz-contact__body">
           <div>
             <p className="yz-contact__eyebrow">{copy.about.igPrefix}</p>
-            <a href="https://instagram.com/yuqazette" target="_blank" rel="noopener noreferrer">{copy.about.igLabel} <span className="yz-text-arrow" aria-hidden="true">↗</span></a>
+            <a href="https://instagram.com/yuqazette" target="_blank" rel="noopener noreferrer">{copy.about.igLabel} <EditorialIcon name="external" size={16} /></a>
           </div>
           <div>
             <p className="yz-contact__eyebrow">CORRESPONDENCE</p>
