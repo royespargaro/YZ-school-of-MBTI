@@ -22,8 +22,8 @@ function buildTypeCardCanvas(
 
   // Background midnight-slate canvas with subtle abyssal cerulean gradient
   const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-  bgGrad.addColorStop(0, '#111314');
-  bgGrad.addColorStop(0.55, '#151B1E');
+  bgGrad.addColorStop(0, '#090B0D');
+  bgGrad.addColorStop(0.55, '#111517');
   bgGrad.addColorStop(1, '#111314');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, width, height);
@@ -45,8 +45,8 @@ function buildTypeCardCanvas(
   // Top deep-teal to parchment rule
   const ruleGrad = ctx.createLinearGradient(40, 0, width - 40, 0);
   ruleGrad.addColorStop(0, '#064F6E');
-  ruleGrad.addColorStop(0.5, '#74AFC6');
-  ruleGrad.addColorStop(1, '#F5ECC2');
+  ruleGrad.addColorStop(0.5, '#83B8C5');
+  ruleGrad.addColorStop(1, '#E9EEF0');
   ctx.fillStyle = ruleGrad;
   ctx.fillRect(40, 40, width - 80, 3);
 
@@ -65,8 +65,8 @@ function buildTypeCardCanvas(
   }
 
   // Masthead text
-  ctx.fillStyle = '#B4B7A4';
-  ctx.font = '600 16px "DM Sans", system-ui, sans-serif';
+  ctx.fillStyle = '#B5C0C4';
+  ctx.font = '600 16px "Manrope", system-ui, sans-serif';
   ctx.fillText('YZ SCHOOL OF MBTI', 84, 96);
 
   const tempText = `${temperament.name[lang].toUpperCase()} · ${temperament.letters[lang]}`;
@@ -100,22 +100,22 @@ function buildTypeCardCanvas(
 
   // Monumental 4-letter type code
   ctx.fillStyle = '#F5ECC2';
-  ctx.font = '500 132px "Playfair Display", Georgia, serif';
+  ctx.font = '500 132px "Manrope", system-ui, sans-serif';
   ctx.fillText(code, 224, 268);
 
   // Archetype title
   ctx.fillStyle = '#74AFC6';
-  ctx.font = 'italic 500 38px "Playfair Display", Georgia, serif';
+  ctx.font = 'italic 500 38px "Manrope", system-ui, sans-serif';
   ctx.fillText(info.title[lang], 84, 326);
 
   // Summary prose
   ctx.fillStyle = '#B4B7A4';
-  ctx.font = '400 20px "DM Sans", system-ui, sans-serif';
+  ctx.font = '400 20px "Manrope", system-ui, sans-serif';
   ctx.fillText(info.summary[lang], 84, 372, 620);
 
   // Cognitive function stack signature
   ctx.fillStyle = '#F5ECC2';
-  ctx.font = '500 22px "Playfair Display", Georgia, serif';
+  ctx.font = '500 22px "Manrope", system-ui, sans-serif';
   ctx.fillText(fnStack.join('  →  '), 84, 434);
 
   // Right column: Center-anchored lean bars (zero percentages)
@@ -129,11 +129,11 @@ function buildTypeCardCanvas(
       const leanLabel = copy.profile.lean[getLeanLevel(s.d)];
 
       ctx.fillStyle = '#F5ECC2';
-      ctx.font = '700 16px "DM Sans", system-ui, sans-serif';
+      ctx.font = '700 16px "Manrope", system-ui, sans-serif';
       ctx.fillText(`${wonLetter} · ${letterName}`, startX, y);
 
       ctx.fillStyle = '#B4B7A4';
-      ctx.font = '500 14px "DM Sans", system-ui, sans-serif';
+      ctx.font = '500 14px "Manrope", system-ui, sans-serif';
       const lw = ctx.measureText(leanLabel).width;
       ctx.fillText(leanLabel, startX + barW - lw, y);
 
@@ -159,7 +159,7 @@ function buildTypeCardCanvas(
 
   // Footer colophon
   ctx.fillStyle = '#B4B7A4';
-  ctx.font = '400 14px "DM Sans", system-ui, sans-serif';
+  ctx.font = '400 14px "Manrope", system-ui, sans-serif';
   ctx.fillText('yuqazette · yz-school-of-mbti', 84, 558);
 
   return canvas;

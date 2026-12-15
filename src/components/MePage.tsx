@@ -22,11 +22,10 @@ import {
 } from '../utils/scoring';
 import { shareOrDownloadTypeCard } from '../utils/exportCard';
 import { MbtiEmblem } from './MbtiEmblem';
-import { ArchetypeCardArt } from './shared/ArchetypeCardArt';
 import { EditorialIcon } from './shared/EditorialIcon';
 import { LetterStrip } from './shared/LetterStrip';
 import { FunctionStack } from './shared/FunctionStack';
-import { MBTI_ARCANA_NUMERAL } from './shared/TarotFrame';
+
 import { Button, SectionHeader, Tile } from './ui';
 
 interface MePageProps {
@@ -118,11 +117,10 @@ export function MePage({
           <span>{pop.roman} · {code}</span>
         </div>
         <div className="relative flex flex-col items-center gap-3 sm:gap-3.5">
-          <ArchetypeCardArt
+          <MbtiEmblem
             code={code}
-            size="hero"
-            priority
-            className="w-28 sm:w-36"
+            strokeWidth={2.35}
+            className="w-24 h-24 sm:w-28 sm:h-28 text-[color-mix(in_srgb,var(--type-accent)_76%,var(--color-ivory))]"
           />
           <p className="text-[13px] font-medium text-stone">
             {copy.profile.res}
@@ -134,7 +132,7 @@ export function MePage({
         <div className="relative pt-5 space-y-3 border-t border-ivory/12">
           <h1
             tabIndex={-1}
-            className="font-serif italic text-[clamp(1.625rem,4.5vw,2.625rem)] font-medium text-ivory leading-tight focus:outline-none"
+            className="font-sans italic text-[clamp(1.625rem,4.5vw,2.625rem)] font-medium text-ivory leading-tight focus:outline-none"
           >
             {info.title[lang]}
           </h1>
@@ -159,14 +157,14 @@ export function MePage({
       {/* 1. Strengths & Growth edge cards */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Tile className="space-y-2">
-          <h2 className="font-serif text-2xl sm:text-[28px] font-medium text-ivory">
+          <h2 className="font-sans text-2xl sm:text-[28px] font-medium text-ivory">
             {copy.profile.strengths}
           </h2>
           <p className="text-[15px] sm:text-base text-stone leading-relaxed">{info.strengths[lang]}</p>
         </Tile>
 
         <Tile className="space-y-2">
-          <h2 className="font-serif text-2xl sm:text-[28px] font-medium text-ivory">
+          <h2 className="font-sans text-2xl sm:text-[28px] font-medium text-ivory">
             {copy.profile.growthEdge}
           </h2>
           <p className="text-[15px] sm:text-base text-stone leading-relaxed">{info.growthEdge[lang]}</p>
@@ -190,7 +188,7 @@ export function MePage({
                 className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4"
               >
                 <div className="flex items-baseline gap-3 min-w-0">
-                  <span className="font-serif text-3xl font-medium text-ivory leading-none w-7 shrink-0">
+                  <span className="font-sans text-3xl font-medium text-ivory leading-none w-7 shrink-0">
                     {letter}
                   </span>
                   <div className="min-w-0">
@@ -240,11 +238,11 @@ export function MePage({
                 onClick={() => onSelectType(neighbourCode)}
                 className="min-h-[44px] max-w-full inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 px-3.5 sm:px-4 py-2 rounded-[4px] border border-ivory/15 bg-ink hover:border-teal-text/55 hover:bg-vellum-elevated transition-colors duration-150 cursor-pointer text-left text-sm focus-visible:outline-2 focus-visible:outline-teal-text"
               >
-                <span className="font-serif text-base font-semibold text-ivory">
+                <span className="font-sans text-base font-semibold text-ivory">
                   {neighbourCode}
                 </span>
                 <span className="text-stone">·</span>
-                <span className="font-serif italic text-ivory/90">
+                <span className="font-sans italic text-ivory/90">
                   {TYPES[neighbourCode].title[lang]}
                 </span>
                 <span className="text-[13px] text-stone">
@@ -303,7 +301,7 @@ export function MePage({
                       <span className="font-mono text-[11px] tracking-[0.14em] text-muted">
                         {MBTI_ARCANA_NUMERAL[matchCode]}
                       </span>
-                      <span className="font-serif text-2xl font-medium text-ivory leading-none">
+                      <span className="font-sans text-2xl font-medium text-ivory leading-none">
                         {matchCode}
                       </span>
                     </div>
@@ -312,7 +310,7 @@ export function MePage({
                 </div>
 
                 <div className="relative space-y-1.5">
-                  <p className="font-serif italic text-lg text-ivory leading-snug">
+                  <p className="font-sans italic text-lg text-ivory leading-snug">
                     {matchInfo.title[lang]}
                   </p>
                   <p className="text-xs font-medium text-teal-text tabular-nums">
