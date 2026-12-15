@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check, Link2, RotateCcw, Share2 } from 'lucide-react';
+import { Check, Link2, RotateCcw, Share2 } from 'lucide-react';
 import {
   DichotomyLetter,
   FunctionCode,
@@ -243,7 +243,7 @@ export function MePage({
                 <span className="text-[13px] text-stone">
                   ({pair[0]}/{pair[1]} → {flippedLetter})
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-stone" aria-hidden="true" />
+                <span className="yz-text-arrow text-stone" aria-hidden="true">↗</span>
               </button>
             ))}
           </div>
@@ -265,7 +265,7 @@ export function MePage({
               className="min-h-[44px] inline-flex items-center gap-1 text-[13px] font-medium text-ivory hover:underline underline-offset-4 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-gold"
             >
               <span>{copy.profile.checkCompatibility}</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <span className="yz-text-arrow" aria-hidden="true">↗</span>
             </a>
           }
         />
@@ -301,7 +301,7 @@ export function MePage({
                       </span>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-stone shrink-0" aria-hidden="true" />
+                  <span className="yz-text-arrow text-stone shrink-0" aria-hidden="true">↗</span>
                 </div>
 
                 <div className="relative space-y-2">
@@ -329,7 +329,7 @@ export function MePage({
           }}
         >
           <span>{copy.profile.readFullProfile}</span>
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          <span className="yz-text-arrow" aria-hidden="true">→</span>
         </Button>
       </div>
 
