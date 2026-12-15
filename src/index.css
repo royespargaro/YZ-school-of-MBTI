@@ -1949,3 +1949,43 @@
   .yz-editorial .yz-matches .yz-match-rank-row > span > span:first-child { font-size: .62rem; }
   .yz-editorial .yz-matches .yz-match-rank-row > button:last-child { width: 30px; min-width: 30px; }
 }
+
+
+/* Type archive refinement — population is part of the profile, not a badge */
+.yz-editorial .yz-type-card {
+  background:
+    radial-gradient(ellipse 80% 100% at 0% 0%, color-mix(in srgb, var(--type-accent) 8%, transparent), transparent 70%),
+    linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.008) 58%),
+    rgba(25,23,19,.72);
+  border-color: color-mix(in srgb, var(--type-accent) 24%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 12px 28px rgba(0,0,0,.12);
+  backdrop-filter: blur(14px);
+  transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+.yz-editorial .yz-type-card:hover,
+.yz-editorial .yz-type-card:focus-visible {
+  border-color: color-mix(in srgb, var(--type-accent) 48%, transparent);
+  background:
+    radial-gradient(ellipse 85% 110% at 0% 0%, color-mix(in srgb, var(--type-accent) 12%, transparent), transparent 72%),
+    linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012) 58%),
+    rgba(25,23,19,.82);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 18px 38px rgba(0,0,0,.2);
+}
+.yz-editorial .yz-type-card__population {
+  border-color: color-mix(in srgb, var(--type-accent) 20%, transparent);
+}
+.yz-editorial .yz-type-card__discover {
+  letter-spacing: .16em;
+  opacity: .78;
+}
+.yz-editorial .yz-type-population {
+  border-color: color-mix(in srgb, var(--type-accent) 24%, transparent);
+  background: color-mix(in srgb, var(--type-accent) 5%, rgba(255,255,255,.015));
+}
+@media (max-width: 520px) {
+  .yz-editorial .yz-type-card { padding: 1rem; border-radius: .65rem; }
+  .yz-editorial .yz-type-card .grid { grid-template-columns: 5.25rem minmax(0,1fr); gap: .85rem; }
+  .yz-editorial .yz-type-card .grid > div:first-child svg { width: 4.75rem; height: 4.75rem; }
+  .yz-editorial .yz-type-card__population { margin-top: .55rem; padding-top: .55rem; }
+  .yz-editorial .yz-type-card__population > span:first-child { font-size: 1.25rem; }
+}
