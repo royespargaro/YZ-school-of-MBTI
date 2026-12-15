@@ -146,9 +146,8 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="yz-editorial relative min-h-dvh bg-ink text-ivory overflow-x-hidden">
-        <EngravedPlate lang={lang} prominent={effectivePage === 'home'} />
-
-        <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-3 pb-[calc(32px+env(safe-area-inset-bottom))]">
+        <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-4 pb-[calc(32px+env(safe-area-inset-bottom))]">
+          <EngravedPlate lang={lang} prominent={effectivePage === 'home'} />
           <TopNav
             lang={lang}
             route={route}
@@ -164,7 +163,7 @@ export default function App() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             data-editorial-page={effectivePage}
-            className="pt-7 sm:pt-12"
+            className="relative z-10 pt-7 sm:pt-12"
           >
             {effectivePage === 'home' && (
               <HomeView
