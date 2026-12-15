@@ -427,7 +427,7 @@ export function CompatibilityView({
               </button>
               {typeB !== typeA && (
                 <button type="button" onClick={() => onSelectType(typeB)} className="min-h-[40px] inline-flex items-center gap-1 text-[12px] font-medium text-stone hover:text-ivory underline underline-offset-4 cursor-pointer whitespace-nowrap">
-                  {typeB} · {compatCopy.openProfile}<ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  {typeB} · {compatCopy.openProfile}<span className="yz-text-arrow" aria-hidden="true">↗</span>
                 </button>
               )}
             </div>
