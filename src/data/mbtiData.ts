@@ -646,7 +646,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Melambat sejenak untuk mendengarkan kekhawatiran personal tim sebelum memutuskan arah.',
       en: 'Slowing down to hear personal concerns and nuance before locking in a direction.',
     },
-    famous: ['Alexander the Great', 'Julius Caesar', 'Napoleon Bonaparte', 'Margaret Thatcher', 'Steve Jobs'],
+    famous: ['Julius Caesar', 'Napoleon Bonaparte', 'Margaret Thatcher', 'Steve Jobs'],
   },
   ENTP: {
     code: 'ENTP',
@@ -862,7 +862,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Menimbang dampak jangka panjang sebelum mengambil risiko besar secara spontan.',
       en: 'Pausing to weigh longer-term consequences before leaping into high-stakes action.',
     },
-    famous: ['Theodore Roosevelt', 'Ernest Hemingway', 'Madonna', 'Winston Churchill', 'Genghis Khan'],
+    famous: ['Theodore Roosevelt', 'Ernest Hemingway', 'Madonna', 'Winston Churchill', 'Genghis Khan', 'Alexander the Great'],
   },
   ESFP: {
     code: 'ESFP',
