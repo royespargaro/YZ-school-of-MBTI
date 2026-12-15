@@ -22,7 +22,7 @@ export function FunctionsView({ lang, highlightedFn, onSelectType }: FunctionsVi
   const copy = UI_COPY[lang];
 
   return (
-    <section className="space-y-10">
+    <section className="space-y-14 sm:space-y-16">
       <header className="relative pb-6 space-y-2">
         <div
           aria-hidden="true"
@@ -62,7 +62,7 @@ export function FunctionsView({ lang, highlightedFn, onSelectType }: FunctionsVi
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {group.pair.map((fnCode) => {
                   const fn = FUNCTIONS[fnCode];
                   const domTypes = ALL_CODES.filter((c) => deriveStack(c)[0] === fnCode);
@@ -77,7 +77,7 @@ export function FunctionsView({ lang, highlightedFn, onSelectType }: FunctionsVi
                     <div
                       key={fnCode}
                       id={`learn-${fnCode.toLowerCase()}`}
-                      className={`scroll-mt-20 p-6 rounded-xl border flex flex-col justify-between gap-4 backdrop-blur-sm transition-colors duration-150 ${
+                      className={`scroll-mt-20 p-5 sm:p-6 rounded-md border flex flex-col justify-between gap-4 transition-colors duration-150 ${
                         isHighlighted
                           ? 'border-amber-gold bg-gradient-to-b from-amber-gold/16 via-vellum-elevated/82 to-vellum/65'
                           : 'border-ivory/14 bg-gradient-to-b from-vellum-elevated/72 to-vellum/55'
