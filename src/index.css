@@ -1667,3 +1667,265 @@
   .yz-editorial .yz-type-card::before,
   .yz-editorial [data-editorial-page] { animation: none !important; }
 }
+
+
+/* Mobile compatibility repair — preserve the editorial palette, remove clipped controls */
+@media (max-width: 767px) {
+  .yz-editorial,
+  .yz-editorial main,
+  .yz-editorial [data-editorial-page],
+  .yz-editorial .yz-matches,
+  .yz-editorial .yz-match-workspace,
+  .yz-editorial .yz-match-result,
+  .yz-editorial .yz-matches > section {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .yz-editorial .yz-matches { overflow-x: clip; }
+  .yz-editorial .yz-match-selectors {
+    grid-template-columns: minmax(0,1fr);
+    gap: .65rem;
+    width: 100%;
+  }
+  .yz-editorial .yz-match-selector {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: .95rem 1rem;
+  }
+  .yz-editorial .yz-match-selector > div:first-child,
+  .yz-editorial .yz-match-selector [data-mbti] {
+    min-width: 0;
+  }
+  .yz-editorial .yz-match-selector [data-mbti] {
+    display: grid;
+    grid-template-columns: 2rem minmax(0,1fr);
+    align-items: center;
+    gap: .7rem;
+    flex-wrap: nowrap;
+  }
+  .yz-editorial .yz-match-selector [data-mbti] > svg {
+    width: 2rem;
+    height: 2rem;
+    margin: 0;
+  }
+  .yz-editorial .yz-match-selector select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding-inline: .65rem 1.5rem;
+    font-size: clamp(.95rem, 4vw, 1.1rem);
+    text-overflow: clip;
+  }
+  .yz-editorial .yz-match-swap {
+    justify-self: center;
+    width: auto;
+    min-width: 44px;
+    min-height: 38px;
+    height: 38px;
+    padding-inline: 1rem;
+    border-radius: 999px !important;
+  }
+  .yz-editorial .yz-match-result { min-width: 0; padding: 1rem; }
+  .yz-editorial .yz-match-result > div.grid {
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: start;
+    gap: .65rem;
+  }
+  .yz-editorial .yz-match-result > div.grid > div:first-child,
+  .yz-editorial .yz-match-result > div.grid > div:first-child > div:first-child {
+    min-width: 0;
+  }
+  .yz-editorial .yz-match-result > div.grid > div:first-child > div:first-child {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0,1fr) 1.1rem 2.5rem minmax(0,1fr);
+    align-items: center;
+    gap: .45rem;
+  }
+  .yz-editorial .yz-match-result .compatibility-hero__type-mark {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .yz-editorial .yz-match-result .compatibility-hero__type-mark svg {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+  .yz-editorial .yz-match-result > div.grid > div:first-child > div:first-child > div {
+    min-width: 0;
+  }
+  .yz-editorial .yz-match-result > div.grid > div:first-child > div:first-child .font-serif {
+    font-size: clamp(1.45rem, 7vw, 2rem);
+  }
+  .yz-editorial .yz-match-result > div.grid > div:first-child > div:first-child .text-stone {
+    overflow-wrap: anywhere;
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .yz-editorial .yz-match-result__score {
+    min-width: 4.25rem;
+    padding-left: .55rem;
+  }
+  .yz-editorial .yz-match-result__score > span:last-child {
+    font-size: clamp(2.25rem, 10vw, 3rem);
+  }
+  .yz-editorial .yz-match-stack-table { width: 100%; overflow: visible; }
+  .yz-editorial .yz-match-stack-table table {
+    width: 100%;
+    table-layout: fixed;
+    min-width: 0;
+    font-size: .76rem;
+  }
+  .yz-editorial .yz-match-stack-table th,
+  .yz-editorial .yz-match-stack-table td {
+    min-width: 0;
+    padding-inline: .25rem;
+    overflow-wrap: anywhere;
+  }
+  .yz-editorial .yz-match-stack-table th:first-child,
+  .yz-editorial .yz-match-stack-table td:first-child { width: 25%; }
+  .yz-editorial .yz-match-stack-table th:nth-child(2),
+  .yz-editorial .yz-match-stack-table th:nth-child(4),
+  .yz-editorial .yz-match-stack-table td:nth-child(2),
+  .yz-editorial .yz-match-stack-table td:nth-child(4) { width: 18%; }
+  .yz-editorial .yz-match-stack-table th:nth-child(3),
+  .yz-editorial .yz-match-stack-table td:nth-child(3) { width: 39%; }
+  .yz-editorial .yz-match-stack-table td button { min-width: 0; gap: .2rem; }
+  .yz-editorial .yz-match-dimensions { gap: .4rem; }
+  .yz-editorial .yz-match-dimensions button {
+    min-width: 0;
+    padding-inline: .2rem;
+  }
+  .yz-editorial .yz-match-dimensions button > div:last-child {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    font-size: .68rem;
+  }
+  .yz-editorial .yz-match-filters {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    width: 100%;
+    max-width: 100%;
+    border-radius: 16px;
+    gap: .35rem;
+    padding: .4rem;
+  }
+  .yz-editorial .yz-match-filters button {
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+    padding: .5rem .45rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    line-height: 1.25;
+    font-size: .72rem;
+    border-radius: 10px;
+  }
+  .yz-editorial .yz-matches .yz-match-rank-row {
+    min-width: 0;
+    border-left-width: 2px;
+    border-left-color: transparent;
+  }
+  .yz-editorial .yz-matches .yz-match-rank-row:has(button[aria-pressed="true"]) {
+    border-left-color: var(--yz-brass);
+  }
+  .yz-editorial .yz-matches .yz-match-rank-row > button:first-child {
+    min-width: 0;
+    gap: .4rem;
+    padding-inline: .45rem;
+  }
+  .yz-editorial .yz-matches .yz-match-rank-row > button:first-child > span:first-child {
+    min-width: 0;
+    gap: .4rem;
+  }
+  .yz-editorial .yz-matches .yz-match-rank-row > button:first-child > span:last-child {
+    min-width: 0;
+    width: auto;
+    overflow-wrap: anywhere;
+  }
+  .yz-editorial .yz-matches .yz-match-rank-row > button:first-child > span:last-child > span:first-child {
+    max-width: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .yz-editorial .yz-match-matrix {
+    width: 100%;
+    max-width: 100%;
+    padding: .25rem;
+    overflow: hidden;
+  }
+  .yz-editorial .yz-match-matrix table {
+    width: 100%;
+    min-width: 0 !important;
+    table-layout: fixed;
+    border-spacing: 1px;
+  }
+  .yz-editorial .yz-match-matrix th {
+    padding: .1rem 0;
+    font-size: 7px !important;
+    letter-spacing: 0;
+  }
+  .yz-editorial .yz-match-matrix td button {
+    min-width: 0;
+    height: clamp(1.15rem, 4.6vw, 1.45rem);
+    min-height: 0;
+    padding: 0;
+    border-radius: 3px;
+    font-size: 8px;
+  }
+  .yz-editorial .yz-matches > header > div[role="group"] {
+    width: 100%;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .yz-editorial .yz-matches > header > div[role="group"] button {
+    min-width: 0;
+    white-space: normal;
+    font-size: .76rem;
+    padding-inline: .35rem;
+  }
+  .yz-editorial .yz-matches section,
+  .yz-editorial .yz-matches article { min-width: 0; }
+}
+@media (max-width: 390px) {
+  .yz-editorial .yz-match-result > div.grid > div:first-child > div:first-child {
+    grid-template-columns: 2.15rem minmax(0,1fr) 1rem 2.15rem minmax(0,1fr);
+    gap: .3rem;
+  }
+  .yz-editorial .yz-match-result .compatibility-hero__type-mark {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+  .yz-editorial .yz-match-result .compatibility-hero__type-mark svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .yz-editorial .yz-match-result > div.grid > div:first-child > div:first-child .font-serif {
+    font-size: 1.4rem;
+  }
+  .yz-editorial .yz-match-dimensions { gap: .25rem; }
+  .yz-editorial .yz-match-dimensions button > div:last-child { font-size: .62rem; }
+}
+
+/* Carl Jung engraving is atmospheric artwork, not a separate mobile content block */
+.yz-engraved-plate {
+  z-index: 0;
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .yz-engraved-plate {
+    top: 0;
+    right: 0;
+    left: auto;
+    width: min(100vw, 390px);
+    height: 250px;
+    opacity: .24 !important;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.52) 58%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.52) 58%, transparent 100%);
+  }
+  .yz-engraved-plate svg { opacity: .72; }
+}
