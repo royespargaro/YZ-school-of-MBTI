@@ -146,10 +146,6 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="yz-editorial relative min-h-dvh bg-ink text-ivory overflow-x-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_80%_45%_at_50%_-8%,color-mix(in_srgb,var(--color-amber-gold)_8%,transparent),transparent_72%)]"
-        />
         <EngravedPlate lang={lang} prominent={effectivePage === 'home'} />
 
         <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-3 pb-[calc(32px+env(safe-area-inset-bottom))]">
