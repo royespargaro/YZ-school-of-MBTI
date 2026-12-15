@@ -2728,3 +2728,36 @@
     font-size: 1.35rem;
   }
 }
+
+
+/* Editorial icon + compact compatibility refinements */
+.yz-editorial .yz-match-result,
+.yz-editorial .yz-match-result > *,
+.yz-editorial .yz-match-metrics > * {
+  min-width: 0;
+}
+.yz-editorial .yz-match-result {
+  overflow-x: hidden;
+}
+.yz-editorial .yz-match-stack-table .yz-relation-badge--mirror {
+  height: 28px;
+  min-height: 28px;
+  padding-inline: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.yz-editorial .yz-match-dimensions button {
+  min-height: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.yz-editorial .yz-match-metric--mirror .align-middle,
+.yz-editorial .yz-match-result p .align-middle {
+  vertical-align: middle;
+}
