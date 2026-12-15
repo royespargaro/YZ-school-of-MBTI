@@ -904,3 +904,147 @@
 @media (prefers-reduced-motion: reduce) {
   .yz-cta-circle,.yz-editorial .yz-primary-action { transition: none; }
 }
+
+
+/* =========================================================
+   YZ SCHOOL OF MBTI — softer, seamless, interactive revision
+   ========================================================= */
+.yz-editorial {
+  --yz-paper: #eee9df;
+  --yz-paper-dim: #aaa69d;
+  --yz-ink: #11120f;
+  --yz-brass: #c5a779;
+}
+.yz-editorial::before { opacity: .09; }
+.yz-editorial .yz-topbar {
+  border-bottom: 1px solid rgba(238,233,223,.09);
+  min-height: 76px;
+  backdrop-filter: blur(18px);
+}
+.yz-editorial .yz-topbar > div > button:first-child {
+  font-family: var(--yz-display); font-size: clamp(1.15rem,2vw,1.55rem);
+  letter-spacing: -.055em; color: var(--yz-paper);
+}
+.yz-editorial .yz-topbar nav button[aria-current="page"]::after { bottom: -.65rem; }
+
+/* Seamless hero: translucent layers instead of framed blocks */
+.yz-institute-home { gap: clamp(3.5rem,7vw,6.5rem); }
+.yz-cover {
+  min-height: min(760px,calc(100svh - 100px));
+  border: 0;
+  background:
+    radial-gradient(ellipse 55% 70% at 78% 46%, rgba(160,133,94,.13), transparent 72%),
+    radial-gradient(ellipse 48% 60% at 15% 12%, rgba(110,126,117,.12), transparent 70%);
+  isolation: isolate;
+}
+.yz-cover::before {
+  content: ""; position: absolute; z-index: -1; inset: -12%;
+  background: radial-gradient(ellipse at 72% 50%, rgba(194,166,123,.12), transparent 45%);
+  filter: blur(38px); animation: yz-ambient-drift 14s ease-in-out infinite alternate;
+}
+.yz-cover::after {
+  content: ""; position: absolute; z-index: -1; left: -12%; right: -12%; bottom: 0; height: 35%;
+  background: linear-gradient(180deg,transparent,rgba(17,18,15,.8));
+  pointer-events: none;
+}
+.yz-cover__meta { border-bottom-color: rgba(238,233,223,.07); }
+.yz-cover__body { grid-template-columns: minmax(0,1.12fr) minmax(300px,.88fr); gap: clamp(1.5rem,4vw,4rem); }
+.yz-cover h1 { font-size: clamp(4rem,8vw,8rem); max-width: 10ch; }
+.yz-cover__lead { color: rgba(238,233,223,.72); max-width: 46ch; }
+.yz-cover__foot { border-top-color: rgba(238,233,223,.08); }
+.yz-specimen { filter: drop-shadow(0 28px 70px rgba(0,0,0,.22)); }
+.yz-specimen::before,.yz-specimen::after { border-radius: 50%; border-color: rgba(197,167,121,.13); }
+.yz-specimen__ring { border-color: rgba(197,167,121,.27); }
+.yz-specimen__ring--two { border-color: rgba(238,233,223,.16); }
+.yz-specimen__axis { background: rgba(238,233,223,.12); }
+.yz-specimen__core span { color: rgba(238,233,223,.94); }
+.yz-specimen__core small { color: rgba(197,167,121,.9); }
+.yz-principles { border-color: rgba(238,233,223,.09); }
+.yz-principle + .yz-principle { border-left-color: rgba(238,233,223,.09); }
+.yz-method { border-top-color: rgba(238,233,223,.09); }
+.yz-institute-cta {
+  border: 1px solid rgba(238,233,223,.09); border-radius: 30px;
+  background: linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+  backdrop-filter: blur(24px); box-shadow: 0 24px 80px rgba(0,0,0,.16);
+}
+.yz-cta-circle { border-radius: 50%; }
+.yz-contact { border-top-color: rgba(238,233,223,.09); }
+.yz-editorial .yz-primary-action { border-radius: 999px; padding-inline: 1.6rem; }
+.yz-text-action,.yz-inline-link { border-radius: 999px; }
+
+/* Rounded glass surfaces as a consistent component language */
+.yz-editorial [data-editorial-page] .rounded-xl.border,
+.yz-editorial [data-editorial-page] .rounded-2xl.border,
+.yz-editorial [data-editorial-page] .rounded-md.border {
+  border-radius: 24px; border-color: rgba(238,233,223,.12);
+  background: linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+  backdrop-filter: blur(18px); box-shadow: 0 18px 55px rgba(0,0,0,.13);
+}
+.yz-editorial [data-editorial-page] button,
+.yz-editorial [data-editorial-page] a { transition-timing-function: cubic-bezier(.2,.75,.25,1); }
+.yz-editorial [data-editorial-page] button:active,
+.yz-editorial [data-editorial-page] a:active { transform: scale(.985); }
+
+/* Type cards: sixteen distinct identities, one fluid catalogue */
+.yz-type-card {
+  --card-accent: var(--type-accent, #c5a779);
+  min-height: 260px;
+  padding: 1.35rem;
+  border-radius: 28px !important;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 80% 85% at 0% 0%, color-mix(in srgb,var(--card-accent) 16%,transparent),transparent 76%),
+    linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018)) !important;
+  border: 1px solid color-mix(in srgb,var(--card-accent) 24%,transparent) !important;
+  backdrop-filter: blur(22px);
+  box-shadow: 0 14px 44px rgba(0,0,0,.12);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), border-color .35s, box-shadow .45s, background .35s;
+}
+.yz-type-card::before {
+  content: ""; position: absolute; z-index: -1; width: 220px; height: 220px;
+  right: -105px; top: -110px; border-radius: 50%;
+  background: radial-gradient(circle,color-mix(in srgb,var(--card-accent) 23%,transparent),transparent 68%);
+  filter: blur(9px); opacity: .7; transition: transform .65s cubic-bezier(.2,.8,.2,1),opacity .4s;
+}
+.yz-type-card::after {
+  content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit;
+  background: linear-gradient(125deg,rgba(255,255,255,.065),transparent 42%,rgba(255,255,255,.018));
+  opacity: .7; pointer-events: none;
+}
+.yz-type-card:hover,.yz-type-card:focus-visible {
+  transform: translateY(-7px) scale(1.012);
+  border-color: color-mix(in srgb,var(--card-accent) 62%,transparent) !important;
+  box-shadow: 0 28px 70px -25px color-mix(in srgb,var(--card-accent) 32%,rgba(0,0,0,.7));
+}
+.yz-type-card:hover::before,.yz-type-card:focus-visible::before { transform: scale(1.35) translate(-10px,12px); opacity: 1; }
+.yz-type-card--you { box-shadow: 0 20px 65px -28px rgba(197,167,121,.55); }
+.yz-type-card__discover { color: rgba(238,233,223,.54); transition: color .3s; }
+.yz-type-card__arrow { font-size: 17px; color: var(--card-accent); transform: translate(0,0); transition: transform .3s; }
+.yz-type-card:hover .yz-type-card__discover,.yz-type-card:focus-visible .yz-type-card__discover { color: var(--yz-paper); }
+.yz-type-card:hover .yz-type-card__arrow,.yz-type-card:focus-visible .yz-type-card__arrow { transform: translate(4px,-4px); }
+.yz-editorial [data-editorial-page="types"] nav a { border-radius: 999px; }
+.yz-editorial [data-editorial-page="types"] input[type="search"] {
+  border-radius: 999px; background: rgba(255,255,255,.045); border-color: rgba(238,233,223,.14);
+  backdrop-filter: blur(16px);
+}
+.yz-editorial [data-editorial-page="types"] header { border-bottom-color: rgba(238,233,223,.09); }
+.yz-editorial [data-editorial-page="types"] .yz-type-card .font-serif.text-2xl { letter-spacing: -.04em; }
+
+/* Smooth, intentional movement — no animation when the user asks for less */
+@keyframes yz-ambient-drift {
+  from { transform: translate3d(-1.5%,0,0) scale(.96); }
+  to { transform: translate3d(2%,1.5%,0) scale(1.06); }
+}
+@media (max-width: 767px) {
+  .yz-cover { min-height: 0; }
+  .yz-cover__body { gap: .8rem; }
+  .yz-specimen { width: min(70vw,300px); margin-top: .7rem; }
+  .yz-type-card { min-height: 0; padding: 1.15rem; border-radius: 24px !important; }
+  .yz-type-card__discover { margin-top: 1rem; }
+  .yz-editorial .yz-topbar { backdrop-filter: blur(20px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yz-cover::before { animation: none; }
+  .yz-type-card,.yz-type-card::before,.yz-type-card__arrow { transition: none; }
+  .yz-type-card:hover,.yz-type-card:focus-visible { transform: none; }
+}
