@@ -2375,3 +2375,101 @@
 @media (prefers-reduced-motion: reduce) {
   .yz-editorial * { scroll-behavior: auto; }
 }
+
+
+/* Final system calibration — preserve type identities and use accents with restraint. */
+@layer base {
+  :root {
+    --yz-black: #111314;
+    --yz-charcoal: #15191A;
+    --yz-panel: #1B2427;
+    --yz-panel-raised: #202B2E;
+    --yz-teal: #064F6E;
+    --yz-teal-bright: #78B5C4;
+    --yz-parchment: #F5ECC2;
+    --yz-parchment-muted: #C5C7BC;
+    --yz-line: rgba(245,236,194,.12);
+    --yz-line-strong: rgba(245,236,194,.2);
+  }
+}
+.yz-editorial {
+  --yz-surface: var(--yz-charcoal);
+  --yz-surface-raised: var(--yz-panel);
+  --yz-surface-high: var(--yz-panel-raised);
+  --yz-border-soft: var(--yz-line);
+  --yz-border-strong: var(--yz-line-strong);
+  --yz-muted: var(--yz-parchment-muted);
+}
+
+/* Neutral components stay neutral; type-specific accents remain type-specific. */
+.yz-editorial [data-mbti] {
+  --component-accent: var(--type-accent);
+  border-color: color-mix(in srgb, var(--type-accent) 26%, transparent);
+}
+.yz-editorial [data-mbti] [class*="text-amber"],
+.yz-editorial [data-mbti] [class*="text-gold"] {
+  color: var(--type-accent) !important;
+}
+.yz-editorial [data-mbti] [class*="border-amber"],
+.yz-editorial [data-mbti] [class*="border-gold"] {
+  border-color: color-mix(in srgb, var(--type-accent) 45%, transparent) !important;
+}
+.yz-editorial [data-mbti] [class*="bg-amber"],
+.yz-editorial [data-mbti] [class*="bg-gold"] {
+  background-color: color-mix(in srgb, var(--type-accent) 16%, var(--yz-charcoal)) !important;
+}
+
+/* Keep the brand accent scarce: only primary actions use a solid teal fill. */
+.yz-editorial .yz-primary-action,
+.yz-editorial button[data-primary="true"],
+.yz-editorial a[data-primary="true"] {
+  background: var(--yz-teal) !important;
+  color: var(--yz-parchment) !important;
+  border-color: rgba(120,181,196,.4) !important;
+}
+.yz-editorial .yz-primary-action:hover,
+.yz-editorial button[data-primary="true"]:hover,
+.yz-editorial a[data-primary="true"]:hover {
+  background: #0A617F !important;
+}
+.yz-editorial :focus-visible {
+  outline-color: var(--yz-teal-bright);
+}
+.yz-editorial input:focus-visible,
+.yz-editorial select:focus-visible,
+.yz-editorial textarea:focus-visible {
+  border-color: var(--yz-teal-bright) !important;
+  box-shadow: 0 0 0 3px rgba(6,79,110,.24) !important;
+}
+
+/* Use subtle surface contrast instead of drawing a border around every block. */
+.yz-editorial .yz-result-plate,
+.yz-editorial .yz-type-plate,
+.yz-editorial .compatibility-hero,
+.yz-editorial .yz-golden-pair,
+.yz-editorial .yz-type-card {
+  border-color: var(--yz-line-strong);
+}
+.yz-editorial .yz-result-plate,
+.yz-editorial .yz-type-plate,
+.yz-editorial .compatibility-hero {
+  box-shadow: 0 22px 56px rgba(0,0,0,.24), inset 0 1px 0 rgba(245,236,194,.035);
+}
+.yz-editorial .yz-type-card,
+.yz-editorial .yz-golden-pair {
+  box-shadow: inset 0 1px 0 rgba(245,236,194,.025), 0 10px 26px rgba(0,0,0,.14);
+}
+
+/* Keep teal illumination localized to the brand artwork and active controls. */
+.yz-editorial .yz-home-art__core {
+  background: radial-gradient(circle at 35% 25%, #20343B, var(--yz-black) 74%);
+}
+.yz-editorial .yz-home-art__orbit,
+.yz-editorial .yz-result-plate::before,
+.yz-editorial .yz-type-plate::before {
+  border-color: rgba(120,181,196,.3);
+}
+.yz-editorial [aria-current="page"],
+.yz-editorial [role="tab"][aria-selected="true"] {
+  color: var(--yz-teal-bright);
+}
