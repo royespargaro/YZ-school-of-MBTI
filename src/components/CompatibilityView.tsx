@@ -148,7 +148,7 @@ export function CompatibilityView({
   const previewLevel = getCompatibilityLevel(activePreview.pct);
 
   return (
-    <section className="space-y-10">
+    <section className="space-y-14 sm:space-y-16">
       {/* Header: Title + Info button for Methodology sheet, full-width segmented toggle below on mobile */}
       <header className="relative pb-6 space-y-4">
         <div
@@ -301,7 +301,7 @@ export function CompatibilityView({
 
         {mode === 'studio' && (
           /* Result Card at same width directly below selectors */
-          <div className="relative overflow-hidden rounded-2xl border border-amber-gold/25 bg-gradient-to-br from-vellum-elevated/84 via-vellum/65 to-ink/75 backdrop-blur-md px-5 py-6 sm:p-8 space-y-6">
+          <div className="relative overflow-hidden border-y border-amber-gold/25 bg-transparent px-2 py-7 sm:py-9 space-y-6">
             <TarotFrame tone="amber" />
             <div
               aria-hidden="true"
