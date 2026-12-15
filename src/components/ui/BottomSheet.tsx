@@ -105,7 +105,7 @@ export function BottomSheet({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative z-10 w-full sm:max-w-xl max-h-[86dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-ivory/18 bg-gradient-to-b from-vellum-elevated/95 to-vellum/95 backdrop-blur-xl p-6 shadow-2xl space-y-4 pb-[calc(24px+env(safe-area-inset-bottom))] sm:pb-6 focus:outline-none"
+        className="relative z-10 w-full sm:max-w-xl max-h-[86dvh] overflow-y-auto rounded-t-xl sm:rounded-xl border border-ivory/18 bg-[#1B1915] p-6 shadow-xl space-y-5 pb-[calc(24px+env(safe-area-inset-bottom))] sm:pb-6 focus:outline-none"
       >
         <div className="flex items-start justify-between gap-4 border-b border-ivory/12 pb-3">
           <div className="space-y-1 min-w-0">
