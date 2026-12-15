@@ -4,6 +4,7 @@ import {
   FUNCTIONS,
   Lang,
   MbtiCode,
+  STACK_ROLE_GUIDES,
   TYPES,
   UI_COPY,
 } from '../data/mbtiData';
@@ -38,6 +39,50 @@ export function FunctionsView({ lang, highlightedFn, onSelectType }: FunctionsVi
           {copy.functions.subtitle}
         </p>
       </header>
+
+      <section className="space-y-4">
+        <div className="pb-3 border-b border-ivory/12 space-y-1">
+          <h2 className="font-serif text-2xl sm:text-[28px] font-medium text-ivory leading-tight">
+            {copy.functions.stackRolesHeading}
+          </h2>
+          <p className="text-[15px] text-stone max-w-2xl leading-relaxed">
+            {copy.functions.stackRolesSubtitle}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {STACK_ROLE_GUIDES.map((item) => (
+            <article
+              key={item.position}
+              className="p-5 sm:p-6 rounded-md border border-ivory/14 bg-gradient-to-b from-vellum-elevated/72 to-vellum/55 flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-2">
+                <div className="flex items-baseline justify-between gap-3">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-serif text-2xl text-amber-gold tabular-nums leading-none">
+                      {item.position}
+                    </span>
+                    <h3 className="font-serif text-[22px] font-medium text-ivory leading-snug">
+                      {item.role[lang]}
+                    </h3>
+                  </div>
+                  <span className="text-[13px] font-medium text-ivory/75">
+                    {item.everydayTag[lang]}
+                  </span>
+                </div>
+
+                <p className="text-[15px] text-stone leading-relaxed">
+                  {item.everyday[lang]}
+                </p>
+              </div>
+
+              <p className="pt-2.5 border-t border-ivory/10 text-[13px] text-stone/90 leading-relaxed">
+                {item.balanceNote[lang]}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <div className="space-y-10">
         {CORE_FUNCTION_GROUPS.map((group) => {

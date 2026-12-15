@@ -9,6 +9,7 @@
   --color-ivory: #F3EFE6;
   --color-stone: #B8B2A6;
   --color-amber-gold: #D99B43;
+  --color-mirror: #6FD0C2;
 }
 
 @layer base {
@@ -2025,3 +2026,79 @@
 
 /* Single-line masthead: the brand already lives in the persistent top navigation */
 .yz-editorial .yz-cover__meta { justify-content: flex-end; }
+
+/* Compatibility pair metrics & mirror-axis highlights */
+.yz-editorial .yz-match-metric--mirror {
+  border-color: color-mix(in srgb, var(--color-mirror) 42%, transparent) !important;
+  background: color-mix(in srgb, var(--color-mirror) 8%, rgba(255,255,255,.018)) !important;
+}
+.yz-editorial .yz-match-metric__value--mirror {
+  color: var(--color-mirror);
+}
+.yz-editorial .yz-match-result tr.yz-stack-row--mirror td {
+  background: color-mix(in srgb, var(--color-mirror) 6%, transparent);
+}
+.yz-editorial .yz-match-result tr.yz-stack-row--mirror td:first-child {
+  box-shadow: inset 3px 0 0 var(--color-mirror);
+  padding-left: .65rem;
+}
+.yz-editorial .yz-match-result tr.yz-stack-row--shared td {
+  background: color-mix(in srgb, var(--color-amber-gold) 5%, transparent);
+}
+.yz-editorial .yz-match-result tr.yz-stack-row--shared td:first-child {
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--color-amber-gold) 65%, transparent);
+  padding-left: .65rem;
+}
+.yz-editorial .yz-relation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .18rem .55rem;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.yz-editorial .yz-relation-badge--mirror {
+  color: var(--color-mirror);
+  background: color-mix(in srgb, var(--color-mirror) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-mirror) 48%, transparent);
+}
+.yz-editorial .yz-relation-badge--shared {
+  color: var(--color-amber-gold);
+  background: color-mix(in srgb, var(--color-amber-gold) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-amber-gold) 38%, transparent);
+}
+
+/* 8 Golden Mirror Pair hero cards */
+.yz-editorial .yz-golden-pair {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px !important;
+  border: 1px solid color-mix(in srgb, var(--color-amber-gold) 30%, transparent) !important;
+  background:
+    radial-gradient(ellipse 90% 85% at 50% 0%, color-mix(in srgb, var(--color-amber-gold) 13%, transparent), transparent 72%),
+    linear-gradient(155deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .01) 60%),
+    rgba(25, 23, 19, .78) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-amber-gold) 16%, transparent), 0 10px 28px rgba(0, 0, 0, .14) !important;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+.yz-editorial .yz-golden-pair:hover,
+.yz-editorial .yz-golden-pair:focus-visible {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--color-amber-gold) 65%, transparent) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-amber-gold) 28%, transparent),
+    0 18px 42px -18px color-mix(in srgb, var(--color-amber-gold) 36%, rgba(0, 0, 0, .75)) !important;
+}
+.yz-editorial .yz-golden-pair[aria-pressed="true"] {
+  border-color: var(--color-amber-gold) !important;
+  background:
+    radial-gradient(ellipse 95% 95% at 50% 0%, color-mix(in srgb, var(--color-amber-gold) 22%, transparent), transparent 74%),
+    linear-gradient(155deg, color-mix(in srgb, var(--color-amber-gold) 9%, transparent), rgba(25, 23, 19, .92)) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-amber-gold) 42%, transparent),
+    0 20px 46px -18px color-mix(in srgb, var(--color-amber-gold) 45%, rgba(0, 0, 0, .8)) !important;
+}
+
+

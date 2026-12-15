@@ -393,6 +393,127 @@ export const DESIGN_PRINCIPLES: readonly { id: string; en: string }[] = [
   },
 ];
 
+export interface StackRoleGuide {
+  position: string;
+  role: { id: string; en: string };
+  everydayTag: { id: string; en: string };
+  everyday: { id: string; en: string };
+  balanceNote: { id: string; en: string };
+}
+
+export const STACK_ROLE_GUIDES: readonly StackRoleGuide[] = [
+  {
+    position: '01',
+    role: { id: 'Dominan', en: 'Dominant' },
+    everydayTag: { id: 'Mode utama sehari-hari', en: 'Default autopilot' },
+    everyday: {
+      id: 'Lensa pertama yang aktif tanpa banyak usaha saat kamu membaca situasi, mencari solusi, dan mengambil keputusan harian.',
+      en: 'Your most effortless lens on the world—what you rely on automatically when reading situations, solving problems, and making daily choices.',
+    },
+    balanceNote: {
+      id: 'Terasa paling alami, tetapi bisa terlalu mendominasi jika jarang diimbangi.',
+      en: 'Feels second nature, though it can overreach when left unchecked.',
+    },
+  },
+  {
+    position: '02',
+    role: { id: 'Pendukung', en: 'Auxiliary' },
+    everydayTag: { id: 'Penyeimbang utama', en: 'Trusted co-pilot' },
+    everyday: {
+      id: 'Menyeimbangkan arah fungsi dominan—menerjemahkan wawasan batin menjadi tindakan nyata, atau sebaliknya—agar keputusan tetap membumi di sekitar orang lain.',
+      en: 'Balances your dominant focus by turning inward insight into outward action (or vice versa), keeping choices grounded around other people.',
+    },
+    balanceNote: {
+      id: 'Umumnya makin matang dan terarah seiring pengalaman hidup.',
+      en: 'Steady support that grows clearer through real-world experience.',
+    },
+  },
+  {
+    position: '03',
+    role: { id: 'Tersier', en: 'Tertiary' },
+    everydayTag: { id: 'Sisi eksploratif', en: 'Playful relief' },
+    everyday: {
+      id: 'Muncul saat santai, mengejar hobi, atau bereksperimen tanpa tekanan. Terasa menyenangkan untuk variasi, meski belum stabil saat beban berat menumpuk.',
+      en: 'Shows up in curiosity, hobbies, creative relief, and low-stakes experimentation—refreshing when relaxed, though uneven under heavy pressure.',
+    },
+    balanceNote: {
+      id: 'Lebih cocok untuk penyegaran daripada dipaksa menopang kerja penuh.',
+      en: 'Works better for creative variety than sustained heavy lifting.',
+    },
+  },
+  {
+    position: '04',
+    role: { id: 'Inferior', en: 'Inferior' },
+    everydayTag: { id: 'Titik rentan & pemicu stres', en: 'Blind spot & stress trigger' },
+    everyday: {
+      id: 'Membutuhkan energi sadar lebih besar dalam rutinitas, sering terasa canggung saat lelah atau tertekan, namun menyimpan ruang keseimbangan jangka panjang.',
+      en: 'Takes conscious effort in everyday routines, often surfaces awkwardly during fatigue or stress, yet holds quiet potential for long-term balance.',
+    },
+    balanceNote: {
+      id: 'Berkembang pelan lewat kesadaran dan istirahat, bukan paksaan.',
+      en: 'Grows gradually through patience rather than perfection.',
+    },
+  },
+];
+
+export interface CompatibilityGuideCard {
+  id: string;
+  tag: { id: string; en: string };
+  title: { id: string; en: string };
+  body: { id: string; en: string };
+}
+
+export const COMPATIBILITY_INSIGHT_CARDS: readonly CompatibilityGuideCard[] = [
+  {
+    id: 'three-metrics',
+    tag: { id: '01 · Tiga sinyal', en: '01 · Three metrics' },
+    title: {
+      id: 'Mengapa ketiga metrik ini saling melengkapi',
+      en: 'Why these three metrics matter together',
+    },
+    body: {
+      id: 'Huruf yang sama memengaruhi kemudahan komunikasi awal dan ritme harian (S/N dalam menangkap ide, T/F dalam menimbang keputusan). Fungsi kognitif yang sama memberi bahasa berpikir yang akrab, sedangkan fungsi cermin mengukur sejauh mana kekuatan satu pihak menyeimbangkan sisi yang kurang alami pada pihak lain.',
+      en: 'Shared letters shape everyday pace and early communication ease (such as S/N perception or T/F judgment). Shared functions create instant mental recognition, while mirror functions show how well one person’s natural strengths balance the other’s less used orientations.',
+    },
+  },
+  {
+    id: 'mirror-axis',
+    tag: { id: '02 · Poros cermin (94%)', en: '02 · Mirror axis (94%)' },
+    title: {
+      id: 'Mengapa pasangan cermin mendapat skor tertinggi',
+      en: 'Why mirror axes work so well',
+    },
+    body: {
+      id: 'Ketika fungsi dari keluarga yang sama bertemu dengan orientasi berlawanan (Ni↔Ne, Te↔Ti, Fi↔Fe, Si↔Se) pada posisi yang sejajar—seperti ENTJ × INTP atau ENFP × INFJ—satu pihak menggali atau menguji ke dalam sementara pihak lain menggerakkan ke luar. Kedua belah pihak tetap sejalan pada fokus dominannya, tetapi saling menutup celah.',
+      en: 'When opposite attitudes of the same family meet at aligned slots (Ni↔Ne, Te↔Ti, Fi↔Fe, Si↔Se)—as in ENTJ × INTP or ENFP × INFJ—one partner refines inward while the other explores or acts outward. Both operate on comparable priority levels without duplicating the same blind spots.',
+    },
+  },
+  {
+    id: 'same-position-trap',
+    tag: { id: '03 · Posisi sama (76%)', en: '03 · Same-position overlap (76%)' },
+    title: {
+      id: 'Mengapa fungsi sama di posisi yang sama tidak selalu ideal',
+      en: 'Why shared functions in the same position have a catch',
+    },
+    body: {
+      id: 'Tipe identik (76%) memiliki susunan persis sama (4/4 di posisi yang sama). Awalnya terasa sangat nyambung, tetapi kedua orang mengandalkan kekuatan yang identik sekaligus berbagi titik buta dan pemicu stres Inferior yang persis sama—sehingga tidak ada penyeimbang alami saat masalah muncul.',
+      en: 'Identical types (76%) share all four functions in the exact same slots. Communication feels immediately familiar, yet both partners rely on the same habits and share the exact same stressed Inferior blind spot—leaving little natural counterweight when pressure rises.',
+    },
+  },
+  {
+    id: 'percentage-bands',
+    tag: { id: '04 · Membaca angka (64%–94%)', en: '04 · Behind the percentages' },
+    title: {
+      id: 'Arti di balik rentang persentase',
+      en: 'How the score bands are formed',
+    },
+    body: {
+      id: 'Dalam kerangka eksplorasi YZ, komplementaritas diberi bobot terbesar (50%) dibanding kesamaan (25%) dan gesekan (25%). Skor 90–94% muncul saat keempat poros saling mencerminkan secara sejajar; 80–89% hadir pada cermin lintas posisi atau tumpang tindih yang seimbang; 64–74% menandakan orientasi yang lebih kontras dan perlu penyesuaian sadar—bukan ukuran keberhasilan hubungan.',
+      en: 'In YZ’s exploratory framework, complementarity weighs more (50%) than raw similarity (25%) or friction (25%). Scores of 90–94% reflect aligned mirror axes across all four slots; 80–89% show shifted mirrors or balanced overlap; 64–74% signal sharper contrasts that ask for patience—never a verdict on relationship success.',
+    },
+  },
+];
+
 export function getCompatibility(a: MbtiCode, b: MbtiCode): number {
   const row = COMPAT_MATRIX[COMPAT_ORDER.indexOf(a)];
   return row ? row[COMPAT_ORDER.indexOf(b)] ?? 0 : 0;
@@ -1322,6 +1443,8 @@ export const UI_COPY = {
       auxIn: 'Pendukung pada',
       opposingStackHeading: 'Bagaimana fungsi-fungsi dalam susunanmu saling berpasangan',
       opposingStackIntro: 'Dalam teori tipe, empat posisi fungsi membentuk dua pasang poros yang mempertemukan orientasi introvert dan ekstrovert.',
+      stackRolesHeading: 'Peran empat posisi fungsi dalam kehidupan sehari-hari',
+      stackRolesSubtitle: 'Teori tipe mengurutkan empat fungsi berdasarkan seberapa alami dan konsisten fungsi tersebut bekerja dari pagi hingga malam.',
     },
     compatibility: {
       title: 'Menjelajahi Kecocokan Tipe',
@@ -1346,13 +1469,27 @@ export const UI_COPY = {
       sharedLetters: 'Huruf yang sama',
       sharedFuncs: 'Fungsi kognitif yang sama',
       mirrorBridges: 'Pasangan fungsi cermin',
+      mirrorFuncsLabel: 'Fungsi cermin',
+      sharedLettersHint: 'Membentuk gaya komunikasi awal dan ritme keseharian.',
+      sharedFuncsHint: 'Memberi keakraban cepat—meski posisi yang sama dapat berbagi titik buta serupa.',
+      mirrorFuncsHint: 'Menyeimbangkan orientasi ke dalam dan ke luar pada ranah fungsi yang sepadan.',
+      noneLabel: 'Tidak ada',
+      sameSlotNote: 'posisi sama',
+      alignedSlotNote: 'posisi sejajar',
+      shiftedSlotNote: 'posisi bergeser',
+      pairDynamicHeading: 'Mengapa pasangan ini bernilai',
+      whyScoresHeading: 'Alasan di balik persentase & tiga metrik ini',
+      whyScoresSubtitle: 'Penjelasan ringkas tentang mengapa poros cermin bernilai lebih tinggi daripada fungsi yang sama di posisi yang sama.',
+      whyScoresToggleHint: 'Lihat cara kerja huruf yang sama, fungsi yang sama, dan poros cermin',
       axisNotes: 'Dinamika sumbu dan susunan fungsi',
       same: 'Selaras',
       different: 'Berada di kutub berlawanan',
       spectrumTitle: 'Urutan Skor Perbandingan',
       spectrumHint: 'Pilih salah satu baris untuk membandingkan kedua tipe, atau buka profil lengkapnya.',
       matrixHint: 'Pilih sel pada matriks 16×16 untuk melihat perbandingan kedua tipe di Studio Perbandingan.',
-      mirrorPairsHeading: '8 Pasangan Cermin (94%)',
+      mirrorPairsHeading: '8 Pasangan Emas · Cermin (94%)',
+      mirrorPairsSubtitle: 'Delapan pasangan cermin tempat keempat posisi fungsi kognitif saling menyeimbangkan secara sejajar.',
+      goldenBadge: 'Pasangan emas',
       dimensionsHeading: 'Dimensi dan Kerangka Penilaian',
       levelsHeading: 'Kategori Skor',
       principlesHeading: 'Prinsip Penilaian',
@@ -1492,6 +1629,8 @@ export const UI_COPY = {
       auxIn: 'Auxiliary in',
       opposingStackHeading: 'How functions oppose each other in your stack',
       opposingStackIntro: 'In type theory, the four stack positions form two paired axes balancing introverted and extraverted attitudes.',
+      stackRolesHeading: 'How the four stack positions work in day-to-day life',
+      stackRolesSubtitle: 'Type theory arranges four functions by how naturally and consistently you reach for them from morning to night.',
     },
     compatibility: {
       title: 'Compatibility Explorer',
@@ -1516,13 +1655,27 @@ export const UI_COPY = {
       sharedLetters: 'Shared letters',
       sharedFuncs: 'Shared functions',
       mirrorBridges: 'Complementary pairs',
+      mirrorFuncsLabel: 'Mirror functions',
+      sharedLettersHint: 'Shapes baseline communication style and everyday pace.',
+      sharedFuncsHint: 'Brings quick familiarity—though same-position matches can share the same blind spots.',
+      mirrorFuncsHint: 'Pairs inward depth with outward action across matching cognitive domains.',
+      noneLabel: 'None',
+      sameSlotNote: 'same position',
+      alignedSlotNote: 'aligned positions',
+      shiftedSlotNote: 'shifted positions',
+      pairDynamicHeading: 'Why this pair scores',
+      whyScoresHeading: 'Why these percentages & metrics work this way',
+      whyScoresSubtitle: 'How similarity, same-position overlap, and mirror axes shape the scores.',
+      whyScoresToggleHint: 'See how shared letters, shared functions, and mirror axes shape scores',
       axisNotes: 'Pair dichotomy & cognitive stack dynamic',
       same: 'Aligned',
       different: 'Opposite poles',
       spectrumTitle: 'Compatibility Rankings',
       spectrumHint: 'Tap any row to load that pair above, or open its full profile.',
       matrixHint: 'Tap any cell in the 16×16 chart to inspect that pair in Pair Studio.',
-      mirrorPairsHeading: '8 Mirror Pairs (94%)',
+      mirrorPairsHeading: '8 Golden Mirror Pairs (94%)',
+      mirrorPairsSubtitle: 'The eight complementary pairs where all four cognitive positions mirror each other side by side.',
+      goldenBadge: 'Golden pair',
       dimensionsHeading: 'Dimensions & Scoring Model',
       levelsHeading: 'Compatibility Levels',
       principlesHeading: 'Design Principles',

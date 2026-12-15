@@ -10,6 +10,7 @@ import {
   COMPAT_MATRIX,
   COMPAT_ORDER,
   COMPATIBILITY_DIMENSIONS,
+  COMPATIBILITY_INSIGHT_CARDS,
   COMPATIBILITY_LEVELS,
   DESIGN_PRINCIPLES,
   DichotomyLetter,
@@ -53,11 +54,23 @@ function isMirrorFunction(fnA: FunctionCode, fnB: FunctionCode): boolean {
   return fnA[0] === fnB[0] && fnA[1] !== fnB[1];
 }
 
+function mirrorOf(fn: FunctionCode): FunctionCode {
+  return `${fn[0]}${fn[1] === 'e' ? 'i' : 'e'}` as FunctionCode;
+}
+
 function getMatrixCellStyle(pct: number, isSelected: boolean, isCrosshair: boolean) {
   if (isSelected) {
     return {
       backgroundColor: 'var(--color-amber-gold)',
       color: 'var(--color-ink)',
+    };
+  }
+  if (pct >= 90) {
+    return {
+      backgroundColor: `color-mix(in srgb, var(--color-amber-gold) ${
+        isCrosshair ? 26 : 16
+      }%, var(--color-vellum))`,
+      color: 'var(--color-amber-gold)',
     };
   }
   const normalized = Math.max(0, Math.min(1, (pct - 58) / 40));
@@ -101,6 +114,72 @@ export function CompatibilityView({
 
   const stackA = useMemo(() => deriveStack(typeA), [typeA]);
   const stackB = useMemo(() => deriveStack(typeB), [typeB]);
+
+  const sharedLetters = useMemo(() => {
+    const matched: DichotomyLetter[] = [];
+    for (let i = 0; i < 4; i += 1) {
+      if (typeA[i] === typeB[i]) {
+        matched.push(typeA[i] as DichotomyLetter);
+      }
+    }
+    return matched;
+  }, [typeA, typeB]);
+
+  const stackMetrics = useMemo(() => {
+    const sharedFunctions = stackA.filter((fn) => stackB.includes(fn));
+    const sameSlotShared = stackA.filter((fn, idx) => stackB[idx] === fn);
+    const mirrorPairs = stackA
+      .filter((fn) => stackB.includes(mirrorOf(fn)))
+      .map((fn) => `${fn}↔${mirrorOf(fn)}`);
+    const alignedMirrorCount = stackA.filter((fn, idx) =>
+      isMirrorFunction(fn, stackB[idx])
+    ).length;
+
+    return {
+      sharedFunctions,
+      sameSlotShared,
+      mirrorPairs,
+      alignedMirrorCount,
+    };
+  }, [stackA, stackB]);
+
+  const pairReason = useMemo(() => {
+    const { sharedFunctions, sameSlotShared, mirrorPairs, alignedMirrorCount } = stackMetrics;
+
+    if (typeA === typeB) {
+      return lang === 'id'
+        ? `Keempat fungsi berada di posisi yang persis sama (${stackA.join(' → ')}). Awalnya terasa sangat nyambung, tetapi kekuatan serta titik buta Inferior ${stackA[3]} yang identik membuat penyeimbang alami lebih sedikit—itu sebabnya tipe identik bernilai 76%, bukan 100%.`
+        : `All 4 functions sit in the exact same stack order (${stackA.join(' → ')}). That brings quick recognition, yet identical habits and the same Inferior ${stackA[3]} blind spot leave less counterweight under stress—why identical types score 76% rather than 100%.`;
+    }
+
+    if (alignedMirrorCount === 4) {
+      return lang === 'id'
+        ? `Keempat posisi fungsi saling mencerminkan secara sejajar (${mirrorPairs.join(', ')}) dengan ${sharedLetters.length}/4 huruf yang sama. Setiap pihak memimpin dengan arah berlawanan di ranah yang sepadan—memaksimalkan saling melengkapi tanpa menumpuk titik buta yang sama.`
+        : `All 4 stack positions mirror each other side by side (${mirrorPairs.join(', ')}) alongside ${sharedLetters.length}/4 shared letters. Each partner brings the opposite orientation at matching priorities, maximizing balance without duplicating blind spots.`;
+    }
+
+    if (mirrorPairs.length === 4 && alignedMirrorCount === 0) {
+      return lang === 'id'
+        ? `Keempat keluarga fungsi saling mencerminkan lintas posisi (${mirrorPairs.join(', ')}) disertai ${sharedLetters.length}/4 huruf yang sama. Hubungan tetap saling menyeimbangkan secara alami, meski posisi Dominan dan Pendukungnya bergeser.`
+        : `All 4 cognitive families mirror across shifted positions (${mirrorPairs.join(', ')}) alongside ${sharedLetters.length}/4 shared letters—creating strong mutual balance with slightly different priority pacing.`;
+    }
+
+    if (sameSlotShared.length > 0 && mirrorPairs.length > 0) {
+      return lang === 'id'
+        ? `Kalian berbagi ${sameSlotShared.join(', ')} di posisi yang sama—cepat terasa akrab namun berisiko berbagi titik buta serupa—sementara ${mirrorPairs.join(', ')} saling mencerminkan di ranah lainnya.`
+        : `Both types share ${sameSlotShared.join(', ')} in the exact same position—bringing quick familiarity alongside similar blind spots—while ${mirrorPairs.join(', ')} mirror across the remaining axes.`;
+    }
+
+    if (sharedFunctions.length === 4 && sameSlotShared.length === 0) {
+      return lang === 'id'
+        ? `Kedua tipe memakai 4 fungsi yang sama (${sharedFunctions.join(', ')}) dalam urutan berbeda dengan 0/4 fungsi cermin—bahasa berpikir terasa akrab, tetapi urutan prioritasnya bertolak belakang.`
+        : `Both types use the exact same 4 functions (${sharedFunctions.join(', ')}) in reordered slots with 0/4 mirror axes—familiar tools arranged in contrasting priorities.`;
+    }
+
+    return lang === 'id'
+      ? `Berbagi ${sharedLetters.length}/4 huruf, ${sharedFunctions.length}/4 fungsi kognitif (${sharedFunctions.join(', ') || compatCopy.noneLabel.toLowerCase()}), dan ${mirrorPairs.length}/4 fungsi cermin pada posisi yang bergeser—membutuhkan komunikasi sadar untuk menjembatani perbedaan prioritas.`
+      : `Shares ${sharedLetters.length}/4 letters, ${sharedFunctions.length}/4 cognitive functions (${sharedFunctions.join(', ') || 'none'}), and ${mirrorPairs.length}/4 mirror axes across shifted stack positions—rewarding conscious translation between priorities.`;
+  }, [typeA, typeB, stackA, stackMetrics, sharedLetters.length, lang, compatCopy.noneLabel]);
 
   const rankedItems = useMemo(() => {
     const base = getRankedMatches(typeA, true);
@@ -354,6 +433,82 @@ export function CompatibilityView({
               )}
             </div>
 
+            {/* 3 Key Pair Metrics: Shared letters, Shared functions, Mirror functions */}
+            <div className="yz-match-metrics grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-ivory/12 pt-5">
+              <div className="rounded-xl border border-ivory/12 bg-vellum/45 p-4 space-y-1.5">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[13px] font-medium text-stone">
+                    {compatCopy.sharedLetters}
+                  </span>
+                  <span className="font-serif text-2xl font-medium text-ivory tabular-nums leading-none">
+                    {sharedLetters.length} / 4
+                  </span>
+                </div>
+                <p className="text-[13px] font-medium text-ivory/90">
+                  {sharedLetters.length > 0 ? sharedLetters.join(' · ') : compatCopy.noneLabel}
+                </p>
+                <p className="text-[13px] text-stone leading-snug">
+                  {compatCopy.sharedLettersHint}
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-ivory/12 bg-vellum/45 p-4 space-y-1.5">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[13px] font-medium text-stone">
+                    {compatCopy.sharedFuncs}
+                  </span>
+                  <span className="font-serif text-2xl font-medium text-ivory tabular-nums leading-none">
+                    {stackMetrics.sharedFunctions.length} / 4
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[13px]">
+                  <span className="font-medium text-ivory/90">
+                    {stackMetrics.sharedFunctions.length > 0
+                      ? stackMetrics.sharedFunctions.join(' · ')
+                      : compatCopy.noneLabel}
+                  </span>
+                  {stackMetrics.sameSlotShared.length > 0 && (
+                    <span className="text-amber-gold">
+                      ({stackMetrics.sameSlotShared.length}/4 {compatCopy.sameSlotNote})
+                    </span>
+                  )}
+                </div>
+                <p className="text-[13px] text-stone leading-snug">
+                  {compatCopy.sharedFuncsHint}
+                </p>
+              </div>
+
+              <div className="yz-match-metric--mirror rounded-xl border p-4 space-y-1.5">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[13px] font-medium text-[var(--color-mirror)]">
+                    {compatCopy.mirrorFuncsLabel}
+                  </span>
+                  <span className="yz-match-metric__value--mirror font-serif text-2xl font-medium tabular-nums leading-none">
+                    {stackMetrics.mirrorPairs.length} / 4
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[13px]">
+                  <span className="font-medium text-ivory/95">
+                    {stackMetrics.mirrorPairs.length > 0
+                      ? stackMetrics.mirrorPairs.join(' · ')
+                      : compatCopy.noneLabel}
+                  </span>
+                  {stackMetrics.mirrorPairs.length > 0 && (
+                    <span className="text-[var(--color-mirror)]">
+                      (
+                      {stackMetrics.alignedMirrorCount > 0
+                        ? `${stackMetrics.alignedMirrorCount}/4 ${compatCopy.alignedSlotNote}`
+                        : compatCopy.shiftedSlotNote}
+                      )
+                    </span>
+                  )}
+                </div>
+                <p className="text-[13px] text-stone leading-snug">
+                  {compatCopy.mirrorFuncsHint}
+                </p>
+              </div>
+            </div>
+
             {/* Aligned 4-row Cognitive Stack Table */}
             <div className="yz-match-stack-table border-t border-ivory/12 pt-4">
               <table className="w-full border-collapse text-left">
@@ -371,14 +526,19 @@ export function CompatibilityView({
                     const identical = fnA === fnB;
                     const mirrored = isMirrorFunction(fnA, fnB);
                     const relationLabel = identical
-                      ? compatCopy.relationShared
+                      ? `${compatCopy.relationShared} · ${compatCopy.sameSlotNote}`
                       : mirrored
-                      ? compatCopy.relationMirror
+                      ? `↔ ${compatCopy.relationMirror}`
                       : compatCopy.relationDifferent;
+                    const rowClass = mirrored
+                      ? 'yz-stack-row--mirror'
+                      : identical
+                      ? 'yz-stack-row--shared'
+                      : '';
 
                     return (
-                      <tr key={idx}>
-                        <td className="py-2.5 pr-3 text-[13px] sm:text-sm text-stone whitespace-nowrap">
+                      <tr key={idx} className={rowClass}>
+                        <td className="py-2.5 pr-3 text-[13px] sm:text-sm text-stone whitespace-normal sm:whitespace-nowrap">
                           {copy.profile.roles[idx]}
                         </td>
                         <td className="py-2.5 px-3">
@@ -386,7 +546,7 @@ export function CompatibilityView({
                             <button
                               type="button"
                               onClick={() => onOpenFunction(fnA)}
-                              className="min-h-[44px] inline-flex items-baseline gap-2 text-left text-ivory hover:underline underline-offset-4 cursor-pointer"
+                              className="yz-stack-fn-code min-h-[44px] inline-flex items-baseline gap-2 text-left text-ivory hover:underline underline-offset-4 cursor-pointer"
                             >
                               <span className="font-serif text-lg font-medium">{fnA}</span>
                               <span className="hidden sm:inline text-[13px] text-stone">
@@ -394,18 +554,28 @@ export function CompatibilityView({
                               </span>
                             </button>
                           ) : (
-                            <span className="font-serif text-lg font-medium text-ivory">{fnA}</span>
+                            <span className="yz-stack-fn-code font-serif text-lg font-medium text-ivory">{fnA}</span>
                           )}
                         </td>
-                        <td className="py-2.5 px-3 text-[13px] text-stone whitespace-nowrap">
-                          {relationLabel}
+                        <td className="yz-stack-relation py-2.5 px-3 text-[13px] font-medium text-stone whitespace-normal sm:whitespace-nowrap">
+                          {mirrored ? (
+                            <span className="yz-relation-badge yz-relation-badge--mirror">
+                              {relationLabel}
+                            </span>
+                          ) : identical ? (
+                            <span className="yz-relation-badge yz-relation-badge--shared">
+                              {relationLabel}
+                            </span>
+                          ) : (
+                            <span className="text-stone/80">{relationLabel}</span>
+                          )}
                         </td>
                         <td className="py-2.5 pl-3 text-right">
                           {onOpenFunction ? (
                             <button
                               type="button"
                               onClick={() => onOpenFunction(fnB)}
-                              className="min-h-[44px] inline-flex items-baseline justify-end gap-2 text-right text-ivory hover:underline underline-offset-4 cursor-pointer"
+                              className="yz-stack-fn-code min-h-[44px] inline-flex items-baseline justify-end gap-2 text-right text-ivory hover:underline underline-offset-4 cursor-pointer"
                             >
                               <span className="hidden sm:inline text-[13px] text-stone">
                                 {FUNCTIONS[fnB].name[lang]}
@@ -413,7 +583,7 @@ export function CompatibilityView({
                               <span className="font-serif text-lg font-medium">{fnB}</span>
                             </button>
                           ) : (
-                            <span className="font-serif text-lg font-medium text-ivory">{fnB}</span>
+                            <span className="yz-stack-fn-code font-serif text-lg font-medium text-ivory">{fnB}</span>
                           )}
                         </td>
                       </tr>
@@ -421,6 +591,16 @@ export function CompatibilityView({
                   })}
                 </tbody>
               </table>
+            </div>
+
+            {/* Dynamic per-pair reasoning behind this score */}
+            <div className="border-l-2 border-amber-gold/60 pl-4 py-1 space-y-1">
+              <p className="text-[13px] font-medium text-amber-gold">
+                {compatCopy.pairDynamicHeading} {scorePct}%
+              </p>
+              <p className="text-[14px] sm:text-[15px] text-stone leading-relaxed">
+                {pairReason}
+              </p>
             </div>
 
             {/* Four letters in one compact row */}
@@ -485,32 +665,109 @@ export function CompatibilityView({
 
       {mode === 'studio' ? (
         <>
-          {/* Mirror Pairs: compact row of chips */}
+          {/* 8 Golden Mirror Pairs: rich golden hero cards */}
           <section className="space-y-4">
-            <SectionHeader title={compatCopy.mirrorPairsHeading} />
-            <div className="flex flex-wrap gap-2">
-              {SPECIAL_PAIRINGS.map(({ pair, reason }) => {
+            <SectionHeader
+              title={compatCopy.mirrorPairsHeading}
+              subtitle={compatCopy.mirrorPairsSubtitle}
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {SPECIAL_PAIRINGS.map(({ pair, score, reason }) => {
                 const isPairActive =
                   (pair[0] === typeA && pair[1] === typeB) ||
                   (pair[0] === typeB && pair[1] === typeA);
                 return (
-                  <Chip
+                  <button
                     key={`${pair[0]}-${pair[1]}`}
-                    interactive
-                    tone={isPairActive ? 'amber' : 'default'}
+                    type="button"
                     aria-pressed={isPairActive}
-                    title={reason}
                     onClick={() => {
                       onChangeTypeA(pair[0]);
                       onChangeTypeB(pair[1]);
                     }}
+                    className="yz-golden-pair group p-5 text-left flex flex-col justify-between gap-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
                   >
-                    <span className="font-serif text-base font-medium">
-                      {pair[0]} × {pair[1]}
-                    </span>
-                  </Chip>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[12px] font-semibold tracking-[0.08em] uppercase text-amber-gold/90">
+                        {compatCopy.goldenBadge}
+                      </span>
+                      <span className="font-serif text-xl font-medium text-amber-gold tabular-nums leading-none">
+                        {score}%
+                      </span>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <MbtiEmblem
+                            code={pair[0]}
+                            strokeWidth={1.9}
+                            className="w-7 h-7 text-amber-gold/90 shrink-0 transition-transform duration-300 group-hover:scale-105"
+                          />
+                          <span className="font-serif text-2xl font-medium text-ivory leading-none">
+                            {pair[0]}
+                          </span>
+                        </div>
+
+                        <span className="font-serif italic text-xl text-amber-gold/70 shrink-0" aria-hidden="true">
+                          ×
+                        </span>
+
+                        <div className="flex items-center gap-2 min-w-0 justify-end">
+                          <span className="font-serif text-2xl font-medium text-ivory leading-none">
+                            {pair[1]}
+                          </span>
+                          <MbtiEmblem
+                            code={pair[1]}
+                            strokeWidth={1.9}
+                            className="w-7 h-7 text-amber-gold/90 shrink-0 transition-transform duration-300 group-hover:scale-105"
+                          />
+                        </div>
+                      </div>
+
+                      <p className="text-[13px] text-stone leading-snug truncate">
+                        {TYPES[pair[0]].title[lang]} · {TYPES[pair[1]].title[lang]}
+                      </p>
+                    </div>
+
+                    <div className="pt-2.5 border-t border-amber-gold/20 flex items-center justify-between gap-2 text-[12px] text-amber-gold/80 font-mono">
+                      <span className="truncate">{reason.replace(/\.$/, '')}</span>
+                      <ArrowUpRight
+                        className="w-3.5 h-3.5 shrink-0 text-amber-gold/80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </button>
                 );
               })}
+            </div>
+          </section>
+
+          {/* Seamless hairline-divided explanation of percentages & 3 cognitive metrics */}
+          <section className="space-y-4">
+            <SectionHeader
+              title={compatCopy.whyScoresHeading}
+              subtitle={compatCopy.whyScoresSubtitle}
+            />
+            <div className="border-y border-ivory/12 divide-y divide-ivory/10">
+              {COMPATIBILITY_INSIGHT_CARDS.map((card) => (
+                <div
+                  key={card.id}
+                  className="py-4 sm:py-5 grid grid-cols-1 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] gap-1.5 md:gap-8 items-baseline"
+                >
+                  <div className="space-y-0.5">
+                    <span className="text-[12px] font-medium text-amber-gold/90">
+                      {card.tag[lang]}
+                    </span>
+                    <h3 className="font-serif text-lg sm:text-xl font-medium text-ivory leading-snug">
+                      {card.title[lang]}
+                    </h3>
+                  </div>
+                  <p className="text-[14px] sm:text-[15px] text-stone leading-relaxed">
+                    {card.body[lang]}
+                  </p>
+                </div>
+              ))}
             </div>
           </section>
 
