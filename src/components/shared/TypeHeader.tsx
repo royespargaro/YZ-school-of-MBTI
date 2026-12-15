@@ -11,6 +11,7 @@ import {
 } from '../../data/mbtiData';
 import { deriveStack } from '../../utils/scoring';
 import { MbtiEmblem } from '../MbtiEmblem';
+import { EditorialIcon } from './EditorialIcon';
 import { MBTI_ARCANA_NUMERAL } from './TarotFrame';
 
 interface TypeHeaderProps {
@@ -99,7 +100,7 @@ export function TypeHeader({ lang, code, onSelectTemperamentGroup }: TypeHeaderP
               <span className="text-ivory/90">{temperament.name[lang]}</span>
               <span aria-hidden="true">·</span>
               <span className="text-stone">{temperament.letters[lang]}</span>
-              <span className="yz-text-arrow shrink-0" aria-hidden="true">↗</span>
+              <EditorialIcon name="external" size={16} className="shrink-0" />
             </a>
           </div>
         </div>
