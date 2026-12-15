@@ -550,3 +550,179 @@
 @media (prefers-reduced-motion: reduce) {
   .yz-editorial [data-editorial-page="type"] [role="tabpanel"] > div { animation: none; }
 }
+
+
+/* YZ / The Cognitive Atlas — editorial refinement */
+.yz-editorial {
+  --yz-line: rgba(243,239,230,.105);
+  --yz-line-bright: rgba(217,155,67,.34);
+  --yz-surface: #191714;
+  --yz-surface-raised: #211e19;
+  --yz-gold-glow: rgba(217,155,67,.075);
+}
+
+/* A quieter, more deliberate navigation rail */
+.yz-editorial .yz-topbar {
+  border-bottom-color: var(--yz-line);
+  padding-bottom: .85rem;
+}
+.yz-editorial .yz-topbar > div { align-items: center; }
+.yz-editorial .yz-topbar nav button {
+  position: relative;
+  letter-spacing: .015em;
+  transition: color 180ms ease;
+}
+.yz-editorial .yz-topbar nav button[aria-current="page"] {
+  border-bottom-color: transparent;
+}
+.yz-editorial .yz-topbar nav button[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  bottom: -2px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--yz-gold), transparent);
+}
+.yz-editorial .yz-topbar [role="group"] {
+  border-color: var(--yz-line);
+  border-radius: 999px;
+  padding: 3px;
+}
+.yz-editorial .yz-topbar [role="group"] button {
+  min-width: 38px;
+  min-height: 34px;
+  border-radius: 999px;
+}
+.yz-editorial .yz-topbar [role="group"] button[aria-pressed="true"] {
+  background: #30291f;
+  color: var(--color-ivory);
+}
+
+/* Consistent page openings: publication title, supporting deck, hairline */
+.yz-editorial [data-editorial-page="types"] > header,
+.yz-editorial [data-editorial-page="learn"] > header,
+.yz-editorial [data-editorial-page="matrix"] > header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--yz-line);
+}
+.yz-editorial [data-editorial-page="types"] > header h1,
+.yz-editorial [data-editorial-page="learn"] > header h1,
+.yz-editorial [data-editorial-page="matrix"] > header h1 {
+  font-size: clamp(2.5rem, 5.6vw, 4.6rem);
+  line-height: .98;
+  letter-spacing: -.045em;
+}
+.yz-editorial [data-editorial-page="types"] > header p,
+.yz-editorial [data-editorial-page="learn"] > header p,
+.yz-editorial [data-editorial-page="matrix"] > header p {
+  max-width: 58ch;
+  line-height: 1.8;
+}
+
+/* Cards behave like catalogue entries, not floating app widgets */
+.yz-editorial [data-editorial-page="types"] .tarot-card[data-mbti],
+.yz-editorial [data-editorial-page="learn"] .rounded-md.border,
+.yz-editorial [data-editorial-page="matrix"] .rounded-xl.border {
+  background: linear-gradient(145deg, rgba(34,31,25,.92), rgba(24,22,18,.96));
+  border-color: var(--yz-line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+.yz-editorial [data-editorial-page="types"] .tarot-card[data-mbti]:hover {
+  border-color: color-mix(in srgb, var(--type-accent) 54%, transparent);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--type-accent) 8%, #211e19), #191714);
+  transform: translateY(-2px);
+}
+.yz-editorial [data-editorial-page="types"] .tarot-card[data-mbti]:focus-visible {
+  outline: 2px solid var(--type-accent);
+  outline-offset: 4px;
+}
+.yz-editorial [data-editorial-page="learn"] .rounded-md.border {
+  border-radius: .7rem;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+.yz-editorial [data-editorial-page="learn"] .rounded-md.border:target {
+  border-color: var(--yz-gold);
+}
+
+/* The compatibility study gets a restrained instrument-panel treatment */
+.yz-editorial [data-editorial-page="matrix"] .compatibility-hero {
+  border: 1px solid var(--yz-line-bright);
+  border-radius: .85rem;
+}
+.yz-editorial [data-editorial-page="matrix"] table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.yz-editorial [data-editorial-page="matrix"] th {
+  color: var(--yz-gold);
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.yz-editorial [data-editorial-page="matrix"] td,
+.yz-editorial [data-editorial-page="matrix"] th {
+  border-color: var(--yz-line);
+}
+
+/* Quiz: give the current decision a clear visual anchor */
+.yz-editorial [data-editorial-page="quiz"] button.rounded-xl.border {
+  border-color: var(--yz-line);
+  background: linear-gradient(145deg, #211e19, #191714);
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+.yz-editorial [data-editorial-page="quiz"] button.rounded-xl.border:hover:not(:disabled) {
+  border-color: var(--yz-line-bright);
+  transform: translateY(-1px);
+}
+.yz-editorial [data-editorial-page="quiz"] button.rounded-xl.border:focus-visible {
+  outline: 2px solid var(--yz-gold);
+  outline-offset: 3px;
+}
+
+/* Reading rhythm and lower-page finish */
+.yz-editorial [data-editorial-page] p {
+  text-wrap: pretty;
+}
+.yz-editorial [data-editorial-page="home"] > section:last-child {
+  border-top-color: var(--yz-line);
+}
+.yz-editorial footer.mt-16 {
+  border-top: 1px solid var(--yz-line);
+  padding-top: 1.5rem;
+}
+.yz-editorial :focus-visible {
+  outline-color: var(--yz-gold);
+}
+.yz-editorial button, .yz-editorial a {
+  touch-action: manipulation;
+}
+
+@media (max-width: 767px) {
+  .yz-editorial .yz-topbar {
+    padding-top: .25rem;
+  }
+  .yz-editorial .yz-topbar nav {
+    gap: clamp(.35rem, 2.5vw, .85rem);
+    padding-top: .45rem;
+    border-top-color: var(--yz-line);
+  }
+  .yz-editorial .yz-topbar nav button {
+    font-size: .78rem;
+    letter-spacing: 0;
+  }
+  .yz-editorial [data-editorial-page="types"] > header h1,
+  .yz-editorial [data-editorial-page="learn"] > header h1,
+  .yz-editorial [data-editorial-page="matrix"] > header h1 {
+    font-size: clamp(2.45rem, 11vw, 3.5rem);
+  }
+  .yz-editorial [data-editorial-page="types"] .tarot-card[data-mbti] > div {
+    grid-template-columns: 64px minmax(0,1fr);
+    gap: .9rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yz-editorial [data-editorial-page="types"] .tarot-card[data-mbti]:hover,
+  .yz-editorial [data-editorial-page="quiz"] button.rounded-xl.border:hover:not(:disabled) {
+    transform: none;
+  }
+}
