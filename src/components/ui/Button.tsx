@@ -5,9 +5,9 @@ type ButtonSize = 'md' | 'sm';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-amber-gold text-ink font-semibold hover:bg-[#E0B36F] active:translate-y-px border border-amber-gold',
+    'bg-teal text-ivory font-semibold border border-teal hover:bg-teal-hover hover:border-teal-text/60 active:translate-y-px',
   secondary:
-    'border border-ivory/20 bg-transparent text-ivory font-medium hover:border-ivory/45 hover:bg-ivory/[0.04] active:translate-y-px',
+    'border border-ivory/20 bg-vellum text-ivory font-medium hover:border-teal-text/55 hover:bg-vellum-elevated active:translate-y-px',
   quiet:
     'text-stone font-medium hover:text-ivory underline underline-offset-4 border border-transparent',
 };
@@ -18,7 +18,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center gap-2 rounded-[4px] transition-colors duration-150 motion-reduce:transition-none cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
+  'inline-flex items-center justify-center gap-2 rounded-[4px] transition-colors duration-150 motion-reduce:transition-none cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-text focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
 
 type BaseProps = {
   variant?: ButtonVariant;

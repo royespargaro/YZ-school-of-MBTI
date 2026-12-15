@@ -17,11 +17,11 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <div
-      className={`pb-4 border-b border-ivory/15 flex flex-col sm:flex-row sm:items-end justify-between gap-3 ${className}`}
+      className={`pb-4 border-b border-ivory/12 flex flex-col sm:flex-row sm:items-end justify-between gap-3 ${className}`}
     >
       <div className="space-y-1">
         {eyebrow && (
-          <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-amber-gold/80">{eyebrow}</p>
+          <p className="font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-teal-text">{eyebrow}</p>
         )}
         <h2 className="font-serif text-[26px] sm:text-[32px] font-medium text-ivory leading-tight">
           {title}

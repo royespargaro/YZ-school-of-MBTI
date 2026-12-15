@@ -77,7 +77,7 @@ export function EngravedPlate({ lang, prominent = true }: EngravedPlateProps) {
             ))}
           </g>
 
-          <g fill="none" stroke="var(--color-amber-gold)" strokeWidth="0.8">
+          <g fill="none" stroke="var(--color-teal-text)" strokeWidth="0.8">
             {OFFSETS.map((dy, idx) => (
               <path
                 key={`mid-${dy}`}
@@ -120,15 +120,15 @@ export function EngravedPlate({ lang, prominent = true }: EngravedPlateProps) {
 
             <g fill="none" stroke="var(--color-ivory)" strokeLinecap="round" strokeWidth="1.45">
               <path d="M96 132q12-7 28-2M103 141q7-3 13 0" />
-              <circle cx="110" cy="145" r="13" stroke="var(--color-amber-gold)" strokeWidth="1.4" />
-              <path d="M123 142q22-8 55 4M97 143l-6-2" stroke="var(--color-amber-gold)" strokeWidth="1.35" />
+              <circle cx="110" cy="145" r="13" stroke="var(--color-teal-text)" strokeWidth="1.4" />
+              <path d="M123 142q22-8 55 4M97 143l-6-2" stroke="var(--color-teal-text)" strokeWidth="1.35" />
               <path d="M176 146c14-12 26 4 18 20-4 8-10 10-14 8M181 152c7-3 9 6 4 12" />
               <path d="M90 183q16-6 30 7M92 186q13 0 23 7M96 205q8 3 16 1M126 230q30-8 48-42" />
               <path d="M122 254l34 44 28-52M232 240l-42 62-34-4M156 298l-6 32M166 262l-10 36" />
               <path d="M150 56q-34 8-48 50M162 60q-26 6-40 28M238 118q-22-4-34 20M232 158q-18 4-20 30M200 70q-18 22-6 48" />
             </g>
 
-            <g fill="var(--color-vellum)" stroke="var(--color-amber-gold)" strokeWidth="1.35">
+            <g fill="var(--color-vellum)" stroke="var(--color-teal-text)" strokeWidth="1.35">
               <path d="M93 197q-18 8-30 24l5 4q11-13 28-20z" />
               <path d="M42 214h30l-3 30q-12 9-23 0z" />
             </g>
@@ -142,7 +142,7 @@ export function EngravedPlate({ lang, prominent = true }: EngravedPlateProps) {
             />
             <path
               fill="none"
-              stroke="var(--color-amber-gold)"
+              stroke="var(--color-teal-text)"
               strokeWidth="1.65"
               opacity="0.82"
               d="M150 52C118 56 98 84 95 114C92 119 93 124 94 131C88 142 78 153 72 163C70 170 77 172 86 172"

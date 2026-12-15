@@ -23,7 +23,7 @@ export function WaveFooter() {
           />
         ))}
       </g>
-      <g fill="none" stroke="var(--color-amber-gold)" strokeWidth="0.8">
+      <g fill="none" stroke="var(--color-teal-text)" strokeWidth="0.8">
         {OFFSETS.map((dy, idx) => (
           <path
             key={`f2-${dy}`}

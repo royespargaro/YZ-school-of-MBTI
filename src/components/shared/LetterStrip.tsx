@@ -36,10 +36,8 @@ export function LetterStrip({ lang, code, scores }: LetterStripProps) {
                 className="absolute -top-0.5 -bottom-0.5 left-1/2 -translate-x-1/2 w-px bg-ivory/50 z-10"
               />
               <div
-                className={`absolute top-0 bottom-0 bg-gradient-to-r ${
-                  isFirst
-                    ? 'from-amber-gold/75 to-amber-gold rounded-l-full'
-                    : 'from-amber-gold to-amber-gold/75 rounded-r-full'
+                className={`absolute top-0 bottom-0 bg-teal-text ${
+                  isFirst ? 'rounded-l-full' : 'rounded-r-full'
                 }`}
                 style={
                   isFirst

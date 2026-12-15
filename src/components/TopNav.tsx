@@ -26,9 +26,9 @@ export function TopNav({ lang, route, hasResult, onNavigate, onOpenTestOrResult,
           type="button"
           onClick={() => onNavigate({ page: 'home' })}
           aria-label={copy.brandName}
-          className="order-1 flex items-center gap-3 whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
+          className="order-1 flex items-center gap-3 whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
         >
-          <span className="font-serif text-xl sm:text-[26px] font-semibold tracking-tight text-ivory">YZ school of MBTI</span>
+          <span className="yz-topbar__brand">YZ school of MBTI</span>
         </button>
 
         <nav aria-label={copy.nav.primaryAria} className="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-start border-t border-ivory/10 md:border-t-0 pt-2 md:pt-0">
@@ -38,9 +38,9 @@ export function TopNav({ lang, route, hasResult, onNavigate, onOpenTestOrResult,
               type="button"
               aria-current={item.active ? 'page' : undefined}
               onClick={item.onClick}
-              className={`min-h-[44px] px-1 text-sm whitespace-nowrap shrink-0 cursor-pointer border-b-2 border-transparent focus-visible:outline-2 focus-visible:outline-amber-gold ${item.active ? 'text-amber-gold' : 'text-stone hover:text-ivory'}`}
+              className={`min-h-[44px] px-1 text-sm whitespace-nowrap shrink-0 cursor-pointer border-b-2 border-transparent focus-visible:outline-2 focus-visible:outline-teal-text ${item.active ? 'text-ivory font-medium' : 'text-stone hover:text-ivory'}`}
             >
-              <span className="hidden lg:inline mr-2 text-[8px] opacity-45 font-mono">0{index + 1}</span>{item.label}
+              <span className="hidden lg:inline mr-2 text-[10px] text-muted font-mono tabular-nums">0{index + 1}</span>{item.label}
             </button>
           ))}
         </nav>
@@ -52,7 +52,7 @@ export function TopNav({ lang, route, hasResult, onNavigate, onOpenTestOrResult,
               type="button"
               aria-pressed={lang === code}
               onClick={() => onSetLang(code)}
-              className={`min-h-[36px] min-w-[36px] px-2 text-[9px] font-mono tracking-wider cursor-pointer ${lang === code ? 'text-amber-gold' : 'text-stone hover:text-ivory'}`}
+              className={`min-h-[40px] sm:min-h-[36px] min-w-[40px] sm:min-w-[36px] px-2 text-[10px] font-mono tracking-wider cursor-pointer ${lang === code ? 'bg-teal text-ivory font-medium' : 'text-stone hover:text-ivory'}`}
             >
               {code.toUpperCase()}
             </button>

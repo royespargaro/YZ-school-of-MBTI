@@ -27,11 +27,11 @@ export function FunctionsView({ lang, highlightedFn, onSelectType }: FunctionsVi
       <header className="relative pb-6 space-y-2">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-amber-gold/50 via-ivory/15 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-teal-text/55 via-ivory/15 to-transparent"
         />
         <h1
           tabIndex={-1}
-          className="font-serif text-[clamp(1.75rem,4.5vw,2.5rem)] font-medium text-ivory leading-tight focus:outline-none"
+          className="font-serif text-[clamp(2rem,4.5vw,3rem)] font-medium text-ivory leading-tight focus:outline-none"
         >
           {copy.functions.title}
         </h1>
@@ -54,19 +54,19 @@ export function FunctionsView({ lang, highlightedFn, onSelectType }: FunctionsVi
           {STACK_ROLE_GUIDES.map((item) => (
             <article
               key={item.position}
-              className="p-5 sm:p-6 rounded-md border border-ivory/14 bg-gradient-to-b from-vellum-elevated/72 to-vellum/55 flex flex-col justify-between gap-3"
+              className="p-4 sm:p-6 rounded-md border border-ivory/12 bg-vellum flex flex-col justify-between gap-3"
             >
               <div className="space-y-2">
-                <div className="flex items-baseline justify-between gap-3">
-                  <div className="flex items-baseline gap-2.5">
-                    <span className="font-serif text-2xl text-amber-gold tabular-nums leading-none">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <div className="flex items-baseline gap-2.5 min-w-0">
+                    <span className="font-serif text-2xl text-teal-text tabular-nums leading-none shrink-0">
                       {item.position}
                     </span>
-                    <h3 className="font-serif text-[22px] font-medium text-ivory leading-snug">
+                    <h3 className="font-serif text-xl sm:text-[22px] font-medium text-ivory leading-snug">
                       {item.role[lang]}
                     </h3>
                   </div>
-                  <span className="text-[13px] font-medium text-ivory/75">
+                  <span className="text-[13px] font-medium text-ivory/80">
                     {item.everydayTag[lang]}
                   </span>
                 </div>
@@ -124,20 +124,20 @@ export function FunctionsView({ lang, highlightedFn, onSelectType }: FunctionsVi
                       id={`learn-${fnCode.toLowerCase()}`}
                       className={`scroll-mt-20 p-5 sm:p-6 rounded-md border flex flex-col justify-between gap-4 transition-colors duration-150 ${
                         isHighlighted
-                          ? 'border-amber-gold bg-gradient-to-b from-amber-gold/16 via-vellum-elevated/82 to-vellum/65'
-                          : 'border-ivory/14 bg-gradient-to-b from-vellum-elevated/72 to-vellum/55'
+                          ? 'border-teal-text/65 bg-teal/20'
+                          : 'border-ivory/12 bg-vellum'
                       }`}
                     >
                       <div className="space-y-3.5">
                         <div className="space-y-2">
-                          <span className="inline-block text-[13px] font-medium text-stone">
+                          <span className="inline-block font-mono text-[11px] uppercase tracking-[0.1em] text-teal-text">
                             {directionLabel}
                           </span>
 
                           <div className="flex items-baseline gap-3.5">
                             <span
                               className={`font-serif text-4xl font-medium leading-none ${
-                                isHighlighted ? 'text-amber-gold' : 'text-ivory'
+                                isHighlighted ? 'text-teal-text' : 'text-ivory'
                               }`}
                             >
                               {fnCode}
@@ -181,7 +181,7 @@ export function FunctionsView({ lang, highlightedFn, onSelectType }: FunctionsVi
                               key={typeCode}
                               type="button"
                               onClick={() => onSelectType(typeCode)}
-                              className="min-h-[44px] px-1.5 inline-flex items-center gap-1 font-serif text-[15px] font-semibold text-ivory hover:text-amber-gold underline underline-offset-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
+                              className="min-h-[44px] px-1.5 inline-flex items-center gap-1 font-serif text-[15px] font-semibold text-ivory hover:text-teal-text underline underline-offset-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
                             >
                               <MbtiEmblem
                                 code={typeCode}
@@ -199,7 +199,7 @@ export function FunctionsView({ lang, highlightedFn, onSelectType }: FunctionsVi
                               key={typeCode}
                               type="button"
                               onClick={() => onSelectType(typeCode)}
-                              className="min-h-[44px] px-1.5 inline-flex items-center gap-1 font-serif text-[15px] font-semibold text-ivory hover:text-amber-gold underline underline-offset-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
+                              className="min-h-[44px] px-1.5 inline-flex items-center gap-1 font-serif text-[15px] font-semibold text-ivory hover:text-teal-text underline underline-offset-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
                             >
                               <MbtiEmblem
                                 code={typeCode}
@@ -215,7 +215,7 @@ export function FunctionsView({ lang, highlightedFn, onSelectType }: FunctionsVi
                 })}
               </div>
 
-              <p className="rounded-xl border border-ivory/12 bg-gradient-to-b from-vellum-elevated/60 to-vellum/45 backdrop-blur-sm px-5 py-4 text-[15px] text-stone leading-relaxed">
+              <p className="rounded-md border border-ivory/12 bg-vellum-elevated px-5 py-4 text-[15px] text-stone leading-relaxed">
                 <span className="text-ivory font-medium">
                   {copy.functions.keyDifferenceLabel}:
                 </span>{' '}

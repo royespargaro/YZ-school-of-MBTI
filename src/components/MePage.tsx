@@ -22,11 +22,12 @@ import {
 } from '../utils/scoring';
 import { shareOrDownloadTypeCard } from '../utils/exportCard';
 import { MbtiEmblem } from './MbtiEmblem';
+import { ArchetypeCardArt } from './shared/ArchetypeCardArt';
 import { EditorialIcon } from './shared/EditorialIcon';
 import { LetterStrip } from './shared/LetterStrip';
 import { FunctionStack } from './shared/FunctionStack';
 import { MBTI_ARCANA_NUMERAL } from './shared/TarotFrame';
-import { Button, Chip, SectionHeader, Tile } from './ui';
+import { Button, SectionHeader, Tile } from './ui';
 
 interface MePageProps {
   lang: Lang;
@@ -110,20 +111,19 @@ export function MePage({
       {/* Hero Result Strip */}
       <header
         data-mbti={code}
-        className="yz-result-plate relative overflow-hidden border border-[color-mix(in_srgb,var(--type-accent)_32%,transparent)] bg-transparent px-4 py-8 sm:px-8 sm:py-12 text-center space-y-5 sm:space-y-7"
+        className="yz-result-plate relative overflow-hidden border border-ivory/15 px-4 py-8 sm:px-8 sm:py-12 text-center space-y-5 sm:space-y-7"
       >
-        <div className="yz-result-plate__index"><span>YZ / PERSONAL PROFILE</span><span>{MBTI_ARCANA_NUMERAL[code]} · {code}</span></div>
-        <div className="relative flex flex-col items-center gap-2.5 sm:gap-3">
-          <span className="font-serif text-[13px] tracking-[0.26em] text-[color-mix(in_srgb,var(--type-accent)_75%,var(--color-ivory))] leading-none">
-            {MBTI_ARCANA_NUMERAL[code]}
-          </span>
-          <div className="relative flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24">
-                <MbtiEmblem
-              code={code}
-              strokeWidth={2.35}
-              className="relative w-16 h-16 sm:w-20 sm:h-20 text-[color-mix(in_srgb,var(--type-accent)_76%,var(--color-ivory))]"
-            />
-          </div>
+        <div className="yz-result-plate__index">
+          <span>YZ / PERSONAL PROFILE</span>
+          <span>{pop.roman} · {code}</span>
+        </div>
+        <div className="relative flex flex-col items-center gap-3 sm:gap-3.5">
+          <ArchetypeCardArt
+            code={code}
+            size="hero"
+            priority
+            className="w-28 sm:w-36"
+          />
           <p className="text-[13px] font-medium text-stone">
             {copy.profile.res}
           </p>
@@ -141,11 +141,17 @@ export function MePage({
           <p className="max-w-xl mx-auto text-[15px] sm:text-base text-stone leading-relaxed">
             {info.summary[lang]}
           </p>
-          <p className="text-[13px] sm:text-sm text-ivory/85">
-            <span className="text-stone">{copy.profile.dominantLabel}: </span>
-            <span className="text-ivory/90">{domFn.name[lang]} ({pop.dominant})</span>
-            <span className="text-stone mx-2" aria-hidden="true">·</span>
+          <p className="text-[13px] sm:text-sm text-ivory/85 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+            <span>
+              <span className="text-stone">{copy.profile.dominantLabel}: </span>
+              <span className="text-ivory/90">{domFn.name[lang]} ({pop.dominant})</span>
+            </span>
+            <span className="text-stone" aria-hidden="true">·</span>
             <span className="text-stone">{fnStack.join(' → ')}</span>
+            <span className="text-stone" aria-hidden="true">·</span>
+            <span className="text-ivory/90 tabular-nums">
+              {pop.pct} <span className="text-stone">{copy.profile.populationLabel}</span>
+            </span>
           </p>
         </div>
       </header>
@@ -224,7 +230,7 @@ export function MePage({
 
       {/* 4. Close call neighbours (only if any axis is Close call) */}
       {closeCallAxes.length > 0 && (
-        <section className="rounded-xl border border-ivory/15 bg-gradient-to-b from-vellum-elevated/72 to-vellum/55 backdrop-blur-sm p-6 space-y-4">
+        <section className="rounded-md border border-ivory/12 bg-vellum p-6 space-y-4">
           <p className="text-[15px] sm:text-base text-ivory/90">{copy.profile.near}</p>
           <div className="flex flex-wrap gap-2">
             {closeCallAxes.map(({ pair, flippedLetter, neighbourCode }) => (
@@ -232,7 +238,7 @@ export function MePage({
                 key={neighbourCode}
                 type="button"
                 onClick={() => onSelectType(neighbourCode)}
-                className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-ivory/15 bg-vellum/80 hover:border-ivory/35 hover:bg-ink/80 transition-colors duration-150 cursor-pointer text-sm focus-visible:outline-2 focus-visible:outline-amber-gold"
+                className="min-h-[44px] max-w-full inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 px-3.5 sm:px-4 py-2 rounded-[4px] border border-ivory/15 bg-ink hover:border-teal-text/55 hover:bg-vellum-elevated transition-colors duration-150 cursor-pointer text-left text-sm focus-visible:outline-2 focus-visible:outline-teal-text"
               >
                 <span className="font-serif text-base font-semibold text-ivory">
                   {neighbourCode}
@@ -263,7 +269,7 @@ export function MePage({
                 e.preventDefault();
                 onCheckCompatibility(code);
               }}
-              className="min-h-[44px] inline-flex items-center gap-1 text-[13px] font-medium text-ivory hover:underline underline-offset-4 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-gold"
+              className="min-h-[44px] inline-flex items-center gap-1 text-[13px] font-medium text-teal-text hover:text-ivory hover:underline underline-offset-4 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-text"
             >
               <span>{copy.profile.checkCompatibility}</span>
               <EditorialIcon name="external" size={16} />
@@ -284,17 +290,17 @@ export function MePage({
                   e.preventDefault();
                   onOpenMatchPair(code, matchCode);
                 }}
-                className="tarot-card relative overflow-hidden min-h-[44px] rounded-xl border border-[color-mix(in_srgb,var(--type-accent)_22%,transparent)] bg-gradient-to-b from-vellum-elevated/78 to-vellum/58 backdrop-blur-sm p-6 flex flex-col justify-between gap-4 hover:border-[color-mix(in_srgb,var(--type-accent)_50%,transparent)] focus-visible:outline-2 focus-visible:outline-amber-gold"
+                className="relative overflow-hidden min-h-[44px] rounded-md border border-ivory/12 bg-vellum p-4 sm:p-6 flex flex-col justify-between gap-4 transition-colors duration-150 hover:border-teal-text/55 hover:bg-vellum-elevated focus-visible:outline-2 focus-visible:outline-teal-text"
               >
                 <div className="relative flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <MbtiEmblem
                       code={matchCode}
-                      strokeWidth={2.5}
-                      className="w-8 h-8 text-[color-mix(in_srgb,var(--type-accent)_76%,var(--color-ivory))] shrink-0"
+                      strokeWidth={2.2}
+                      className="w-8 h-8 text-teal-text shrink-0"
                     />
                     <div className="flex items-baseline gap-1.5">
-                      <span className="font-serif text-xs tracking-[0.16em] text-[color-mix(in_srgb,var(--type-accent)_75%,var(--color-ivory))]">
+                      <span className="font-mono text-[11px] tracking-[0.14em] text-muted">
                         {MBTI_ARCANA_NUMERAL[matchCode]}
                       </span>
                       <span className="font-serif text-2xl font-medium text-ivory leading-none">
@@ -305,11 +311,13 @@ export function MePage({
                   <EditorialIcon name="external" size={16} className="text-stone shrink-0" />
                 </div>
 
-                <div className="relative space-y-2">
-                  <p className="font-serif italic text-lg text-ivory/95 leading-snug">
+                <div className="relative space-y-1.5">
+                  <p className="font-serif italic text-lg text-ivory leading-snug">
                     {matchInfo.title[lang]}
                   </p>
-                  <Chip>{tier.label[lang]}</Chip>
+                  <p className="text-xs font-medium text-teal-text tabular-nums">
+                    {tier.label[lang]} · {pct}%
+                  </p>
                 </div>
               </a>
             );
@@ -339,9 +347,9 @@ export function MePage({
         <button
           type="button"
           onClick={handleRetakeClick}
-          className={`min-h-[44px] inline-flex items-center justify-center gap-2 px-4 rounded-lg text-sm font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold ${
+          className={`min-h-[44px] inline-flex items-center justify-center gap-2 px-4 rounded-[4px] text-sm font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text ${
             confirmingRetake
-              ? 'text-ink border border-amber-gold bg-amber-gold font-semibold'
+              ? 'text-ivory border border-teal-text bg-teal font-semibold'
               : 'text-stone hover:text-ivory underline underline-offset-4'
           }`}
         >
@@ -356,16 +364,16 @@ export function MePage({
 
       {/* 8. Sticky action bar: Share card + Copy link */}
       <div className="no-print sticky bottom-[calc(12px+env(safe-area-inset-bottom))] md:bottom-4 z-30">
-        <div className="rounded-xl border border-ivory/18 bg-vellum-elevated/82 backdrop-blur-xl p-2.5 shadow-[0_-8px_32px_color-mix(in_srgb,var(--color-ink)_75%,transparent)] space-y-1.5">
+        <div className="rounded-md border border-ivory/15 bg-vellum-elevated p-2 sm:p-2.5 shadow-[0_-8px_24px_rgba(17,19,20,0.85)] space-y-1.5">
           <div className="flex items-center gap-2">
-            <Button variant="primary" className="flex-1" onClick={handleShareCard}>
-              <Share2 className="w-4 h-4" aria-hidden="true" />
-              <span>{copy.profile.shareCard}</span>
+            <Button variant="primary" className="flex-1 min-w-0 px-3 text-[13px] sm:text-sm" onClick={handleShareCard}>
+              <Share2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">{copy.profile.shareCard}</span>
             </Button>
 
-            <Button variant="secondary" className="flex-1" onClick={handleCopyLink}>
-              <Link2 className="w-4 h-4" aria-hidden="true" />
-              <span>{copy.profile.copyLink}</span>
+            <Button variant="secondary" className="flex-1 min-w-0 px-3 text-[13px] sm:text-sm" onClick={handleCopyLink}>
+              <Link2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">{copy.profile.copyLink}</span>
             </Button>
           </div>
 

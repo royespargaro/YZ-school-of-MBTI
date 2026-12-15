@@ -30,7 +30,7 @@ export function TarotFrame({
 }: TarotFrameProps) {
   const colorClass =
     tone === 'amber'
-      ? 'border-[color-mix(in_srgb,var(--color-amber-gold)_20%,transparent)] text-[color-mix(in_srgb,var(--color-amber-gold)_65%,transparent)]'
+      ? 'border-[color-mix(in_srgb,var(--color-teal-text)_20%,transparent)] text-[color-mix(in_srgb,var(--color-teal-text)_65%,transparent)]'
       : 'border-[color-mix(in_srgb,var(--type-accent)_22%,transparent)] text-[color-mix(in_srgb,var(--type-accent)_65%,transparent)]';
 
   return (

@@ -45,7 +45,7 @@ export function TypeFunctionsTab({
                   <button
                     type="button"
                     onClick={() => onOpenFunction(fnCode)}
-                    className="min-h-[44px] inline-flex items-baseline font-serif text-4xl font-medium text-ivory hover:underline underline-offset-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
+                    className="min-h-[44px] inline-flex items-baseline font-serif text-4xl font-medium text-ivory hover:underline underline-offset-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
                   >
                     {fnCode}
                   </button>
@@ -62,7 +62,7 @@ export function TypeFunctionsTab({
                     e.preventDefault();
                     onOpenLearnFn(fnCode);
                   }}
-                  className="min-h-[44px] inline-flex items-center gap-1.5 text-[13px] font-medium text-ivory hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-amber-gold"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 text-[13px] font-medium text-ivory hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-teal-text"
                 >
                   <span>{copy.profile.learnMore}</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

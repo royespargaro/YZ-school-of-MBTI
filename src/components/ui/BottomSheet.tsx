@@ -96,7 +96,7 @@ export function BottomSheet({
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="fixed inset-0 bg-ink/80 backdrop-blur-sm"
+        className="fixed inset-0 bg-ink/85"
       />
 
       <div
@@ -105,7 +105,7 @@ export function BottomSheet({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative z-10 w-full sm:max-w-xl max-h-[86dvh] overflow-y-auto rounded-t-xl sm:rounded-xl border border-ivory/18 bg-[#1B1915] p-6 shadow-xl space-y-5 pb-[calc(24px+env(safe-area-inset-bottom))] sm:pb-6 focus:outline-none"
+        className="relative z-10 w-full sm:max-w-xl max-h-[86dvh] overflow-y-auto rounded-t-md sm:rounded-md border border-ivory/15 bg-vellum-elevated p-6 shadow-xl space-y-5 pb-[calc(24px+env(safe-area-inset-bottom))] sm:pb-6 focus:outline-none"
       >
         <div className="flex items-start justify-between gap-4 border-b border-ivory/12 pb-3">
           <div className="space-y-1 min-w-0">
@@ -122,7 +122,7 @@ export function BottomSheet({
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="min-w-[44px] min-h-[44px] -mr-1.5 -mt-1 flex items-center justify-center rounded-md text-stone hover:text-ivory hover:bg-ivory/5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
+            className="min-w-[44px] min-h-[44px] -mr-1.5 -mt-1 flex items-center justify-center rounded-[4px] text-stone hover:text-ivory hover:bg-teal/25 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>

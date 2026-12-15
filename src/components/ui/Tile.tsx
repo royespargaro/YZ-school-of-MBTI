@@ -14,11 +14,11 @@ export function Tile({
   ...rest
 }: TileProps) {
   const tone = highlighted
-    ? 'border-amber-gold/55 bg-amber-gold/[0.045]'
-    : 'border-ivory/12 bg-[#191714]';
+    ? 'border-teal-text/45 bg-teal/20'
+    : 'border-ivory/12 bg-vellum';
 
   const hover = interactive
-    ? 'transition-colors duration-150 motion-reduce:transition-none hover:border-ivory/35'
+    ? 'transition-colors duration-150 motion-reduce:transition-none hover:border-teal-text/45 hover:bg-vellum-elevated'
     : '';
 
   return (

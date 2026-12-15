@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { FunctionCode, FUNCTIONS, Lang, UI_COPY } from '../data/mbtiData';
-import { BottomSheet, Button, Chip } from './ui';
+import { BottomSheet, Button } from './ui';
 
 interface FunctionSheetProps {
   fnCode: FunctionCode | null;
@@ -34,10 +34,12 @@ export function FunctionSheet({ fnCode, lang, onClose, onOpenInLearn }: Function
     >
       {fn && (
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <Chip>{fn.code}</Chip>
-            <Chip>{attitudeLabel}</Chip>
-            <Chip>{categoryLabel}</Chip>
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-teal-text">
+            <span>{fn.code}</span>
+            <span className="text-muted" aria-hidden="true">·</span>
+            <span>{attitudeLabel}</span>
+            <span className="text-muted" aria-hidden="true">·</span>
+            <span>{categoryLabel}</span>
           </div>
 
           <p className="text-lg text-ivory/95 leading-relaxed max-w-[60ch]">{fn.short[lang]}</p>

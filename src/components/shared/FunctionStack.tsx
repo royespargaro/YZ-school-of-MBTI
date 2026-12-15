@@ -31,7 +31,7 @@ export function FunctionStack({ lang, stack, onSelectFunction }: FunctionStackPr
               type="button"
               onClick={() => onSelectFunction(fnCode)}
               aria-label={`${fnCode} · ${fn.name[lang]} (${copy.profile.roles[idx]})`}
-              className="min-h-[44px] rounded-xl border border-ivory/15 bg-vellum-elevated p-6 text-center space-y-1.5 hover:border-ivory/35 hover:bg-vellum transition-colors duration-150 motion-reduce:transition-none cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
+              className="min-h-[44px] rounded-md border border-ivory/12 bg-vellum p-5 sm:p-6 text-center space-y-1.5 hover:border-teal-text/50 hover:bg-vellum-elevated transition-colors duration-150 motion-reduce:transition-none cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
             >
               {tileContent}
             </button>
@@ -41,7 +41,7 @@ export function FunctionStack({ lang, stack, onSelectFunction }: FunctionStackPr
         return (
           <div
             key={fnCode}
-            className="rounded-xl border border-ivory/15 bg-vellum-elevated p-6 text-center space-y-1.5"
+            className="rounded-md border border-ivory/12 bg-vellum p-5 sm:p-6 text-center space-y-1.5"
           >
             {tileContent}
           </div>

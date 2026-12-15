@@ -20,32 +20,38 @@ function buildTypeCardCanvas(
   const temperament = TEMPERAMENTS[info.temperament];
   const copy = UI_COPY[lang];
 
-  // Background ink canvas with subtle ambient amber gradient
+  // Background midnight-slate canvas with subtle abyssal cerulean gradient
   const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-  bgGrad.addColorStop(0, '#12110F');
-  bgGrad.addColorStop(0.55, '#191714');
-  bgGrad.addColorStop(1, '#12110F');
+  bgGrad.addColorStop(0, '#111314');
+  bgGrad.addColorStop(0.55, '#151B1E');
+  bgGrad.addColorStop(1, '#111314');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, width, height);
 
-  // Vellum inset frame
-  ctx.fillStyle = '#191714';
+  // Vellum inset frame with subtle pelagic teal depth
+  ctx.fillStyle = '#151B1E';
   ctx.fillRect(40, 40, width - 80, height - 80);
 
-  ctx.strokeStyle = 'rgba(243, 239, 230, 0.14)';
+  const glowGrad = ctx.createRadialGradient(width - 140, 80, 20, width - 140, 80, 520);
+  glowGrad.addColorStop(0, 'rgba(6, 79, 110, 0.28)');
+  glowGrad.addColorStop(1, 'rgba(6, 79, 110, 0)');
+  ctx.fillStyle = glowGrad;
+  ctx.fillRect(40, 40, width - 80, height - 80);
+
+  ctx.strokeStyle = 'rgba(245, 236, 194, 0.14)';
   ctx.lineWidth = 1;
   ctx.strokeRect(40.5, 40.5, width - 81, height - 81);
 
-  // Top amber gradient accent rule
+  // Top deep-teal to parchment rule
   const ruleGrad = ctx.createLinearGradient(40, 0, width - 40, 0);
-  ruleGrad.addColorStop(0, 'rgba(217, 155, 67, 0.35)');
-  ruleGrad.addColorStop(0.5, '#D99B43');
-  ruleGrad.addColorStop(1, 'rgba(217, 155, 67, 0.35)');
+  ruleGrad.addColorStop(0, '#064F6E');
+  ruleGrad.addColorStop(0.5, '#74AFC6');
+  ruleGrad.addColorStop(1, '#F5ECC2');
   ctx.fillStyle = ruleGrad;
   ctx.fillRect(40, 40, width - 80, 3);
 
-  // Subtle wave motif
-  ctx.strokeStyle = 'rgba(217, 155, 67, 0.16)';
+  // Subtle geometric wave motif
+  ctx.strokeStyle = 'rgba(116, 175, 198, 0.16)';
   ctx.lineWidth = 1;
   for (let offset = 0; offset < 4; offset++) {
     ctx.beginPath();
@@ -59,8 +65,8 @@ function buildTypeCardCanvas(
   }
 
   // Masthead text
-  ctx.fillStyle = '#A8A298';
-  ctx.font = '600 16px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillStyle = '#B4B7A4';
+  ctx.font = '600 16px "DM Sans", system-ui, sans-serif';
   ctx.fillText('YZ SCHOOL OF MBTI', 84, 96);
 
   const tempText = `${temperament.name[lang].toUpperCase()} · ${temperament.letters[lang]}`;
@@ -68,7 +74,7 @@ function buildTypeCardCanvas(
   ctx.fillText(tempText, width - 84 - textW, 96);
 
   // Horizontal hairline under masthead
-  ctx.fillStyle = 'rgba(243, 239, 230, 0.12)';
+  ctx.fillStyle = 'rgba(245, 236, 194, 0.12)';
   ctx.fillRect(84, 118, width - 168, 1);
 
   // Geometric emblem left of the 4-letter type code
@@ -76,7 +82,7 @@ function buildTypeCardCanvas(
   ctx.save();
   ctx.translate(84, 156);
   ctx.scale(1.12, 1.12);
-  ctx.strokeStyle = '#D99B43';
+  ctx.strokeStyle = '#74AFC6';
   ctx.lineWidth = 3.6;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'miter';
@@ -93,23 +99,23 @@ function buildTypeCardCanvas(
   ctx.restore();
 
   // Monumental 4-letter type code
-  ctx.fillStyle = '#F3EFE6';
-  ctx.font = '500 132px "Cormorant Garamond", Georgia, serif';
+  ctx.fillStyle = '#F5ECC2';
+  ctx.font = '500 132px "Playfair Display", Georgia, serif';
   ctx.fillText(code, 224, 268);
 
   // Archetype title
-  ctx.fillStyle = '#D99B43';
-  ctx.font = 'italic 500 38px "Cormorant Garamond", Georgia, serif';
+  ctx.fillStyle = '#74AFC6';
+  ctx.font = 'italic 500 38px "Playfair Display", Georgia, serif';
   ctx.fillText(info.title[lang], 84, 326);
 
   // Summary prose
-  ctx.fillStyle = '#A8A298';
-  ctx.font = '400 20px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillStyle = '#B4B7A4';
+  ctx.font = '400 20px "DM Sans", system-ui, sans-serif';
   ctx.fillText(info.summary[lang], 84, 372, 620);
 
   // Cognitive function stack signature
-  ctx.fillStyle = '#F3EFE6';
-  ctx.font = '500 22px "Cormorant Garamond", Georgia, serif';
+  ctx.fillStyle = '#F5ECC2';
+  ctx.font = '500 22px "Playfair Display", Georgia, serif';
   ctx.fillText(fnStack.join('  →  '), 84, 434);
 
   // Right column: Center-anchored lean bars (zero percentages)
@@ -122,27 +128,27 @@ function buildTypeCardCanvas(
       const letterName = LETTER_INFO[wonLetter].name[lang];
       const leanLabel = copy.profile.lean[getLeanLevel(s.d)];
 
-      ctx.fillStyle = '#F3EFE6';
-      ctx.font = '700 16px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.fillStyle = '#F5ECC2';
+      ctx.font = '700 16px "DM Sans", system-ui, sans-serif';
       ctx.fillText(`${wonLetter} · ${letterName}`, startX, y);
 
-      ctx.fillStyle = '#A8A298';
-      ctx.font = '500 14px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.fillStyle = '#B4B7A4';
+      ctx.font = '500 14px "DM Sans", system-ui, sans-serif';
       const lw = ctx.measureText(leanLabel).width;
       ctx.fillText(leanLabel, startX + barW - lw, y);
 
       // 6px track
-      ctx.fillStyle = 'rgba(243, 239, 230, 0.12)';
+      ctx.fillStyle = 'rgba(245, 236, 194, 0.12)';
       ctx.fillRect(startX, y + 12, barW, 6);
 
       // 1px center tick
-      ctx.fillStyle = 'rgba(243, 239, 230, 0.5)';
+      ctx.fillStyle = 'rgba(245, 236, 194, 0.5)';
       ctx.fillRect(startX + barW / 2, y + 8, 1, 14);
 
-      // Amber fill growing left or right from center: max(4, |d| / 2 * 50)%
+      // Deep teal fill growing left or right from center
       const fillPct = Math.max(4, (Math.abs(s.d) / 2) * 50);
       const fillPx = (fillPct / 100) * barW;
-      ctx.fillStyle = '#D99B43';
+      ctx.fillStyle = '#74AFC6';
       if (s.letter === s.pair[0]) {
         ctx.fillRect(startX + barW / 2 - fillPx, y + 12, fillPx, 6);
       } else {
@@ -152,8 +158,8 @@ function buildTypeCardCanvas(
   }
 
   // Footer colophon
-  ctx.fillStyle = '#A8A298';
-  ctx.font = '400 14px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillStyle = '#B4B7A4';
+  ctx.font = '400 14px "DM Sans", system-ui, sans-serif';
   ctx.fillText('yuqazette · yz-school-of-mbti', 84, 558);
 
   return canvas;

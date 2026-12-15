@@ -102,24 +102,24 @@ export function TypePage({
 
       {/* Type Page Footer: Share card, Copy link, Check compatibility (#matrix), and Back to my result */}
       <footer className="no-print pt-6 border-t border-ivory/12 space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="primary" onClick={handleShareCard}>
-            <Share2 className="w-4 h-4" aria-hidden="true" />
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2">
+          <Button variant="primary" className="w-full sm:w-auto" onClick={handleShareCard}>
+            <Share2 className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{copy.profile.shareCard}</span>
           </Button>
 
-          <Button variant="secondary" onClick={handleCopyLink}>
-            <Link2 className="w-4 h-4" aria-hidden="true" />
+          <Button variant="secondary" className="w-full sm:w-auto" onClick={handleCopyLink}>
+            <Link2 className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{copy.profile.copyLink}</span>
           </Button>
 
-          <Button variant="secondary" onClick={() => onCheckCompatibility(code)}>
-            <HeartHandshake className="w-4 h-4" aria-hidden="true" />
+          <Button variant="secondary" className="w-full sm:w-auto" onClick={() => onCheckCompatibility(code)}>
+            <HeartHandshake className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{copy.profile.checkCompatibility}</span>
           </Button>
 
           {userResultCode && (
-            <Button variant="quiet" onClick={onReturnToResult}>
+            <Button variant="quiet" className="w-full sm:w-auto" onClick={onReturnToResult}>
               {copy.profile.backResult} ({userResultCode})
             </Button>
           )}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { Lang, UI_COPY } from '../data/mbtiData';
+import { EditorialIcon } from './shared/EditorialIcon';
 import { Button } from './ui';
 
 interface HomeViewProps {
@@ -44,7 +45,7 @@ export function HomeView({
           <span>A STUDY OF HOW WE THINK</span>
         </div>
         <div className="yz-cover__body">
-          <div className="yz-cover__copy">
+          <div className="yz-cover__copy min-w-0">
             <p className="yz-kicker"><span className="yz-kicker__dot" /> {copy.home.eyebrow}</p>
             <h1 tabIndex={-1}>
               {lang === 'en' ? <>Understand<br /><em>how you think.</em></> : copy.home.title}
@@ -104,7 +105,7 @@ export function HomeView({
       </section>
 
       <section className="yz-institute-cta">
-        <div>
+        <div className="min-w-0">
           <span className="yz-kicker">YOUR STUDY BEGINS HERE</span>
           <h2>{lang === 'en' ? <>The first step is<br/><em>paying attention.</em></> : copy.home.title}</h2>
         </div>
@@ -116,13 +117,13 @@ export function HomeView({
       <section className="yz-contact">
         <div className="yz-section-index"><span>ABOUT YZ SCHOOL OF MBTI</span><span>EST. / YZ</span></div>
         <div className="yz-contact__body">
-          <div>
+          <div className="min-w-0">
             <p className="yz-contact__eyebrow">{copy.about.igPrefix}</p>
-            <a href="https://instagram.com/yuqazette" target="_blank" rel="noopener noreferrer">{copy.about.igLabel} <EditorialIcon name="external" size={16} /></a>
+            <a href="https://instagram.com/yuqazette" target="_blank" rel="noopener noreferrer" className="break-words">{copy.about.igLabel} <EditorialIcon name="external" size={16} /></a>
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="yz-contact__eyebrow">CORRESPONDENCE</p>
-            <a href={`mailto:${copy.about.email}`}>{copy.about.email}</a>
+            <a href={`mailto:${copy.about.email}`} className="break-all">{copy.about.email}</a>
             <button type="button" onClick={handleCopyEmail} className="yz-copy-email">
               {emailCopied ? <Check size={13}/> : <Copy size={13}/>}
               {emailCopied ? copy.about.emailCopied : copy.about.copyEmail}

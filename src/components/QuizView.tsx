@@ -67,13 +67,13 @@ export function QuizView({
           {String(stepIndex + 1).padStart(2, '0')} / {String(plan.length).padStart(2, '0')}
         </span>
         {isTiebreaker && (
-          <span className="tabular-nums text-amber-gold">{copy.quiz.tiebreaker}</span>
+          <span className="tabular-nums text-teal-text">{copy.quiz.tiebreaker}</span>
         )}
       </div>
 
       {/* Interactive segmented step rail */}
       <div
-        className="mt-3 mb-6 grid gap-1"
+        className="mt-2 mb-5 grid gap-1"
         style={{ gridTemplateColumns: `repeat(${plan.length}, minmax(0, 1fr))` }}
       >
         {plan.map((planQIdx, sIdx) => {
@@ -89,22 +89,26 @@ export function QuizView({
               onClick={() => canJump && onJumpToStep(sIdx)}
               aria-label={`${lang === 'id' ? 'Pertanyaan' : 'Question'} ${sIdx + 1}`}
               aria-current={isCurrent ? 'step' : undefined}
-              className={`h-2 rounded-full transition-colors duration-150 ${
+              className={`min-h-[32px] flex items-center py-2 ${
                 canJump ? 'cursor-pointer' : 'cursor-default'
-              } ${
-                isCurrent
-                  ? 'bg-gradient-to-r from-amber-gold to-amber-gold/80'
-                  : isAnswered
-                  ? 'bg-amber-gold/50 hover:bg-amber-gold'
-                  : 'bg-ivory/14'
               }`}
-            />
+            >
+              <span
+                className={`block w-full h-2 rounded-full transition-colors duration-150 ${
+                  isCurrent
+                    ? 'bg-teal-text'
+                    : isAnswered
+                    ? 'bg-teal hover:bg-teal-text/75'
+                    : 'bg-ivory/15'
+                }`}
+              />
+            </button>
           );
         })}
       </div>
 
       {isTiebreaker && (
-        <p className="mb-6 pb-4 border-b border-ivory/12 text-sm text-amber-gold leading-relaxed">
+        <p className="mb-6 pb-4 border-b border-ivory/12 text-sm text-teal-text leading-relaxed">
           {copy.quiz.tiebreakerDesc}
         </p>
       )}
@@ -114,20 +118,20 @@ export function QuizView({
           type="button"
           aria-pressed={currentAnswer === valueForPosition(1)}
           onClick={() => onAnswer(qIndex, valueForPosition(1))}
-          className={`group relative w-full min-h-[108px] sm:min-h-[124px] px-4 sm:px-6 py-5 sm:py-7 rounded-xl border text-center font-serif text-[clamp(1.35rem,3.6vw,2.1rem)] font-medium leading-tight transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:outline-offset-3 ${
+          className={`group relative w-full min-h-[108px] sm:min-h-[124px] px-4 sm:px-6 py-5 sm:py-7 rounded-md border text-center font-serif text-[clamp(1.35rem,3.6vw,2.1rem)] font-medium leading-tight transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text focus-visible:outline-offset-2 ${
             currentAnswer === valueForPosition(1)
-              ? 'border-amber-gold bg-gradient-to-b from-amber-gold/18 to-amber-gold/8 text-amber-gold'
-              : 'border-ivory/14 bg-gradient-to-b from-vellum-elevated/75 to-vellum/90 text-ivory hover:border-amber-gold hover:from-amber-gold/10 hover:to-vellum'
+              ? 'border-teal-text bg-teal/35 text-ivory'
+              : 'border-ivory/15 bg-vellum text-ivory hover:border-teal-text/60 hover:bg-vellum-elevated'
           }`}
         >
-          <span className="hidden sm:block absolute top-2.5 left-3.5 font-sans text-xs tracking-[0.12em] text-stone/80 tabular-nums">
+          <span className="hidden sm:block absolute top-2.5 left-3.5 font-mono text-xs tracking-[0.12em] text-stone tabular-nums">
             1 · {copy.quiz.strongTop}
           </span>
           <span className="block">{topText}</span>
         </button>
 
         <div
-          className={`grid rounded-xl overflow-hidden border border-ivory/14 bg-vellum/85 ${
+          className={`grid rounded-md overflow-hidden border border-ivory/15 bg-vellum ${
             isTiebreaker ? 'grid-cols-2' : 'grid-cols-3'
           }`}
         >
@@ -135,10 +139,10 @@ export function QuizView({
             type="button"
             aria-pressed={currentAnswer === valueForPosition(2)}
             onClick={() => onAnswer(qIndex, valueForPosition(2))}
-            className={`min-h-[52px] px-1.5 sm:px-3 py-3 text-[11px] sm:text-xs font-medium tracking-[0.04em] sm:tracking-[0.08em] uppercase transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-gold ${
+            className={`min-h-[52px] px-1.5 sm:px-3 py-2.5 text-[11px] sm:text-xs font-medium tracking-[0.02em] sm:tracking-[0.08em] uppercase leading-tight text-center transition-colors duration-150 cursor-pointer whitespace-normal sm:whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-text ${
               currentAnswer === valueForPosition(2)
-                ? 'bg-gradient-to-b from-amber-gold/20 to-amber-gold/10 text-amber-gold border border-amber-gold'
-                : 'text-stone hover:text-ivory hover:bg-amber-gold/8 border border-transparent'
+                ? 'bg-teal text-ivory font-semibold border border-teal-text/60'
+                : 'text-stone hover:text-ivory hover:bg-teal/20 border border-transparent'
             }`}
           >
             ▲ {copy.quiz.up}
@@ -149,10 +153,10 @@ export function QuizView({
               type="button"
               aria-pressed={currentAnswer === valueForPosition(3)}
               onClick={() => onAnswer(qIndex, valueForPosition(3))}
-              className={`min-h-[52px] px-1.5 sm:px-3 py-3 text-[11px] sm:text-xs font-medium tracking-[0.04em] sm:tracking-[0.08em] uppercase border-x border-ivory/12 transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-gold ${
+              className={`min-h-[52px] px-1.5 sm:px-3 py-2.5 text-[11px] sm:text-xs font-medium tracking-[0.02em] sm:tracking-[0.08em] uppercase leading-tight text-center border-x border-ivory/12 transition-colors duration-150 cursor-pointer whitespace-normal sm:whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-text ${
                 currentAnswer === valueForPosition(3)
-                  ? 'bg-gradient-to-b from-amber-gold/20 to-amber-gold/10 text-amber-gold border-amber-gold'
-                  : 'text-stone hover:text-ivory hover:bg-amber-gold/8'
+                  ? 'bg-teal text-ivory font-semibold border-teal-text/60'
+                  : 'text-stone hover:text-ivory hover:bg-teal/20'
               }`}
             >
               {copy.quiz.eq}
@@ -163,12 +167,12 @@ export function QuizView({
             type="button"
             aria-pressed={currentAnswer === valueForPosition(4)}
             onClick={() => onAnswer(qIndex, valueForPosition(4))}
-            className={`min-h-[52px] px-1.5 sm:px-3 py-3 text-[11px] sm:text-xs font-medium tracking-[0.04em] sm:tracking-[0.08em] uppercase transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-gold ${
+            className={`min-h-[52px] px-1.5 sm:px-3 py-2.5 text-[11px] sm:text-xs font-medium tracking-[0.02em] sm:tracking-[0.08em] uppercase leading-tight text-center transition-colors duration-150 cursor-pointer whitespace-normal sm:whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-text ${
               isTiebreaker ? 'border-l border-ivory/12 ' : ''
             }${
               currentAnswer === valueForPosition(4)
-                ? 'bg-gradient-to-b from-amber-gold/20 to-amber-gold/10 text-amber-gold border border-amber-gold'
-                : 'text-stone hover:text-ivory hover:bg-amber-gold/8 border border-transparent'
+                ? 'bg-teal text-ivory font-semibold border border-teal-text/60'
+                : 'text-stone hover:text-ivory hover:bg-teal/20 border border-transparent'
             }`}
           >
             ▼ {copy.quiz.down}
@@ -179,13 +183,13 @@ export function QuizView({
           type="button"
           aria-pressed={currentAnswer === valueForPosition(5)}
           onClick={() => onAnswer(qIndex, valueForPosition(5))}
-          className={`group relative w-full min-h-[108px] sm:min-h-[124px] px-4 sm:px-6 py-5 sm:py-7 rounded-xl border text-center font-serif text-[clamp(1.35rem,3.6vw,2.1rem)] font-medium leading-tight transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:outline-offset-3 ${
+          className={`group relative w-full min-h-[108px] sm:min-h-[124px] px-4 sm:px-6 py-5 sm:py-7 rounded-md border text-center font-serif text-[clamp(1.35rem,3.6vw,2.1rem)] font-medium leading-tight transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text focus-visible:outline-offset-2 ${
             currentAnswer === valueForPosition(5)
-              ? 'border-amber-gold bg-gradient-to-b from-amber-gold/18 to-amber-gold/8 text-amber-gold'
-              : 'border-ivory/14 bg-gradient-to-b from-vellum-elevated/75 to-vellum/90 text-ivory hover:border-amber-gold hover:from-amber-gold/10 hover:to-vellum'
+              ? 'border-teal-text bg-teal/35 text-ivory'
+              : 'border-ivory/15 bg-vellum text-ivory hover:border-teal-text/60 hover:bg-vellum-elevated'
           }`}
         >
-          <span className="hidden sm:block absolute bottom-2.5 left-3.5 font-sans text-xs tracking-[0.12em] text-stone/80 tabular-nums">
+          <span className="hidden sm:block absolute bottom-2.5 left-3.5 font-mono text-xs tracking-[0.12em] text-stone tabular-nums">
             5 · {copy.quiz.strongBottom}
           </span>
           <span className="block">{bottomText}</span>
