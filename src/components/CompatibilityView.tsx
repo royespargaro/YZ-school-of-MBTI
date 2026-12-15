@@ -30,7 +30,6 @@ import {
 } from '../data/mbtiData';
 import { deriveStack } from '../utils/scoring';
 import { MbtiEmblem } from './MbtiEmblem';
-import { MBTI_ARCANA_NUMERAL, TarotFrame } from './shared/TarotFrame';
 import { BottomSheet, Chip, SectionHeader } from './ui';
 
 interface CompatibilityViewProps {
@@ -301,73 +300,58 @@ export function CompatibilityView({
 
         {mode === 'studio' && (
           /* Result Card at same width directly below selectors */
-          <div className="relative overflow-hidden border-y border-amber-gold/25 bg-transparent px-2 py-7 sm:py-9 space-y-6">
-            <TarotFrame tone="amber" />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-gold/55 to-transparent"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -left-12 w-[340px] h-[200px] rounded-full bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--color-amber-gold)_11%,transparent),transparent_72%)]"
-            />
-            {/* Single focal point: ENTJ × INTP + tier chip on left, glowing % standing alone on right */}
-            <div className="relative flex items-start justify-between gap-3 sm:gap-4">
-              <div className="space-y-3 min-w-0">
-                <div className="font-serif text-[13px] tracking-[0.22em] text-amber-gold/85 leading-none">
-                  {MBTI_ARCANA_NUMERAL[typeA]} <span aria-hidden="true">·</span> {MBTI_ARCANA_NUMERAL[typeB]}
-                </div>
-                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                  <div className="font-serif text-[clamp(1.625rem,6.5vw,3rem)] font-medium leading-none text-ivory">
-                    {typeA} × {typeB}
+          <div className="compatibility-hero relative isolate overflow-hidden rounded-2xl border border-ivory/12 px-5 py-6 sm:px-8 sm:py-8 space-y-7">
+            <div aria-hidden="true" className="compatibility-hero__grain absolute inset-0 -z-10" />
+            <div aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-amber-gold/80 via-amber-gold/25 to-transparent" />
+            <div className="flex items-center justify-between gap-3 border-b border-ivory/12 pb-4">
+              <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.24em] uppercase text-amber-gold">Compatibility study</span>
+              <span className="text-[11px] tracking-[0.16em] uppercase text-stone">01 / 16 × 16</span>
+            </div>
+
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_minmax(130px,auto)] items-center gap-4 sm:gap-8">
+              <div className="min-w-0 space-y-5">
+                <div className="flex items-center gap-3 sm:gap-5">
+                  <div data-mbti={typeA} className="compatibility-hero__type-mark shrink-0">
+                    <MbtiEmblem code={typeA} strokeWidth={1.7} className="w-8 h-8 sm:w-10 sm:h-10" />
                   </div>
-                  <Chip>{levelInfo.label[lang]}</Chip>
+                  <div className="min-w-0">
+                    <div className="font-serif text-[clamp(1.75rem,6vw,3.25rem)] leading-[0.92] tracking-tight text-ivory">{typeA}</div>
+                    <div className="mt-1 text-xs sm:text-sm text-stone truncate">{infoA.title[lang]}</div>
+                  </div>
+                  <span className="font-serif italic text-2xl sm:text-3xl text-stone/70 px-1">×</span>
+                  <div data-mbti={typeB} className="compatibility-hero__type-mark shrink-0">
+                    <MbtiEmblem code={typeB} strokeWidth={1.7} className="w-8 h-8 sm:w-10 sm:h-10" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-serif text-[clamp(1.75rem,6vw,3.25rem)] leading-[0.92] tracking-tight text-ivory">{typeB}</div>
+                    <div className="mt-1 text-xs sm:text-sm text-stone truncate">{infoB.title[lang]}</div>
+                  </div>
                 </div>
 
-                <p className="text-[15px] sm:text-base text-ivory/90">
-                  <span className="font-serif italic text-lg">{infoA.title[lang]}</span>
-                  <span className="mx-2 text-stone">&amp;</span>
-                  <span className="font-serif italic text-lg">{infoB.title[lang]}</span>
-                  {specialPairing && (
-                    <span className="text-stone"> · {specialPairing.relationship[lang]}</span>
-                  )}
-                </p>
-
-                <p className="text-[15px] text-stone leading-relaxed max-w-2xl">
-                  {levelInfo.description[lang]}
-                </p>
-
-                <div className="flex flex-wrap gap-x-4 gap-y-1">
-                  <button
-                    type="button"
-                    onClick={() => onSelectType(typeA)}
-                    className="min-h-[44px] inline-flex items-center gap-1 text-[13px] font-medium text-stone hover:text-ivory underline underline-offset-4 cursor-pointer whitespace-nowrap"
-                  >
-                    <span>
-                      {typeA} · {compatCopy.openProfile}
-                    </span>
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                  {typeB !== typeA && (
-                    <button
-                      type="button"
-                      onClick={() => onSelectType(typeB)}
-                      className="min-h-[44px] inline-flex items-center gap-1 text-[13px] font-medium text-stone hover:text-ivory underline underline-offset-4 cursor-pointer whitespace-nowrap"
-                    >
-                      <span>
-                        {typeB} · {compatCopy.openProfile}
-                      </span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
-                  )}
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Chip>{levelInfo.label[lang]}</Chip>
+                    {specialPairing && <span className="text-xs sm:text-sm text-stone">{specialPairing.relationship[lang]}</span>}
+                  </div>
+                  <p className="max-w-2xl text-sm sm:text-[15px] leading-relaxed text-stone">{levelInfo.description[lang]}</p>
                 </div>
               </div>
 
-              <div className="shrink-0 text-right pt-0.5">
-                <div className="font-serif text-[clamp(2.125rem,8vw,3.5rem)] font-medium leading-none text-amber-gold tabular-nums [text-shadow:0_0_26px_color-mix(in_srgb,var(--color-amber-gold)_60%,transparent),0_0_10px_color-mix(in_srgb,var(--color-amber-gold)_35%,transparent)]">
-                  {scorePct}%
-                </div>
+              <div className="compatibility-hero__score self-stretch flex flex-col justify-center text-right pl-4 sm:pl-7 border-l border-ivory/12">
+                <span className="text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-stone">Match index</span>
+                <span className="font-serif text-[clamp(2.5rem,8vw,4.75rem)] leading-[0.9] tracking-tight text-amber-gold tabular-nums">{scorePct}<span className="text-[0.52em]">%</span></span>
               </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-ivory/12 pt-3">
+              <button type="button" onClick={() => onSelectType(typeA)} className="min-h-[40px] inline-flex items-center gap-1 text-[12px] font-medium text-stone hover:text-ivory underline underline-offset-4 cursor-pointer whitespace-nowrap">
+                {typeA} · {compatCopy.openProfile}<ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+              {typeB !== typeA && (
+                <button type="button" onClick={() => onSelectType(typeB)} className="min-h-[40px] inline-flex items-center gap-1 text-[12px] font-medium text-stone hover:text-ivory underline underline-offset-4 cursor-pointer whitespace-nowrap">
+                  {typeB} · {compatCopy.openProfile}<ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              )}
             </div>
 
             {/* Aligned 4-row Cognitive Stack Table */}
