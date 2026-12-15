@@ -8,12 +8,12 @@ const OFFSETS = [0, 6, 12, 18, 24, 30, 36, 42];
 export function WaveFooter() {
   return (
     <svg
-      className="no-print block w-full h-[96px] mt-4 pointer-events-none [mask-image:linear-gradient(90deg,transparent,#000_20%,#000_80%,transparent)]"
+      className="no-print block w-full h-[52px] mt-2 pointer-events-none [mask-image:linear-gradient(90deg,transparent,#000_20%,#000_80%,transparent)]"
       viewBox="0 0 720 120"
       preserveAspectRatio="xMidYMax slice"
       aria-hidden="true"
     >
-      <g fill="none" stroke="var(--color-ivory)" strokeWidth="0.8">
+      <g fill="none" stroke="var(--color-ivory)" strokeWidth="0.55">
         {OFFSETS.map((dy, idx) => (
           <path
             key={`f1-${dy}`}
