@@ -97,7 +97,7 @@ export function HomeView({
             <p>{copy.about.p1}</p>
             <p>{copy.about.p2}</p>
             <button type="button" className="yz-inline-link" onClick={onBrowseTypes}>
-              Explore the type archive <span className="yz-text-arrow" aria-hidden="true">↗</span>
+              Explore the type archive <EditorialIcon name="external" size={16} />
             </button>
           </div>
         </div>
@@ -109,7 +109,7 @@ export function HomeView({
           <h2>{lang === 'en' ? <>The first step is<br/><em>paying attention.</em></> : copy.home.title}</h2>
         </div>
         <button type="button" className="yz-cta-circle" onClick={primaryAction} aria-label={primaryLabel}>
-          <span className="yz-text-arrow" aria-hidden="true">→</span>
+          <EditorialIcon name="external" size={16} />
         </button>
       </section>
 
@@ -118,7 +118,7 @@ export function HomeView({
         <div className="yz-contact__body">
           <div>
             <p className="yz-contact__eyebrow">{copy.about.igPrefix}</p>
-            <a href="https://instagram.com/yuqazette" target="_blank" rel="noopener noreferrer">{copy.about.igLabel} <span className="yz-text-arrow" aria-hidden="true">↗</span></a>
+            <a href="https://instagram.com/yuqazette" target="_blank" rel="noopener noreferrer">{copy.about.igLabel} <EditorialIcon name="external" size={16} /></a>
           </div>
           <div>
             <p className="yz-contact__eyebrow">CORRESPONDENCE</p>
