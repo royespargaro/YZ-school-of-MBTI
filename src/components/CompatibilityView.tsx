@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
   ArrowLeftRight,
-  ArrowUpRight,
   Grid3X3,
   Info,
   Sparkles,
@@ -424,7 +423,7 @@ export function CompatibilityView({
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-ivory/12 pt-3">
               <button type="button" onClick={() => onSelectType(typeA)} className="min-h-[40px] inline-flex items-center gap-1 text-[12px] font-medium text-stone hover:text-ivory underline underline-offset-4 cursor-pointer whitespace-nowrap">
-                {typeA} · {compatCopy.openProfile}<ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                {typeA} · {compatCopy.openProfile}<span className="yz-text-arrow" aria-hidden="true">↗</span>
               </button>
               {typeB !== typeA && (
                 <button type="button" onClick={() => onSelectType(typeB)} className="min-h-[40px] inline-flex items-center gap-1 text-[12px] font-medium text-stone hover:text-ivory underline underline-offset-4 cursor-pointer whitespace-nowrap">
@@ -732,10 +731,7 @@ export function CompatibilityView({
 
                     <div className="pt-2.5 border-t border-amber-gold/20 flex items-center justify-between gap-2 text-[12px] text-amber-gold/80 font-mono">
                       <span className="truncate">{reason.replace(/\.$/, '')}</span>
-                      <ArrowUpRight
-                        className="w-3.5 h-3.5 shrink-0 text-amber-gold/80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
+                      <span className="yz-text-arrow shrink-0 text-amber-gold/80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
                     </div>
                   </button>
                 );
@@ -863,7 +859,7 @@ export function CompatibilityView({
                               <span className="text-xs sm:text-sm font-semibold text-amber-gold tabular-nums">{pct}%</span>
                             </span>
                             <button type="button" onClick={() => onSelectType(code)} aria-label={`${code} ${compatCopy.openProfile}`} title={`${code} — ${compatCopy.openProfile}`} className="shrink-0 w-9 min-h-[44px] flex items-center justify-center text-stone hover:text-ivory cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold">
-                              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                              <span className="yz-text-arrow" aria-hidden="true">↗</span>
                             </button>
                           </div>
                         );
