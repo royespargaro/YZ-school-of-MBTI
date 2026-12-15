@@ -25,14 +25,10 @@ export function TopNav({ lang, route, hasResult, onNavigate, onOpenTestOrResult,
         <button
           type="button"
           onClick={() => onNavigate({ page: 'home' })}
-          aria-label="YZ Cognitive Institute — home"
+          aria-label={copy.brandName}
           className="order-1 flex items-center gap-3 whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
         >
-          <span className="flex h-9 w-9 items-center justify-center border border-amber-gold/50 text-amber-gold font-serif text-lg">Y</span>
-          <span className="flex flex-col items-start leading-none">
-            <span className="font-serif text-xl sm:text-[25px] font-semibold tracking-tight text-ivory">YZ</span>
-            <span className="mt-1 text-[7px] tracking-[.19em] uppercase text-stone">Cognitive Institute</span>
-          </span>
+          <span className="font-serif text-xl sm:text-[26px] font-semibold tracking-tight text-ivory">YZ school of MBTI</span>
         </button>
 
         <nav aria-label={copy.nav.primaryAria} className="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-start border-t border-ivory/10 md:border-t-0 pt-2 md:pt-0">
