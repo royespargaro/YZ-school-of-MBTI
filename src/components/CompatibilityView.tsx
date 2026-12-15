@@ -147,7 +147,7 @@ export function CompatibilityView({
   const previewLevel = getCompatibilityLevel(activePreview.pct);
 
   return (
-    <section className="space-y-14 sm:space-y-16">
+    <section className="yz-matches space-y-14 sm:space-y-16" data-editorial-page="matrix">
       {/* Header: Title + Info button for Methodology sheet, full-width segmented toggle below on mobile */}
       <header className="relative pb-6 space-y-4">
         <div
@@ -212,10 +212,10 @@ export function CompatibilityView({
       </header>
 
       {/* Unified Pair Selector Cards + Result Card */}
-      <div className="space-y-2">
+      <div className="yz-match-workspace space-y-3">
         {/* Two large selector cards side by side with Swap button between them */}
-        <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-2 items-stretch">
-          <div className="p-6 rounded-xl border border-ivory/15 bg-gradient-to-b from-vellum-elevated/78 to-vellum/60 backdrop-blur-md flex flex-col justify-between gap-3">
+        <div className="yz-match-selectors grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-2 items-stretch">
+          <div className="yz-match-selector p-6 rounded-xl border border-ivory/15 bg-gradient-to-b from-vellum-elevated/78 to-vellum/60 backdrop-blur-md flex flex-col justify-between gap-3">
             <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor="compat-type-a"
@@ -261,14 +261,14 @@ export function CompatibilityView({
               onClick={handleSwap}
               aria-label={compatCopy.swap}
               title={compatCopy.swap}
-              className="min-w-[44px] min-h-[44px] w-full sm:w-11 sm:h-11 inline-flex items-center justify-center gap-2 px-3 border border-ivory/15 rounded-xl bg-vellum-elevated/75 backdrop-blur-md text-stone hover:text-ivory hover:border-ivory/35 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
+              className="yz-match-swap min-w-[44px] min-h-[44px] w-full sm:w-11 sm:h-11 inline-flex items-center justify-center gap-2 px-3 border border-ivory/15 rounded-xl bg-vellum-elevated/75 backdrop-blur-md text-stone hover:text-ivory hover:border-ivory/35 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
             >
               <ArrowLeftRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="sm:hidden text-[13px] font-medium">{compatCopy.swap}</span>
             </button>
           </div>
 
-          <div className="p-6 rounded-xl border border-ivory/15 bg-gradient-to-b from-vellum-elevated/78 to-vellum/60 backdrop-blur-md flex flex-col justify-between gap-3">
+          <div className="yz-match-selector p-6 rounded-xl border border-ivory/15 bg-gradient-to-b from-vellum-elevated/78 to-vellum/60 backdrop-blur-md flex flex-col justify-between gap-3">
             <label
               htmlFor="compat-type-b"
               className="text-[13px] font-medium text-stone"
@@ -300,7 +300,7 @@ export function CompatibilityView({
 
         {mode === 'studio' && (
           /* Result Card at same width directly below selectors */
-          <div className="compatibility-hero relative isolate overflow-hidden rounded-2xl border border-ivory/12 px-5 py-6 sm:px-8 sm:py-8 space-y-7">
+          <div className="yz-match-result compatibility-hero relative isolate overflow-hidden rounded-2xl border border-ivory/12 px-5 py-6 sm:px-8 sm:py-8 space-y-7">
             <div aria-hidden="true" className="compatibility-hero__grain absolute inset-0 -z-10" />
             <div aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-amber-gold/80 via-amber-gold/25 to-transparent" />
             <div className="flex items-center justify-between gap-3 border-b border-ivory/12 pb-4">
@@ -587,7 +587,7 @@ export function CompatibilityView({
                         return (
                           <div
                             key={code}
-                            className={`min-h-[56px] grid grid-cols-[minmax(0,1fr)_auto] items-center transition-colors ${
+                            className={`yz-match-rank-row min-h-[56px] grid grid-cols-[minmax(0,1fr)_auto] items-center transition-colors ${
                               isSelected
                                 ? 'bg-amber-gold/10 border-l-2 border-l-amber-gold'
                                 : 'hover:bg-vellum-elevated/60'
@@ -657,7 +657,7 @@ export function CompatibilityView({
             <p className="text-[13px] text-stone">{compatCopy.matrixHint}</p>
           </div>
 
-          <div className="overflow-x-auto border border-ivory/12 rounded-xl bg-vellum">
+          <div className="yz-match-matrix overflow-x-auto border border-ivory/12 rounded-xl bg-vellum">
             <table className="w-full border-collapse text-xs tabular-nums">
               <thead>
                 <tr>
