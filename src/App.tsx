@@ -210,6 +210,7 @@ export default function App() {
                 lang={lang}
                 code={route.code}
                 tab={route.tab}
+                onChangeTab={(tab) => navigate({ page: 'type', code: route.code, tab })}
                 userResultCode={result?.code ?? null}
                 onSelectTemperamentGroup={(group) => navigate({ page: 'types', group })}
                 onCheckCompatibility={handleCheckCompatibility}
