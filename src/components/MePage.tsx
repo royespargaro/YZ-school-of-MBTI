@@ -3,12 +3,14 @@ import { ArrowRight, ArrowUpRight, Check, Link2, RotateCcw, Share2 } from 'lucid
 import {
   DichotomyLetter,
   FunctionCode,
+  FUNCTIONS,
   getCompatibilityLevel,
   getRankedMatches,
   Lang,
   LETTER_INFO,
   MbtiCode,
   PAIRS,
+  TYPE_POPULATION,
   TYPES,
   UI_COPY,
 } from '../data/mbtiData';
@@ -22,6 +24,7 @@ import { shareOrDownloadTypeCard } from '../utils/exportCard';
 import { MbtiEmblem } from './MbtiEmblem';
 import { LetterStrip } from './shared/LetterStrip';
 import { FunctionStack } from './shared/FunctionStack';
+import { MBTI_ARCANA_NUMERAL, TarotFrame } from './shared/TarotFrame';
 import { Button, Chip, SectionHeader, Tile } from './ui';
 
 interface MePageProps {
@@ -47,6 +50,8 @@ export function MePage({
 }: MePageProps) {
   const copy = UI_COPY[lang];
   const info = TYPES[code];
+  const pop = TYPE_POPULATION[code];
+  const domFn = FUNCTIONS[pop.dominant];
   const fnStack = deriveStack(code);
   const closeCallAxes = getCloseCallAxes(code, scores);
   const topMatches = getRankedMatches(code).slice(0, 3);
@@ -102,18 +107,35 @@ export function MePage({
   return (
     <article className="space-y-10 pb-8">
       {/* Hero Result Strip */}
-      <header className="relative overflow-hidden rounded-2xl border border-ivory/16 bg-gradient-to-br from-vellum-elevated/78 via-vellum/58 to-ink/65 backdrop-blur-md p-4 sm:p-8 text-center space-y-5 sm:space-y-6">
+      <header
+        data-mbti={code}
+        className="relative overflow-hidden rounded-2xl border border-[color-mix(in_srgb,var(--type-accent)_22%,transparent)] bg-gradient-to-br from-vellum-elevated/90 via-vellum/76 to-ink/86 backdrop-blur-md shadow-[0_18px_44px_-24px_color-mix(in_srgb,var(--color-ink)_85%,transparent)] px-5 py-7 sm:p-10 text-center space-y-5 sm:space-y-6"
+      >
+        <TarotFrame tone="accent" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-gold/60 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[color-mix(in_srgb,var(--type-accent)_48%,transparent)] to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[380px] h-[220px] rounded-full bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--color-amber-gold)_12%,transparent),transparent_72%)]"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[380px] h-[220px] rounded-full bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--type-accent)_9%,transparent),transparent_72%)]"
         />
 
         <div className="relative flex flex-col items-center gap-2.5 sm:gap-3">
-          <MbtiEmblem code={code} className="w-11 h-11 sm:w-14 sm:h-14 text-amber-gold/90" />
+          <span className="font-serif text-[13px] tracking-[0.26em] text-[color-mix(in_srgb,var(--type-accent)_75%,var(--color-ivory))] leading-none">
+            {MBTI_ARCANA_NUMERAL[code]}
+          </span>
+          <div className="relative flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-1 rounded-full bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--type-accent)_12%,transparent),transparent_70%)]"
+            />
+            <MbtiEmblem
+              code={code}
+              strokeWidth={2.35}
+              className="relative w-16 h-16 sm:w-20 sm:h-20 text-[color-mix(in_srgb,var(--type-accent)_76%,var(--color-ivory))]"
+            />
+          </div>
           <p className="text-[13px] font-medium text-stone">
             {copy.profile.res}
           </p>
@@ -121,7 +143,7 @@ export function MePage({
 
         <LetterStrip lang={lang} code={code} scores={scores} />
 
-        <div className="relative pt-4 space-y-2 border-t border-ivory/12">
+        <div className="relative pt-4 space-y-2.5 border-t border-ivory/12">
           <h1
             tabIndex={-1}
             className="font-serif italic text-[clamp(1.625rem,4.5vw,2.625rem)] font-medium text-ivory leading-tight focus:outline-none"
@@ -130,6 +152,20 @@ export function MePage({
           </h1>
           <p className="max-w-xl mx-auto text-[15px] sm:text-base text-stone leading-relaxed">
             {info.summary[lang]}
+          </p>
+          <p className="text-[13px] sm:text-sm text-ivory/85 tabular-nums">
+            <span>
+              {pop.pct} {copy.profile.populationLabel}
+            </span>
+            <span className="text-stone mx-2" aria-hidden="true">
+              ·
+            </span>
+            <span className="text-stone">
+              {copy.profile.dominantLabel}:{' '}
+              <span className="text-ivory/90">
+                {domFn.name[lang]} ({pop.dominant})
+              </span>
+            </span>
           </p>
         </div>
       </header>
@@ -255,34 +291,42 @@ export function MePage({
           }
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           {topMatches.map(({ code: matchCode, pct }) => {
             const matchInfo = TYPES[matchCode];
             const tier = getCompatibilityLevel(pct);
             return (
               <a
                 key={matchCode}
+                data-mbti={matchCode}
                 href={`#type-${code.toLowerCase()}-compat-${matchCode.toLowerCase()}`}
                 onClick={(e) => {
                   e.preventDefault();
                   onOpenMatchPair(code, matchCode);
                 }}
-                className="min-h-[44px] rounded-xl border border-ivory/14 bg-gradient-to-b from-vellum-elevated/72 to-vellum/55 backdrop-blur-sm p-6 flex flex-col justify-between gap-4 hover:border-ivory/35 hover:from-vellum-elevated/85 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-amber-gold"
+                className="tarot-card relative overflow-hidden min-h-[44px] rounded-xl border border-[color-mix(in_srgb,var(--type-accent)_22%,transparent)] bg-gradient-to-b from-vellum-elevated/78 to-vellum/58 backdrop-blur-sm p-6 flex flex-col justify-between gap-4 hover:border-[color-mix(in_srgb,var(--type-accent)_50%,transparent)] focus-visible:outline-2 focus-visible:outline-amber-gold"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                <TarotFrame tone="accent" insetClassName="inset-[6px] rounded-[8px]" />
+                <div className="relative flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
                     <MbtiEmblem
                       code={matchCode}
-                      className="w-7 h-7 text-ivory/85 shrink-0"
+                      strokeWidth={2.5}
+                      className="w-8 h-8 text-[color-mix(in_srgb,var(--type-accent)_76%,var(--color-ivory))] shrink-0"
                     />
-                    <span className="font-serif text-2xl font-medium text-ivory leading-none">
-                      {matchCode}
-                    </span>
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="font-serif text-xs tracking-[0.16em] text-[color-mix(in_srgb,var(--type-accent)_75%,var(--color-ivory))]">
+                        {MBTI_ARCANA_NUMERAL[matchCode]}
+                      </span>
+                      <span className="font-serif text-2xl font-medium text-ivory leading-none">
+                        {matchCode}
+                      </span>
+                    </div>
                   </div>
                   <ArrowUpRight className="w-4 h-4 text-stone shrink-0" aria-hidden="true" />
                 </div>
 
-                <div className="space-y-2">
+                <div className="relative space-y-2">
                   <p className="font-serif italic text-lg text-ivory/95 leading-snug">
                     {matchInfo.title[lang]}
                   </p>

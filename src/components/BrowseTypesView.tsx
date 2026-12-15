@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Search, X } from 'lucide-react';
 import {
+  FUNCTIONS,
   Lang,
   MbtiCode,
   Temperament,
@@ -8,11 +9,13 @@ import {
   TEMPERAMENT_SLUGS,
   TEMPERAMENT_TYPES,
   TEMPERAMENTS,
+  TYPE_POPULATION,
   TYPES,
   UI_COPY,
 } from '../data/mbtiData';
 import { deriveStack } from '../utils/scoring';
 import { MbtiEmblem } from './MbtiEmblem';
+import { MBTI_ARCANA_NUMERAL, TarotFrame } from './shared/TarotFrame';
 import { Chip } from './ui';
 
 interface BrowseTypesViewProps {
@@ -30,10 +33,16 @@ const ALL_ORDERED_CODES: MbtiCode[] = TEMPERAMENT_ORDER.flatMap(
 function matchesQuery(code: MbtiCode, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
   const info = TYPES[code];
+  const pop = TYPE_POPULATION[code];
+  const domFn = FUNCTIONS[pop.dominant];
   const stack = deriveStack(code);
   const temperament = TEMPERAMENTS[info.temperament];
   const haystack = [
     code,
+    pop.roman,
+    pop.pct,
+    domFn.name.id,
+    domFn.name.en,
     info.title.id,
     info.title.en,
     info.summary.id,
@@ -81,56 +90,95 @@ export function BrowseTypesView({
 
   const renderTile = (code: MbtiCode, showTemperamentLabel: boolean) => {
     const info = TYPES[code];
+    const pop = TYPE_POPULATION[code];
+    const domFn = FUNCTIONS[pop.dominant];
     const isUserType = userResultCode === code;
     const temperament = TEMPERAMENTS[info.temperament];
+    const numeral = MBTI_ARCANA_NUMERAL[code];
 
     return (
       <a
         key={code}
+        data-mbti={code}
         href={`#type-${code.toLowerCase()}`}
         aria-current={isUserType ? 'page' : undefined}
         onClick={(e) => {
           e.preventDefault();
           onSelectType(code);
         }}
-        className={`group min-h-[140px] sm:min-h-[168px] p-5 sm:p-6 text-left border rounded-xl transition-colors duration-150 cursor-pointer flex flex-col justify-between gap-3 backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:outline-offset-2 ${
+        className={`tarot-card group relative overflow-hidden p-5 sm:p-6 text-left border rounded-2xl cursor-pointer backdrop-blur-md bg-gradient-to-br from-vellum-elevated/88 via-vellum/72 to-ink/84 focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:outline-offset-2 ${
           isUserType
-            ? 'bg-gradient-to-b from-amber-gold/16 via-vellum-elevated/80 to-vellum/65 border-amber-gold'
-            : 'bg-gradient-to-b from-vellum-elevated/72 to-vellum/55 border-ivory/14 hover:border-ivory/35 hover:from-vellum-elevated/85'
+            ? 'border-amber-gold shadow-[0_12px_32px_-16px_color-mix(in_srgb,var(--color-amber-gold)_28%,transparent)]'
+            : 'border-[color-mix(in_srgb,var(--type-accent)_20%,transparent)] hover:border-[color-mix(in_srgb,var(--type-accent)_44%,transparent)] hover:shadow-[0_14px_34px_-18px_color-mix(in_srgb,var(--color-ink)_90%,transparent)]'
         }`}
       >
-        <div className="space-y-3">
-          <div className="flex items-start justify-between gap-2">
+        <TarotFrame tone="accent" insetClassName="inset-[7px] sm:inset-[8px] rounded-[11px]" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[color-mix(in_srgb,var(--type-accent)_45%,transparent)] to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_90%_at_14%_50%,color-mix(in_srgb,var(--type-accent)_8%,transparent),transparent_68%)] opacity-80 group-hover:opacity-100 transition-opacity duration-200"
+        />
+
+        <div className="relative grid grid-cols-[80px_minmax(0,1fr)] sm:grid-cols-[98px_minmax(0,1fr)] items-center gap-4 sm:gap-5">
+          {/* Free-Floating Emblem */}
+          <div className="relative flex items-center justify-center aspect-square w-full">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-2 rounded-full bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--type-accent)_12%,transparent),transparent_70%)] transition-transform duration-300 group-hover:scale-105"
+            />
             <MbtiEmblem
               code={code}
-              className={`w-9 h-9 shrink-0 transition-colors duration-150 ${
-                isUserType ? 'text-amber-gold' : 'text-ivory/80 group-hover:text-ivory'
-              }`}
+              strokeWidth={2.3}
+              className="relative w-16 h-16 sm:w-20 sm:h-20 text-[color-mix(in_srgb,var(--type-accent)_76%,var(--color-ivory))] transition-transform duration-200 group-hover:scale-[1.04]"
             />
-
-            <div className="flex flex-col items-end gap-1 min-w-0">
-              {isUserType && <Chip tone="amber">{copy.browse.youBadge}</Chip>}
-              {showTemperamentLabel && (
-                <span className="text-[13px] font-medium text-stone truncate max-w-full">
-                  {temperament.name[lang]}
-                </span>
-              )}
-            </div>
           </div>
 
-          <div className="space-y-0.5">
-            <div className="font-serif text-2xl sm:text-[26px] font-semibold text-ivory leading-none">
-              {code}
+          {/* Type Explanation */}
+          <div className="min-w-0 space-y-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+              <div className="flex items-baseline gap-2">
+                <span className="font-serif text-[13px] tracking-[0.2em] text-[color-mix(in_srgb,var(--type-accent)_75%,var(--color-ivory))] leading-none">
+                  {numeral}
+                </span>
+                <span className="font-serif text-2xl sm:text-[28px] font-semibold text-ivory leading-none">
+                  {code}
+                </span>
+              </div>
+
+              {(isUserType || showTemperamentLabel) && (
+                <div className="flex items-center gap-1.5 min-w-0">
+                  {isUserType && <Chip tone="amber">{copy.browse.youBadge}</Chip>}
+                  {showTemperamentLabel && (
+                    <span className="text-[12px] sm:text-[13px] font-medium text-stone truncate">
+                      {temperament.name[lang]}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
-            <div className="font-serif italic text-base text-ivory/85 leading-snug">
+
+            <div className="font-serif italic text-[17px] sm:text-lg text-[color-mix(in_srgb,var(--type-accent)_40%,var(--color-ivory))] leading-snug">
               {info.title[lang]}
+            </div>
+
+            <p className="text-[14px] text-stone leading-relaxed line-clamp-2 sm:line-clamp-3">
+              {info.summary[lang]}
+            </p>
+
+            <div className="pt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] sm:text-[13px] tabular-nums">
+              <span className="font-medium text-ivory/85">{pop.pct}</span>
+              <span className="text-stone/70" aria-hidden="true">
+                ·
+              </span>
+              <span className="text-stone">
+                {domFn.name[lang]} ({pop.dominant})
+              </span>
             </div>
           </div>
         </div>
-
-        <p className="text-[14px] text-stone leading-relaxed line-clamp-2">
-          {info.summary[lang]}
-        </p>
       </a>
     );
   };
@@ -245,7 +293,7 @@ export function BrowseTypesView({
             <p className="text-[13px] font-medium text-stone tabular-nums">
               {copy.browse.searchResultsLabel} · {searchMatches.length}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {searchMatches.map((code) => renderTile(code, true))}
             </div>
           </div>
@@ -284,7 +332,7 @@ export function BrowseTypesView({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {codes.map((code) => renderTile(code, false))}
                 </div>
               </section>

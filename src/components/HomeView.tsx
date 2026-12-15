@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Check, Copy } from 'lucide-react';
 import { Lang, UI_COPY } from '../data/mbtiData';
+import { TarotFrame } from './shared/TarotFrame';
 import { Button } from './ui';
 
 interface HomeViewProps {
@@ -90,16 +91,19 @@ export function HomeView({
         </div>
 
         {/* Quiet translucent glass ribbon for 3 user-perspective benefits */}
-        <ul
-          aria-label={copy.home.benefitsAria}
-          className="rounded-xl border border-ivory/14 bg-gradient-to-b from-vellum-elevated/62 to-vellum/45 backdrop-blur-md p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6 text-[15px] text-stone"
-        >
-          {copy.home.benefits.map((benefit) => (
-            <li key={benefit} className="leading-relaxed">
-              {benefit}
-            </li>
-          ))}
-        </ul>
+        <div className="relative rounded-xl border border-amber-gold/22 bg-gradient-to-b from-vellum-elevated/66 to-vellum/48 backdrop-blur-md p-5 sm:p-6">
+          <TarotFrame tone="amber" insetClassName="inset-[6px] rounded-[8px]" />
+          <ul
+            aria-label={copy.home.benefitsAria}
+            className="relative grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6 text-[15px] text-stone"
+          >
+            {copy.home.benefits.map((benefit) => (
+              <li key={benefit} className="leading-relaxed">
+                {benefit}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="relative pt-10 pb-2 space-y-6">

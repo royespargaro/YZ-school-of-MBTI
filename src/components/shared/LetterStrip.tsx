@@ -11,7 +11,7 @@ export function LetterStrip({ lang, code, scores }: LetterStripProps) {
   const copy = UI_COPY[lang];
 
   return (
-    <div className="grid grid-cols-4 gap-2 sm:gap-6 items-start">
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 items-start">
       {code.split('').map((rawLetter, idx) => {
         const letter = rawLetter as DichotomyLetter;
         const pair = PAIRS[idx];

@@ -30,6 +30,7 @@ import {
 } from '../data/mbtiData';
 import { deriveStack } from '../utils/scoring';
 import { MbtiEmblem } from './MbtiEmblem';
+import { MBTI_ARCANA_NUMERAL, TarotFrame } from './shared/TarotFrame';
 import { BottomSheet, Chip, SectionHeader } from './ui';
 
 interface CompatibilityViewProps {
@@ -234,10 +235,11 @@ export function CompatibilityView({
               )}
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3" data-mbti={typeA}>
               <MbtiEmblem
                 code={typeA}
-                className="w-8 h-8 text-ivory/85 shrink-0"
+                strokeWidth={2.4}
+                className="w-9 h-9 text-[color-mix(in_srgb,var(--type-accent)_76%,var(--color-ivory))] shrink-0"
               />
               <select
                 id="compat-type-a"
@@ -275,10 +277,11 @@ export function CompatibilityView({
               {compatCopy.partnerType}
             </label>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3" data-mbti={typeB}>
               <MbtiEmblem
                 code={typeB}
-                className="w-8 h-8 text-ivory/85 shrink-0"
+                strokeWidth={2.4}
+                className="w-9 h-9 text-[color-mix(in_srgb,var(--type-accent)_76%,var(--color-ivory))] shrink-0"
               />
               <select
                 id="compat-type-b"
@@ -298,7 +301,8 @@ export function CompatibilityView({
 
         {mode === 'studio' && (
           /* Result Card at same width directly below selectors */
-          <div className="relative overflow-hidden rounded-2xl border border-ivory/16 bg-gradient-to-br from-vellum-elevated/78 via-vellum/58 to-ink/65 backdrop-blur-md p-6 space-y-6">
+          <div className="relative overflow-hidden rounded-2xl border border-amber-gold/25 bg-gradient-to-br from-vellum-elevated/84 via-vellum/65 to-ink/75 backdrop-blur-md px-5 py-6 sm:p-8 space-y-6">
+            <TarotFrame tone="amber" />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-gold/55 to-transparent"
@@ -307,52 +311,62 @@ export function CompatibilityView({
               aria-hidden="true"
               className="pointer-events-none absolute -top-24 -left-12 w-[340px] h-[200px] rounded-full bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--color-amber-gold)_11%,transparent),transparent_72%)]"
             />
-            {/* Single focal point: ENTJ × INTP ~48px serif, tier pill, 94% secondary text */}
-            <div className="relative space-y-3">
-              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                <div className="font-serif text-[32px] sm:text-[48px] font-medium leading-none text-ivory">
-                  {typeA} × {typeB}
+            {/* Single focal point: ENTJ × INTP + tier chip on left, glowing % standing alone on right */}
+            <div className="relative flex items-start justify-between gap-3 sm:gap-4">
+              <div className="space-y-3 min-w-0">
+                <div className="font-serif text-[13px] tracking-[0.22em] text-amber-gold/85 leading-none">
+                  {MBTI_ARCANA_NUMERAL[typeA]} <span aria-hidden="true">·</span> {MBTI_ARCANA_NUMERAL[typeB]}
                 </div>
-                <Chip>{levelInfo.label[lang]}</Chip>
-                <span className="text-[15px] text-stone tabular-nums">{scorePct}%</span>
-              </div>
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                  <div className="font-serif text-[clamp(1.625rem,6.5vw,3rem)] font-medium leading-none text-ivory">
+                    {typeA} × {typeB}
+                  </div>
+                  <Chip>{levelInfo.label[lang]}</Chip>
+                </div>
 
-              <p className="text-[15px] sm:text-base text-ivory/90">
-                <span className="font-serif italic text-lg">{infoA.title[lang]}</span>
-                <span className="mx-2 text-stone">&amp;</span>
-                <span className="font-serif italic text-lg">{infoB.title[lang]}</span>
-                {specialPairing && (
-                  <span className="text-stone"> · {specialPairing.relationship[lang]}</span>
-                )}
-              </p>
+                <p className="text-[15px] sm:text-base text-ivory/90">
+                  <span className="font-serif italic text-lg">{infoA.title[lang]}</span>
+                  <span className="mx-2 text-stone">&amp;</span>
+                  <span className="font-serif italic text-lg">{infoB.title[lang]}</span>
+                  {specialPairing && (
+                    <span className="text-stone"> · {specialPairing.relationship[lang]}</span>
+                  )}
+                </p>
 
-              <p className="text-[15px] text-stone leading-relaxed max-w-2xl">
-                {levelInfo.description[lang]}
-              </p>
+                <p className="text-[15px] text-stone leading-relaxed max-w-2xl">
+                  {levelInfo.description[lang]}
+                </p>
 
-              <div className="flex flex-wrap gap-x-4 gap-y-1">
-                <button
-                  type="button"
-                  onClick={() => onSelectType(typeA)}
-                  className="min-h-[44px] inline-flex items-center gap-1 text-[13px] font-medium text-stone hover:text-ivory underline underline-offset-4 cursor-pointer whitespace-nowrap"
-                >
-                  <span>
-                    {typeA} · {compatCopy.openProfile}
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-                {typeB !== typeA && (
+                <div className="flex flex-wrap gap-x-4 gap-y-1">
                   <button
                     type="button"
-                    onClick={() => onSelectType(typeB)}
+                    onClick={() => onSelectType(typeA)}
                     className="min-h-[44px] inline-flex items-center gap-1 text-[13px] font-medium text-stone hover:text-ivory underline underline-offset-4 cursor-pointer whitespace-nowrap"
                   >
                     <span>
-                      {typeB} · {compatCopy.openProfile}
+                      {typeA} · {compatCopy.openProfile}
                     </span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
-                )}
+                  {typeB !== typeA && (
+                    <button
+                      type="button"
+                      onClick={() => onSelectType(typeB)}
+                      className="min-h-[44px] inline-flex items-center gap-1 text-[13px] font-medium text-stone hover:text-ivory underline underline-offset-4 cursor-pointer whitespace-nowrap"
+                    >
+                      <span>
+                        {typeB} · {compatCopy.openProfile}
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="shrink-0 text-right pt-0.5">
+                <div className="font-serif text-[clamp(2.125rem,8vw,3.5rem)] font-medium leading-none text-amber-gold tabular-nums [text-shadow:0_0_26px_color-mix(in_srgb,var(--color-amber-gold)_60%,transparent),0_0_10px_color-mix(in_srgb,var(--color-amber-gold)_35%,transparent)]">
+                  {scorePct}%
+                </div>
               </div>
             </div>
 
@@ -618,7 +632,7 @@ export function CompatibilityView({
                                 <span className="text-xs sm:text-[13px] text-ivory/85 truncate">
                                   {isSelf ? compatCopy.sameType : rowLevel.label[lang]}
                                 </span>
-                                <span className="text-xs sm:text-sm text-stone tabular-nums shrink-0">
+                                <span className="text-xs sm:text-sm font-semibold text-amber-gold tabular-nums shrink-0 [text-shadow:0_0_14px_color-mix(in_srgb,var(--color-amber-gold)_55%,transparent)]">
                                   {pct}%
                                 </span>
                               </span>
@@ -651,7 +665,7 @@ export function CompatibilityView({
               <span className="font-serif text-lg text-ivory">{activePreview.a}</span>
               <span className="mx-2 text-stone">×</span>
               <span className="font-serif text-lg text-ivory">{activePreview.b}</span>
-              <span className="mx-2.5 text-ivory font-medium tabular-nums">
+              <span className="mx-2.5 text-amber-gold font-semibold tabular-nums [text-shadow:0_0_14px_color-mix(in_srgb,var(--color-amber-gold)_55%,transparent)]">
                 {activePreview.pct}%
               </span>
               <span className="text-[13px] text-stone">— {previewLevel.label[lang]}</span>

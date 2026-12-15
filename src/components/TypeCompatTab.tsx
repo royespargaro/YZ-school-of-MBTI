@@ -190,7 +190,7 @@ export function TypeCompatTab({
             </div>
 
             <div className="sm:text-right shrink-0">
-              <div className="font-serif text-5xl sm:text-6xl font-medium text-amber-gold leading-none tabular-nums">
+              <div className="font-serif text-5xl sm:text-6xl font-medium text-amber-gold leading-none tabular-nums [text-shadow:0_0_26px_color-mix(in_srgb,var(--color-amber-gold)_60%,transparent),0_0_10px_color-mix(in_srgb,var(--color-amber-gold)_35%,transparent)]">
                 {scorePct}%
               </div>
               {partnerCode !== code && (
@@ -482,7 +482,7 @@ export function TypeCompatTab({
                       </span>
                     </span>
 
-                    <em className="not-italic text-right text-sm text-amber-gold tabular-nums">
+                    <em className="not-italic text-right text-sm font-semibold text-amber-gold tabular-nums [text-shadow:0_0_14px_color-mix(in_srgb,var(--color-amber-gold)_55%,transparent)]">
                       {pct}%
                     </em>
                   </button>

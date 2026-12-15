@@ -567,6 +567,32 @@ export const QUESTIONS: QuestionItem[] = [
   },
 ];
 
+export interface TypePopulationInfo {
+  rank: number;
+  roman: string;
+  pct: string;
+  dominant: FunctionCode;
+}
+
+export const TYPE_POPULATION: Record<MbtiCode, TypePopulationInfo> = {
+  INFJ: { rank: 1, roman: 'I', pct: '1.5%', dominant: 'Ni' },
+  ENTJ: { rank: 2, roman: 'II', pct: '1.8%', dominant: 'Te' },
+  INTJ: { rank: 3, roman: 'III', pct: '2.1%', dominant: 'Ni' },
+  ENFJ: { rank: 4, roman: 'IV', pct: '2.5%', dominant: 'Fe' },
+  ENTP: { rank: 5, roman: 'V', pct: '3.2%', dominant: 'Ne' },
+  INTP: { rank: 6, roman: 'VI', pct: '3.3%', dominant: 'Ti' },
+  ESTP: { rank: 7, roman: 'VII', pct: '4.3%', dominant: 'Se' },
+  INFP: { rank: 8, roman: 'VIII', pct: '4.4%', dominant: 'Fi' },
+  ISTP: { rank: 9, roman: 'IX', pct: '5.4%', dominant: 'Ti' },
+  ENFP: { rank: 10, roman: 'X', pct: '8.1%', dominant: 'Ne' },
+  ESFP: { rank: 11, roman: 'XI', pct: '8.5%', dominant: 'Se' },
+  ESTJ: { rank: 12, roman: 'XII', pct: '8.7%', dominant: 'Te' },
+  ISFP: { rank: 13, roman: 'XIII', pct: '8.8%', dominant: 'Fi' },
+  ISTJ: { rank: 14, roman: 'XIV', pct: '11.6%', dominant: 'Si' },
+  ESFJ: { rank: 15, roman: 'XV', pct: '12.3%', dominant: 'Fe' },
+  ISFJ: { rank: 16, roman: 'XVI', pct: '13.8%', dominant: 'Si' },
+};
+
 export const TYPES: Record<MbtiCode, TypeInfo> = {
   INTJ: {
     code: 'INTJ',
@@ -1264,6 +1290,8 @@ export const UI_COPY = {
       tabOverview: 'Ringkasan',
       tabFunctions: 'Fungsi',
       tabCompat: 'Kecocokan',
+      populationLabel: 'dari populasi',
+      dominantLabel: 'Dominan',
     },
     browse: {
       title: '16 tipe menurut temperamen',
@@ -1432,6 +1460,8 @@ export const UI_COPY = {
       tabOverview: 'Overview',
       tabFunctions: 'Functions',
       tabCompat: 'Compatibility',
+      populationLabel: 'of population',
+      dominantLabel: 'Dominant',
     },
     browse: {
       title: '16 types by temperament',
