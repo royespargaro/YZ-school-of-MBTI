@@ -125,7 +125,7 @@ export default function App() {
 
   const handleOpenMatchPair = useCallback(
     (code: MbtiCode, partner: MbtiCode) => {
-      navigate({ page: 'type', code, tab: 'compat', partner });
+      navigate({ page: 'matrix', typeA: code, typeB: partner });
     },
     [navigate]
   );
