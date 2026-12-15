@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import {
+  ArrowUpRight,
   Check,
-  Copy,
   Download,
   HeartHandshake,
   Link2,
   Printer,
   RotateCcw,
+  Share2,
 } from 'lucide-react';
 import {
   DichotomyLetter,
@@ -15,11 +16,23 @@ import {
   LETTER_INFO,
   MbtiCode,
   PAIRS,
+  Temperament,
+  TEMPERAMENT_SLUGS,
+  TEMPERAMENTS,
   TYPES,
   UI_COPY,
 } from '../data/mbtiData';
-import { deriveStack, getNearTypes, PairScore } from '../utils/scoring';
-import { downloadTypeCardPng } from '../utils/exportCard';
+import {
+  deriveStack,
+  getCloseCallAxes,
+  getLeanLevel,
+  PairScore,
+} from '../utils/scoring';
+import {
+  downloadTypeCardPng,
+  shareOrDownloadTypeCard,
+} from '../utils/exportCard';
+import { MbtiEmblem } from './MbtiEmblem';
 
 interface TypeProfileViewProps {
   lang: Lang;
@@ -28,6 +41,7 @@ interface TypeProfileViewProps {
   userResultCode?: MbtiCode | null;
   onSelectType: (code: MbtiCode) => void;
   onBrowseAll: () => void;
+  onSelectTemperamentGroup?: (group: Temperament) => void;
   onCompareType: (code: MbtiCode) => void;
   onComparePair?: (typeA: MbtiCode, typeB: MbtiCode) => void;
   onRetake: () => void;
@@ -41,6 +55,7 @@ export function TypeProfileView({
   userResultCode,
   onSelectType,
   onBrowseAll,
+  onSelectTemperamentGroup,
   onCompareType,
   onComparePair,
   onRetake,
@@ -48,26 +63,15 @@ export function TypeProfileView({
 }: TypeProfileViewProps) {
   const copy = UI_COPY[lang];
   const info = TYPES[code];
+  const temperament = TEMPERAMENTS[info.temperament];
+  const temperamentSlug = TEMPERAMENT_SLUGS[info.temperament];
   const fnStack = deriveStack(code);
-  const nearTypes = scores ? getNearTypes(code, scores) : [];
+  const closeCallAxes = scores ? getCloseCallAxes(code, scores) : [];
 
   const [statusMsg, setStatusMsg] = useState<string>('');
 
-  const handleCopyResult = async () => {
-    if (!scores) return;
-    const summary = `YZ school of MBTI: ${code} (${scores
-      .map((s) => `${s.pair[0]} ${s.firstPct}% / ${s.pair[1]} ${s.secondPct}%`)
-      .join(', ')})`;
-    try {
-      await navigator.clipboard.writeText(summary);
-      setStatusMsg(copy.profile.copied);
-    } catch {
-      setStatusMsg(summary);
-    }
-  };
-
   const handleCopyLink = async () => {
-    const url = `${window.location.origin}${window.location.pathname}#type=${code}`;
+    const url = `${window.location.origin}${window.location.pathname}#type-${code.toLowerCase()}`;
     try {
       await navigator.clipboard.writeText(url);
       setStatusMsg(copy.profile.linkCopied);
@@ -76,138 +80,288 @@ export function TypeProfileView({
     }
   };
 
+  const handleShareCard = async () => {
+    const outcome = await shareOrDownloadTypeCard(code, lang, scores);
+    setStatusMsg(outcome === 'shared' ? copy.profile.cardShared : copy.profile.cardDownloaded);
+  };
+
   const handleDownloadCard = () => {
     downloadTypeCardPng(code, lang, scores);
     setStatusMsg(copy.profile.cardDownloaded);
   };
 
+  /* -------------------------------------------------------------------------- */
+  /* Redesigned Result Screen (when test scores are present)                    */
+  /* -------------------------------------------------------------------------- */
+  if (scores) {
+    return (
+      <article className="space-y-10 pb-8">
+        {/* Hero Result Strip */}
+        <header className="relative overflow-hidden rounded-xl border border-ivory/12 bg-gradient-to-b from-vellum-elevated/90 via-vellum/85 to-ink/90 px-3 sm:px-7 py-8 sm:py-11 text-center space-y-7">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-gold/60 to-transparent" />
+
+          <div className="flex flex-col items-center gap-3">
+            <MbtiEmblem
+              code={code}
+              className="w-12 h-12 sm:w-14 sm:h-14 text-amber-gold"
+            />
+            <p className="text-xs font-medium tracking-[0.22em] uppercase text-stone">
+              {copy.profile.res}
+            </p>
+          </div>
+
+          {/* 4-column strip: huge serif letter, 6px center-anchored balance bar, bold name, lean label */}
+          <div className="grid grid-cols-4 gap-2 sm:gap-6 items-start">
+            {code.split('').map((rawLetter, idx) => {
+              const letter = rawLetter as DichotomyLetter;
+              const pair = PAIRS[idx];
+              const pairScore = scores[idx];
+              const isFirst = pairScore.letter === pair[0];
+              const fillWidth = Math.max(4, (Math.abs(pairScore.d) / 2) * 50);
+              const leanLabel = copy.profile.lean[getLeanLevel(pairScore.d)];
+
+              return (
+                <div
+                  key={pair}
+                  className="flex flex-col items-center gap-2.5 min-w-0"
+                >
+                  <div className="font-serif font-medium leading-none text-[clamp(64px,19vw,112px)] text-ivory select-none">
+                    {letter}
+                  </div>
+
+                  {/* Thin center-anchored balance bar: 6px track, 1px center tick, amber fill left or right */}
+                  <div
+                    className="relative h-[6px] w-full max-w-[132px] bg-ink/85 border border-ivory/15 rounded-full"
+                    role="img"
+                    aria-label={`${LETTER_INFO[letter].name[lang]}: ${leanLabel}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-0.5 -bottom-0.5 left-1/2 -translate-x-1/2 w-px bg-ivory/50 z-10"
+                    />
+                    <div
+                      className={`absolute top-0 bottom-0 bg-gradient-to-r ${
+                        isFirst
+                          ? 'from-amber-gold/75 to-amber-gold rounded-l-full'
+                          : 'from-amber-gold to-amber-gold/75 rounded-r-full'
+                      }`}
+                      style={
+                        isFirst
+                          ? { right: '50%', width: `${fillWidth}%` }
+                          : { left: '50%', width: `${fillWidth}%` }
+                      }
+                    />
+                  </div>
+
+                  <div className="space-y-0.5 px-0.5">
+                    <p className="font-bold text-xs sm:text-sm text-ivory leading-snug break-words">
+                      {LETTER_INFO[letter].name[lang]}
+                    </p>
+                    <p className="text-xs text-stone leading-snug">{leanLabel}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="pt-2 space-y-2 border-t border-ivory/10">
+            <h1 className="font-serif italic text-[clamp(1.75rem,4.5vw,2.75rem)] font-medium text-amber-gold leading-tight">
+              {info.title[lang]}
+            </h1>
+            <p className="max-w-xl mx-auto text-base sm:text-lg text-ivory/90 leading-relaxed">
+              {info.summary[lang]}
+            </p>
+          </div>
+        </header>
+
+        {/* Cognitive function stack: 4 equal tiles */}
+        <section className="space-y-4">
+          <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ivory pb-3 border-b border-ivory/12">
+            {copy.profile.funcs}
+          </h2>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {fnStack.map((fnCode, idx) => (
+              <div
+                key={fnCode}
+                className="rounded-lg border border-ivory/14 bg-gradient-to-b from-vellum-elevated/85 to-vellum/90 p-4 sm:p-5 text-center space-y-1.5"
+              >
+                <p className="font-serif text-3xl sm:text-4xl font-medium text-amber-gold leading-none">
+                  {fnCode}
+                </p>
+                <p className="text-xs sm:text-sm font-medium text-ivory/85">
+                  {copy.profile.roles[idx]}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-sm text-stone leading-relaxed">{copy.profile.fnote}</p>
+        </section>
+
+        {/* Close call neighbouring types */}
+        {closeCallAxes.length > 0 && (
+          <section className="rounded-xl border border-amber-gold/30 bg-gradient-to-r from-amber-gold/10 via-vellum-elevated/70 to-vellum/90 p-5 space-y-3.5">
+            <p className="text-sm sm:text-base text-ivory/90">{copy.profile.near}</p>
+            <div className="flex flex-wrap gap-2.5">
+              {closeCallAxes.map(({ pair, flippedLetter, neighbourCode }) => (
+                <button
+                  key={neighbourCode}
+                  type="button"
+                  onClick={() => onSelectType(neighbourCode)}
+                  className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-md border border-ivory/18 bg-ink/70 hover:border-amber-gold hover:bg-amber-gold/10 transition-colors duration-150 cursor-pointer text-sm focus-visible:outline-2 focus-visible:outline-amber-gold"
+                >
+                  <span className="font-serif text-base font-semibold tracking-wider text-ivory">
+                    {neighbourCode}
+                  </span>
+                  <span className="text-stone">·</span>
+                  <span className="font-serif italic text-amber-gold">
+                    {TYPES[neighbourCode].title[lang]}
+                  </span>
+                  <span className="text-xs text-stone">
+                    ({pair[0]}/{pair[1]} → {flippedLetter})
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-stone" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Quiet Retake text button & assessment disclaimer */}
+        <section className="pt-4 border-t border-ivory/10 flex flex-col items-center text-center gap-3">
+          <button
+            type="button"
+            onClick={onRetake}
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 text-sm font-medium text-stone hover:text-ivory underline underline-offset-4 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
+          >
+            <RotateCcw className="w-4 h-4" aria-hidden="true" />
+            <span>{copy.profile.retake}</span>
+          </button>
+
+          <p className="text-xs sm:text-sm text-stone max-w-lg leading-relaxed">
+            {copy.profile.disclaimer}
+          </p>
+        </section>
+
+        {/* Single sticky action bar: primary "Share card", secondary "Copy link" */}
+        <div className="no-print sticky bottom-[calc(88px+env(safe-area-inset-bottom))] md:bottom-4 z-30">
+          <div className="rounded-xl border border-ivory/15 bg-gradient-to-r from-vellum-elevated/95 via-vellum/95 to-vellum-elevated/95 backdrop-blur-md p-2.5 shadow-2xl space-y-1.5">
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={handleShareCard}
+                className="min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-gradient-to-r from-amber-gold to-amber-gold/85 text-ink font-semibold text-sm hover:opacity-95 transition-opacity duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-gold"
+              >
+                <Share2 className="w-4 h-4" aria-hidden="true" />
+                <span>{copy.profile.shareCard}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-ivory/20 bg-ink/70 text-ivory font-medium text-sm hover:border-amber-gold hover:bg-amber-gold/10 transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-gold"
+              >
+                <Link2 className="w-4 h-4" aria-hidden="true" />
+                <span>{copy.profile.copyLink}</span>
+              </button>
+            </div>
+
+            {statusMsg && (
+              <p
+                aria-live="polite"
+                className="text-xs text-amber-gold text-center flex items-center justify-center gap-1.5 pt-0.5"
+              >
+                <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{statusMsg}</span>
+              </p>
+            )}
+          </div>
+        </div>
+      </article>
+    );
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /* 16-Types Browse Profile Screen (when viewing a type without test scores)   */
+  /* -------------------------------------------------------------------------- */
   return (
     <article className="space-y-12">
-      <header className="text-center py-8 sm:py-12 border-b border-[#F3EFE6]/12">
-        <p className="text-xs tracking-[0.24em] uppercase text-[#A8A298]">
-          {scores ? copy.profile.res : copy.profile.view} · {info.temperament}
-        </p>
+      <header className="relative overflow-hidden rounded-xl border border-ivory/12 bg-gradient-to-b from-vellum-elevated/85 via-vellum/75 to-ink/85 text-center py-9 sm:py-12 px-4">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-gold/55 to-transparent" />
 
-        <div className="font-serif text-6xl sm:text-8xl md:text-[6.5rem] font-medium tracking-[0.08em] text-[#F3EFE6] leading-none my-4">
+        <div className="flex justify-center">
+          <a
+            href={`#types-${temperamentSlug}`}
+            onClick={(e) => {
+              e.preventDefault();
+              if (onSelectTemperamentGroup) {
+                onSelectTemperamentGroup(info.temperament);
+              } else {
+                onBrowseAll();
+              }
+            }}
+            className="min-h-[44px] inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-ivory/15 bg-ink/55 text-xs tracking-[0.18em] uppercase text-stone hover:text-amber-gold hover:border-amber-gold/60 transition-colors focus-visible:outline-2 focus-visible:outline-amber-gold"
+          >
+            <span className="text-ivory/90">{temperament.name[lang]}</span>
+            <span aria-hidden="true">·</span>
+            <span className="text-amber-gold">{temperament.letters[lang]}</span>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="mt-4 flex justify-center">
+          <MbtiEmblem
+            code={code}
+            className="w-16 h-16 sm:w-20 sm:h-20 text-amber-gold"
+          />
+        </div>
+
+        <div className="font-serif text-[clamp(3.75rem,11vw,6.5rem)] font-medium tracking-[0.08em] text-ivory leading-none my-3">
           {code}
         </div>
 
-        <h1 className="font-serif italic text-2xl sm:text-4xl font-medium text-[#D99B43]">
+        <h1 className="font-serif italic text-[clamp(1.65rem,4vw,2.5rem)] font-medium text-amber-gold">
           {info.title[lang]}
         </h1>
 
-        <p className="mt-4 max-w-xl mx-auto text-base text-[#A8A298] leading-relaxed">
+        <p className="mt-4 max-w-xl mx-auto text-base sm:text-lg text-stone leading-relaxed">
           {info.summary[lang]}
         </p>
 
-        <p className="mt-5 text-xs tracking-[0.22em] uppercase text-[#A8A298] tabular-nums">
+        <p className="mt-5 text-xs tracking-[0.22em] uppercase text-stone tabular-nums">
           {fnStack.join(' → ')}
         </p>
       </header>
 
-      {nearTypes.length > 0 && (
-        <section className="pb-6 border-b border-[#F3EFE6]/12 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-[#A8A298]">{copy.profile.near}</p>
-          <div className="flex flex-wrap gap-2">
-            {nearTypes.map((alt) => (
-              <div key={alt} className="inline-flex items-stretch border border-[#F3EFE6]/15 rounded-md bg-[#191714]">
-                <button
-                  type="button"
-                  onClick={() => onSelectType(alt)}
-                  className="min-h-[42px] px-3.5 py-1.5 text-sm font-serif font-semibold tracking-wider text-[#F3EFE6] hover:text-[#D99B43] transition-colors duration-150 cursor-pointer whitespace-nowrap"
-                >
-                  {alt} · {TYPES[alt].title[lang]}
-                </button>
-                {onComparePair && (
-                  <button
-                    type="button"
-                    onClick={() => onComparePair(code, alt)}
-                    title={`${code} × ${alt}`}
-                    className="min-w-[40px] min-h-[42px] px-2.5 py-1.5 border-l border-[#F3EFE6]/12 text-xs text-[#A8A298] hover:text-[#D99B43] transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    ×
-                  </button>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      <section className="space-y-5">
+        <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ivory pb-3 border-b border-ivory/12">
+          {copy.profile.letters}
+        </h2>
 
-      <section>
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#F3EFE6]/12">
-          <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#F3EFE6]">
-            {copy.profile.letters}
-          </h2>
-          {scores && (
-            <span className="text-xs text-[#A8A298]">{copy.profile.equilibrium}</span>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {code.split('').map((rawLetter, idx) => {
             const letter = rawLetter as DichotomyLetter;
             const pair = PAIRS[idx];
-            const pairScore = scores?.[idx];
-            const firstLetter = pair[0] as DichotomyLetter;
-            const secondLetter = pair[1] as DichotomyLetter;
-            const firstPct = pairScore?.firstPct ?? 50;
-            const secondPct = pairScore?.secondPct ?? 50;
-
-            const isFirst = letter === firstLetter;
-            const deltaPct = isFirst
-              ? Math.max(2, firstPct - 50)
-              : Math.max(2, secondPct - 50);
-
             return (
               <div
                 key={pair}
-                className="py-6 border-b border-[#F3EFE6]/12 flex flex-col justify-between gap-4"
+                className="p-5 rounded-lg border border-ivory/12 bg-gradient-to-b from-vellum-elevated/70 to-vellum/90 space-y-2"
               >
-                <div>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <span className="font-serif text-4xl font-medium text-[#D99B43]">
-                      {letter}
-                    </span>
-                    <span className="text-xs tracking-[0.16em] uppercase text-[#A8A298] tabular-nums">
-                      {pair[0]} / {pair[1]}
-                    </span>
-                  </div>
-                  <h3 className="font-serif text-xl font-medium text-[#F3EFE6] mt-1">
-                    {LETTER_INFO[letter].name[lang]}
-                  </h3>
-                  <p className="text-sm text-[#A8A298] mt-1">
-                    {LETTER_INFO[letter].desc[lang]}
-                  </p>
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="font-serif text-4xl font-medium text-amber-gold">
+                    {letter}
+                  </span>
+                  <span className="text-xs tracking-[0.16em] uppercase text-stone tabular-nums">
+                    {pair[0]} / {pair[1]}
+                  </span>
                 </div>
-
-                {pairScore && (
-                  <div className="pt-1 space-y-2">
-                    {/* Centered 50% equilibrium bipolar bar */}
-                    <div className="relative h-2 bg-[#191714] border border-[#F3EFE6]/12">
-                      <span
-                        aria-hidden="true"
-                        className="absolute -top-1 -bottom-1 left-1/2 w-px bg-[#F3EFE6]/45 z-10"
-                      />
-                      <div
-                        className="absolute top-0 bottom-0 bg-[#D99B43]"
-                        style={
-                          isFirst
-                            ? { right: '50%', width: `${deltaPct}%` }
-                            : { left: '50%', width: `${deltaPct}%` }
-                        }
-                      />
-                    </div>
-                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[#A8A298] tabular-nums">
-                      <span className={isFirst ? 'text-[#F3EFE6] font-semibold' : ''}>
-                        {firstPct}% {firstLetter} · {LETTER_INFO[firstLetter].name[lang]}
-                      </span>
-                      <span className={!isFirst ? 'text-[#F3EFE6] font-semibold' : ''}>
-                        {secondPct}% {secondLetter} · {LETTER_INFO[secondLetter].name[lang]}
-                      </span>
-                    </div>
-                  </div>
-                )}
+                <h3 className="font-serif text-xl font-medium text-ivory">
+                  {LETTER_INFO[letter].name[lang]}
+                </h3>
+                <p className="text-[15px] text-stone leading-relaxed">
+                  {LETTER_INFO[letter].desc[lang]}
+                </p>
               </div>
             );
           })}
@@ -215,11 +369,11 @@ export function TypeProfileView({
       </section>
 
       <section className="space-y-6">
-        <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#F3EFE6] pb-3 border-b border-[#F3EFE6]/12">
+        <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ivory pb-3 border-b border-ivory/12">
           {copy.profile.funcs}
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {fnStack.map((fnCode, idx) => {
             const fn = FUNCTIONS[fnCode];
             const axisLabel =
@@ -228,8 +382,11 @@ export function TypeProfileView({
                 : copy.profile.auxiliaryVsTertiary;
 
             return (
-              <div key={fnCode} className="py-6 border-b border-[#F3EFE6]/12 space-y-2">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-xs tracking-[0.16em] uppercase text-[#A8A298] tabular-nums">
+              <div
+                key={fnCode}
+                className="p-5 rounded-lg border border-ivory/12 bg-gradient-to-b from-vellum-elevated/70 to-vellum/90 space-y-2.5"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-xs tracking-[0.16em] uppercase text-stone tabular-nums">
                   <span>
                     {idx + 1}. {copy.profile.roles[idx]}
                   </span>
@@ -237,72 +394,61 @@ export function TypeProfileView({
                 </div>
 
                 <div className="flex items-baseline gap-3">
-                  <span className="font-serif text-4xl font-medium text-[#D99B43]">
+                  <span className="font-serif text-4xl font-medium text-amber-gold">
                     {fnCode}
                   </span>
-                  <h3 className="font-serif text-xl font-medium text-[#F3EFE6]">
+                  <h3 className="font-serif text-xl font-medium text-ivory">
                     {fn.name[lang]}
                   </h3>
                 </div>
 
-                <p className="text-sm text-[#F3EFE6]/90">{fn.short[lang]}</p>
-                <p className="text-xs text-[#A8A298] leading-relaxed">{fn.studyNote[lang]}</p>
+                <p className="text-[15px] text-ivory/90">{fn.short[lang]}</p>
+                <p className="text-sm text-stone leading-relaxed">{fn.studyNote[lang]}</p>
               </div>
             );
           })}
         </div>
 
-        <p className="text-xs text-[#A8A298]">{copy.profile.fnote}</p>
+        <p className="text-sm text-stone">{copy.profile.fnote}</p>
       </section>
 
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div className="py-6 border-y border-[#F3EFE6]/12 space-y-2">
-          <h3 className="font-serif text-2xl font-medium text-[#F3EFE6]">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="p-5 rounded-lg border border-ivory/12 bg-gradient-to-b from-vellum-elevated/65 to-vellum/85 space-y-2">
+          <h3 className="font-serif text-2xl font-medium text-ivory">
             {copy.profile.strengths}
           </h3>
-          <p className="text-sm text-[#A8A298] leading-relaxed">{info.strengths[lang]}</p>
+          <p className="text-[15px] text-stone leading-relaxed">{info.strengths[lang]}</p>
         </div>
 
-        <div className="py-6 border-y border-[#F3EFE6]/12 space-y-2">
-          <h3 className="font-serif text-2xl font-medium text-[#F3EFE6]">
+        <div className="p-5 rounded-lg border border-ivory/12 bg-gradient-to-b from-vellum-elevated/65 to-vellum/85 space-y-2">
+          <h3 className="font-serif text-2xl font-medium text-ivory">
             {copy.profile.growthEdge}
           </h3>
-          <p className="text-sm text-[#A8A298] leading-relaxed">{info.growthEdge[lang]}</p>
+          <p className="text-[15px] text-stone leading-relaxed">{info.growthEdge[lang]}</p>
         </div>
       </section>
 
       <section>
-        <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#F3EFE6] pb-3 border-b border-[#F3EFE6]/12">
+        <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ivory pb-3 border-b border-ivory/12">
           {copy.profile.famous}
         </h2>
-        <ul className="divide-y divide-[#F3EFE6]/12">
+        <ul className="divide-y divide-ivory/12">
           {info.famous.map((person) => (
-            <li key={person} className="py-3.5 font-serif text-xl text-[#F3EFE6]">
+            <li key={person} className="py-3.5 font-serif text-xl sm:text-2xl text-ivory">
               {person}
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-[#A8A298]">{copy.profile.pnote}</p>
+        <p className="mt-3 text-xs sm:text-sm text-stone">{copy.profile.pnote}</p>
       </section>
 
       <footer className="no-print pt-2 space-y-4">
         <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
-          {scores && (
-            <button
-              type="button"
-              onClick={handleCopyResult}
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#D99B43] text-[#12110F] font-semibold text-sm rounded-md hover:bg-[#E4A852] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <Copy className="w-4 h-4" aria-hidden="true" />
-              <span>{copy.profile.copy}</span>
-            </button>
-          )}
-
-          {!scores && userResultCode && onReturnToResult && (
+          {userResultCode && onReturnToResult && (
             <button
               type="button"
               onClick={onReturnToResult}
-              className="min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 bg-[#D99B43] text-[#12110F] font-semibold text-sm rounded-md hover:bg-[#E4A852] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+              className="min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 bg-gradient-to-r from-amber-gold to-amber-gold/85 text-ink font-semibold text-sm rounded-md hover:opacity-95 transition-opacity duration-150 cursor-pointer whitespace-nowrap shrink-0"
             >
               {copy.profile.backResult} ({userResultCode})
             </button>
@@ -311,7 +457,7 @@ export function TypeProfileView({
           <button
             type="button"
             onClick={handleDownloadCard}
-            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-[#D99B43]/60 text-[#D99B43] text-sm font-medium rounded-md hover:bg-[#D99B43]/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-amber-gold/60 text-amber-gold text-sm font-medium rounded-md hover:bg-amber-gold/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>{copy.profile.downloadCard}</span>
@@ -319,8 +465,12 @@ export function TypeProfileView({
 
           <button
             type="button"
-            onClick={() => onCompareType(code)}
-            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-[#F3EFE6]/15 text-[#F3EFE6] text-sm font-medium rounded-md hover:border-[#D99B43] hover:bg-[#D99B43]/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+            onClick={() =>
+              userResultCode && onComparePair
+                ? onComparePair(userResultCode, code)
+                : onCompareType(code)
+            }
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-ivory/15 text-ivory text-sm font-medium rounded-md hover:border-amber-gold hover:bg-amber-gold/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
           >
             <HeartHandshake className="w-4 h-4" aria-hidden="true" />
             <span>{copy.profile.checkCompatibility}</span>
@@ -329,7 +479,7 @@ export function TypeProfileView({
           <button
             type="button"
             onClick={handleCopyLink}
-            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-[#F3EFE6]/15 text-[#F3EFE6] text-sm font-medium rounded-md hover:border-[#D99B43] hover:bg-[#D99B43]/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-ivory/15 text-ivory text-sm font-medium rounded-md hover:border-amber-gold hover:bg-amber-gold/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
           >
             <Link2 className="w-4 h-4" aria-hidden="true" />
             <span>{copy.profile.copyLink}</span>
@@ -338,7 +488,7 @@ export function TypeProfileView({
           <button
             type="button"
             onClick={() => window.print()}
-            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-[#F3EFE6]/15 text-[#F3EFE6] text-sm font-medium rounded-md hover:border-[#D99B43] hover:bg-[#D99B43]/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-ivory/15 text-ivory text-sm font-medium rounded-md hover:border-amber-gold hover:bg-amber-gold/10 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
           >
             <Printer className="w-4 h-4" aria-hidden="true" />
             <span>{copy.profile.print}</span>
@@ -347,22 +497,13 @@ export function TypeProfileView({
           <button
             type="button"
             onClick={onBrowseAll}
-            className="min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 border border-[#F3EFE6]/15 text-[#A8A298] text-sm font-medium rounded-md hover:text-[#F3EFE6] hover:border-[#D99B43] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 border border-ivory/15 text-stone text-sm font-medium rounded-md hover:text-ivory hover:border-amber-gold transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
           >
             {copy.home.browse}
           </button>
-
-          <button
-            type="button"
-            onClick={onRetake}
-            className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 border border-[#F3EFE6]/15 text-[#A8A298] text-sm font-medium rounded-md hover:text-[#F3EFE6] hover:border-[#D99B43] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
-          >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{copy.profile.retake}</span>
-          </button>
         </div>
 
-        <p aria-live="polite" className="text-xs text-[#D99B43] min-h-[1.25rem]">
+        <p aria-live="polite" className="text-xs text-amber-gold min-h-[1.25rem]">
           {statusMsg && (
             <span className="inline-flex items-center gap-1.5">
               <Check className="w-3.5 h-3.5" aria-hidden="true" />

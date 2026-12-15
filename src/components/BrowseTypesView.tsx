@@ -1,218 +1,295 @@
 import { useState } from 'react';
 import { Search, X } from 'lucide-react';
 import {
-  FunctionCode,
-  FUNCTIONS,
   Lang,
   MbtiCode,
   Temperament,
+  TEMPERAMENT_ORDER,
+  TEMPERAMENT_SLUGS,
+  TEMPERAMENT_TYPES,
   TEMPERAMENTS,
   TYPES,
   UI_COPY,
 } from '../data/mbtiData';
 import { deriveStack } from '../utils/scoring';
+import { MbtiEmblem } from './MbtiEmblem';
 
 interface BrowseTypesViewProps {
   lang: Lang;
-  activeCode: MbtiCode | null;
+  userResultCode: MbtiCode | null;
+  groupFilter: 'ALL' | Temperament;
+  onSelectGroupFilter: (group: 'ALL' | Temperament) => void;
   onSelectType: (code: MbtiCode) => void;
 }
 
-const ALL_FN_CODES: FunctionCode[] = ['Ni', 'Ne', 'Si', 'Se', 'Ti', 'Te', 'Fi', 'Fe'];
+const ALL_ORDERED_CODES: MbtiCode[] = TEMPERAMENT_ORDER.flatMap(
+  (groupId) => [...TEMPERAMENT_TYPES[groupId]]
+);
 
-export function BrowseTypesView({ lang, activeCode, onSelectType }: BrowseTypesViewProps) {
+function matchesQuery(code: MbtiCode, normalizedQuery: string): boolean {
+  if (!normalizedQuery) return true;
+  const info = TYPES[code];
+  const stack = deriveStack(code);
+  const temperament = TEMPERAMENTS[info.temperament];
+  const haystack = [
+    code,
+    info.title.id,
+    info.title.en,
+    info.summary.id,
+    info.summary.en,
+    temperament.name.id,
+    temperament.name.en,
+    ...stack,
+    ...info.famous,
+  ]
+    .join(' ')
+    .toLowerCase();
+  return haystack.includes(normalizedQuery);
+}
+
+export function BrowseTypesView({
+  lang,
+  userResultCode,
+  groupFilter,
+  onSelectGroupFilter,
+  onSelectType,
+}: BrowseTypesViewProps) {
   const copy = UI_COPY[lang];
-  const [groupFilter, setGroupFilter] = useState<'ALL' | Temperament>('ALL');
-  const [fnFilter, setFnFilter] = useState<'ALL' | FunctionCode>('ALL');
   const [query, setQuery] = useState('');
 
   const normalizedQuery = query.trim().toLowerCase();
+  const isSearching = normalizedQuery.length > 0;
 
-  const visibleGroups = TEMPERAMENTS.filter(
-    (group) => groupFilter === 'ALL' || group.id === groupFilter
-  )
-    .map((group) => {
-      const matchingCodes = group.codes.filter((code) => {
-        if (fnFilter !== 'ALL') {
-          const [dom, aux] = deriveStack(code);
-          if (dom !== fnFilter && aux !== fnFilter) return false;
+  const visibleGroups = TEMPERAMENT_ORDER.filter(
+    (groupId) => groupFilter === 'ALL' || groupId === groupFilter
+  );
+
+  const searchMatches = isSearching
+    ? ALL_ORDERED_CODES.filter((code) => {
+        if (groupFilter !== 'ALL' && TYPES[code].temperament !== groupFilter) {
+          return false;
         }
-        if (!normalizedQuery) return true;
-        const info = TYPES[code];
-        const haystack = [
-          code,
-          info.title.id,
-          info.title.en,
-          info.summary.id,
-          info.summary.en,
-          ...info.famous,
-        ]
-          .join(' ')
-          .toLowerCase();
-        return haystack.includes(normalizedQuery);
-      });
-      return { ...group, matchingCodes };
-    })
-    .filter((group) => group.matchingCodes.length > 0);
+        return matchesQuery(code, normalizedQuery);
+      })
+    : [];
 
   const resetAll = () => {
-    setGroupFilter('ALL');
-    setFnFilter('ALL');
+    onSelectGroupFilter('ALL');
     setQuery('');
+  };
+
+  const renderTile = (code: MbtiCode, showTemperamentLabel: boolean) => {
+    const info = TYPES[code];
+    const isUserType = userResultCode === code;
+    const temperament = TEMPERAMENTS[info.temperament];
+
+    return (
+      <a
+        key={code}
+        href={`#type-${code.toLowerCase()}`}
+        aria-current={isUserType ? 'page' : undefined}
+        onClick={(e) => {
+          e.preventDefault();
+          onSelectType(code);
+        }}
+        className={`group min-h-[164px] p-4 text-left border rounded-xl transition-colors duration-150 cursor-pointer flex flex-col justify-between gap-3 focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:outline-offset-2 ${
+          isUserType
+            ? 'bg-gradient-to-br from-amber-gold/18 via-vellum-elevated to-vellum border-amber-gold'
+            : 'bg-gradient-to-br from-vellum-elevated/80 to-vellum/95 border-ivory/12 hover:border-amber-gold/75 hover:from-amber-gold/10 hover:to-vellum-elevated'
+        }`}
+      >
+        <div className="space-y-2.5">
+          <div className="flex items-start justify-between gap-2">
+            <MbtiEmblem
+              code={code}
+              className={`w-9 h-9 shrink-0 transition-colors duration-150 ${
+                isUserType
+                  ? 'text-amber-gold'
+                  : 'text-amber-gold/85 group-hover:text-amber-gold'
+              }`}
+            />
+
+            <div className="flex flex-col items-end gap-1 min-w-0">
+              {isUserType && (
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full border border-amber-gold/50 bg-amber-gold/15 text-[11px] font-semibold tracking-wider uppercase text-amber-gold">
+                  {copy.browse.youBadge}
+                </span>
+              )}
+              {showTemperamentLabel && (
+                <span className="text-[11px] font-medium tracking-wider uppercase text-stone truncate max-w-full">
+                  {temperament.name[lang]}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="space-y-0.5">
+            <div className="font-serif text-2xl sm:text-[26px] font-semibold tracking-wider text-ivory leading-none">
+              {code}
+            </div>
+            <div className="font-serif italic text-[15px] sm:text-base text-amber-gold leading-snug">
+              {info.title[lang]}
+            </div>
+          </div>
+        </div>
+
+        <p className="text-xs sm:text-[13px] text-stone leading-relaxed line-clamp-2">
+          {info.summary[lang]}
+        </p>
+      </a>
+    );
   };
 
   return (
     <section className="space-y-8">
-      <header className="pb-5 border-b border-[#F3EFE6]/12 space-y-4">
+      <header className="pb-6 border-b border-ivory/12 space-y-5">
         <div className="space-y-1.5">
-          <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#F3EFE6]">
+          <h1 className="font-serif text-[clamp(1.85rem,3.6vw,2.6rem)] font-medium text-ivory leading-tight">
             {copy.browse.title}
           </h1>
-          <p className="text-sm text-[#A8A298] max-w-xl">{copy.browse.subtitle}</p>
+          <p className="text-[15px] text-stone max-w-2xl leading-relaxed">
+            {copy.browse.subtitle}
+          </p>
         </div>
 
-        <div className="relative w-full sm:max-w-sm">
-          <Search
-            className="w-4 h-4 text-[#A8A298] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={copy.browse.searchPlaceholder}
-            aria-label={copy.browse.searchPlaceholder}
-            className="w-full min-h-[44px] pl-9 pr-9 py-2 bg-[#191714]/85 border border-[#F3EFE6]/15 rounded-md text-sm text-[#F3EFE6] placeholder:text-[#A8A298]/70 focus-visible:outline-2 focus-visible:outline-[#D99B43]"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              aria-label="Clear search"
-              className="absolute right-0 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-[#A8A298] hover:text-[#F3EFE6] cursor-pointer"
+        <div className="flex flex-col gap-3">
+          {/* Segmented filter: All / the 4 temperaments */}
+          <nav
+            aria-label={copy.browse.filterGroupAria}
+            className="inline-flex flex-wrap items-center w-full sm:w-auto self-start border border-ivory/14 rounded-lg bg-vellum/85 p-1 gap-1"
+          >
+            <a
+              href="#browse"
+              aria-current={groupFilter === 'ALL' ? 'true' : undefined}
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectGroupFilter('ALL');
+              }}
+              className={`min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 text-xs font-medium tracking-wider uppercase whitespace-nowrap cursor-pointer rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-amber-gold ${
+                groupFilter === 'ALL'
+                  ? 'bg-gradient-to-r from-amber-gold to-amber-gold/85 text-ink font-semibold'
+                  : 'text-stone hover:text-ivory'
+              }`}
             >
-              <X className="w-4 h-4" aria-hidden="true" />
-            </button>
-          )}
+              {copy.browse.all}
+            </a>
+
+            {TEMPERAMENT_ORDER.map((groupId) => {
+              const group = TEMPERAMENTS[groupId];
+              const isActive = groupFilter === groupId;
+              return (
+                <a
+                  key={groupId}
+                  href={`#types-${TEMPERAMENT_SLUGS[groupId]}`}
+                  aria-current={isActive ? 'true' : undefined}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onSelectGroupFilter(groupId);
+                  }}
+                  className={`min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 text-xs font-medium tracking-wider uppercase whitespace-nowrap cursor-pointer rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-amber-gold ${
+                    isActive
+                      ? 'bg-gradient-to-r from-amber-gold to-amber-gold/85 text-ink font-semibold'
+                      : 'text-stone hover:text-ivory'
+                  }`}
+                >
+                  {group.name[lang]}
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* Search input */}
+          <div className="relative w-full sm:max-w-md">
+            <Search
+              className="w-4 h-4 text-stone absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={copy.browse.searchPlaceholder}
+              aria-label={copy.browse.searchPlaceholder}
+              className="w-full min-h-[44px] pl-10 pr-11 py-2 bg-vellum/90 border border-ivory/15 rounded-lg text-sm text-ivory placeholder:text-stone/70 focus-visible:outline-2 focus-visible:outline-amber-gold"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label={copy.browse.clearSearch}
+                className="absolute right-0 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-stone hover:text-ivory cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </div>
       </header>
 
-      <div className="space-y-3">
-        <div
-          role="group"
-          aria-label="Type group filter"
-          className="inline-flex flex-wrap items-center w-full sm:w-auto border border-[#F3EFE6]/14 rounded-md bg-[#191714]/85 p-1 gap-1"
-        >
-          <button
-            type="button"
-            aria-pressed={groupFilter === 'ALL'}
-            onClick={() => setGroupFilter('ALL')}
-            className={`min-h-[40px] sm:min-h-[36px] px-3 py-1.5 text-xs font-medium tracking-wider uppercase whitespace-nowrap cursor-pointer rounded-[5px] transition-colors duration-150 ${
-              groupFilter === 'ALL'
-                ? 'bg-[#D99B43] text-[#12110F] font-semibold'
-                : 'text-[#A8A298] hover:text-[#F3EFE6]'
-            }`}
-          >
-            {copy.browse.all}
-          </button>
-          {TEMPERAMENTS.map((group) => (
+      {isSearching ? (
+        searchMatches.length === 0 ? (
+          <div className="py-12 border-y border-ivory/12 text-center space-y-4">
+            <p className="text-[15px] text-stone">{copy.browse.noMatches}</p>
             <button
-              key={group.id}
               type="button"
-              aria-pressed={groupFilter === group.id}
-              onClick={() => setGroupFilter(group.id)}
-              className={`min-h-[40px] sm:min-h-[36px] min-w-[46px] px-3 py-1.5 text-xs font-medium tracking-wider uppercase whitespace-nowrap cursor-pointer rounded-[5px] transition-colors duration-150 ${
-                groupFilter === group.id
-                  ? 'bg-[#D99B43] text-[#12110F] font-semibold'
-                  : 'text-[#A8A298] hover:text-[#F3EFE6]'
-              }`}
+              onClick={resetAll}
+              className="min-h-[44px] px-5 py-2 border border-ivory/15 rounded-md text-xs uppercase tracking-wider text-ivory hover:border-amber-gold hover:text-amber-gold cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-amber-gold"
             >
-              {group.id}
+              {copy.browse.resetFilters}
             </button>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#A8A298]">
-          <span className="w-full sm:w-auto mr-1">{copy.browse.filterByFn}</span>
-          <button
-            type="button"
-            aria-pressed={fnFilter === 'ALL'}
-            onClick={() => setFnFilter('ALL')}
-            className={`min-h-[38px] px-3 py-1 border rounded-md whitespace-nowrap cursor-pointer transition-colors duration-150 ${
-              fnFilter === 'ALL'
-                ? 'border-[#D99B43] text-[#D99B43] bg-[#D99B43]/10'
-                : 'border-[#F3EFE6]/12 text-[#A8A298] hover:text-[#F3EFE6]'
-            }`}
-          >
-            {copy.browse.anyFn}
-          </button>
-          {ALL_FN_CODES.map((fn) => (
-            <button
-              key={fn}
-              type="button"
-              aria-pressed={fnFilter === fn}
-              onClick={() => setFnFilter(fn)}
-              title={FUNCTIONS[fn].name[lang]}
-              className={`min-h-[38px] min-w-[44px] px-2.5 py-1 border rounded-md whitespace-nowrap cursor-pointer transition-colors duration-150 ${
-                fnFilter === fn
-                  ? 'border-[#D99B43] text-[#D99B43] bg-[#D99B43]/10'
-                  : 'border-[#F3EFE6]/12 text-[#A8A298] hover:text-[#F3EFE6]'
-              }`}
-            >
-              {fn}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {visibleGroups.length === 0 ? (
-        <div className="py-10 border-y border-[#F3EFE6]/12 text-center space-y-4">
-          <p className="text-sm text-[#A8A298]">{copy.browse.noMatches}</p>
-          <button
-            type="button"
-            onClick={resetAll}
-            className="min-h-[40px] px-4 py-2 border border-[#F3EFE6]/15 rounded-md text-xs uppercase tracking-wider text-[#F3EFE6] hover:border-[#D99B43] hover:text-[#D99B43] cursor-pointer transition-colors"
-          >
-            {copy.browse.resetFilters}
-          </button>
-        </div>
-      ) : (
-        <div className="space-y-8">
-          {visibleGroups.map((group) => (
-            <div key={group.id} className="space-y-3">
-              <p className="text-xs tracking-[0.26em] uppercase text-[#A8A298] pb-2 border-b border-[#F3EFE6]/12">
-                {group.id}
-              </p>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-                {group.matchingCodes.map((code) => {
-                  const info = TYPES[code];
-                  const isActive = activeCode === code;
-
-                  return (
-                    <button
-                      key={code}
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() => onSelectType(code)}
-                      className={`min-h-[84px] p-3.5 text-left border rounded-md transition-colors duration-150 cursor-pointer flex flex-col justify-between gap-1.5 focus-visible:outline-2 focus-visible:outline-[#D99B43] ${
-                        isActive
-                          ? 'bg-[#2a2114] border-[#D99B43]'
-                          : 'bg-[#191714]/85 border-[#F3EFE6]/12 hover:border-[#D99B43] hover:bg-[#D99B43]/8'
-                      }`}
-                    >
-                      <span className="font-serif text-xl sm:text-2xl font-semibold tracking-wider text-[#F3EFE6]">
-                        {code}
-                      </span>
-                      <span className="font-serif italic text-sm text-[#D99B43] leading-snug">
-                        {info.title[lang]}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <p className="text-xs tracking-[0.2em] uppercase text-stone tabular-nums">
+              {copy.browse.searchResultsLabel} · {searchMatches.length}
+            </p>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              {searchMatches.map((code) => renderTile(code, true))}
             </div>
-          ))}
+          </div>
+        )
+      ) : (
+        <div className="space-y-12">
+          {visibleGroups.map((groupId) => {
+            const group = TEMPERAMENTS[groupId];
+            const codes = TEMPERAMENT_TYPES[groupId];
+
+            return (
+              <section key={groupId} className="space-y-5">
+                <div className="pb-4 border-b border-ivory/12 space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h2 className="font-serif text-3xl sm:text-[34px] font-medium text-ivory leading-none">
+                      {group.name[lang]}
+                    </h2>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full border border-amber-gold/40 bg-amber-gold/10 text-xs font-medium tracking-[0.14em] uppercase text-amber-gold">
+                      {group.letters[lang]}
+                    </span>
+                  </div>
+
+                  <p className="text-sm sm:text-[15px] text-stone max-w-2xl leading-relaxed">
+                    {group.desc[lang]}
+                  </p>
+
+                  <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-1 text-xs sm:text-[13px] text-stone">
+                    <p>
+                      <span className="text-ivory/85 font-medium">{copy.browse.coreDrive}:</span>{' '}
+                      <span>{group.drive[lang]}</span>
+                    </p>
+                    <p>
+                      <span className="text-ivory/85 font-medium">
+                        {copy.browse.oftenStrongAt}:
+                      </span>{' '}
+                      <span>{group.strong[lang]}</span>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                  {codes.map((code) => renderTile(code, false))}
+                </div>
+              </section>
+            );
+          })}
         </div>
       )}
     </section>

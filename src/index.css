@@ -18,19 +18,41 @@
 
   html {
     scroll-behavior: smooth;
+    font-size: 16px;
   }
 
   body {
-    background-color: #12110F;
-    color: #F3EFE6;
-    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    font-size: 15px;
+    background-color: var(--color-ink);
+    background-image:
+      radial-gradient(
+        ellipse 85% 48% at 50% -6%,
+        color-mix(in srgb, var(--color-amber-gold) 10%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 70% 42% at 88% 100%,
+        color-mix(in srgb, var(--color-vellum-elevated) 75%, transparent),
+        transparent 75%
+      ),
+      linear-gradient(
+        180deg,
+        var(--color-ink) 0%,
+        var(--color-vellum) 52%,
+        var(--color-ink) 100%
+      );
+    background-attachment: fixed;
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-size: 1rem;
     line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4 {
-    font-family: "Cormorant Garamond", Georgia, serif;
+    font-family: var(--font-serif);
     text-wrap: balance;
   }
 }

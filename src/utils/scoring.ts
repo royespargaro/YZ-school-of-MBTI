@@ -9,8 +9,11 @@ import {
   TYPES,
 } from '../data/mbtiData';
 
+export type LeanLevel = 'close' | 'moderate' | 'strong';
+
 export interface PairScore {
   pair: DichotomyPair;
+  d: number;
   firstPct: number;
   secondPct: number;
   letter: DichotomyLetter;
@@ -25,12 +28,30 @@ export function isFlipped(index: number): boolean {
 }
 
 /**
+ * Mean answer offset from neutral midpoint 3: d in [-2, +2].
+ */
+export function pairMeanDelta(answers: number[], key: DichotomyFirst): number {
+  const vals = QUESTIONS.flatMap((q, i) => (q.pairFirst === key && answers[i] ? [answers[i]] : []));
+  if (vals.length === 0) return 0;
+  const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+  return mean - 3;
+}
+
+/**
  * Second-pole percentage (0..100) for one dichotomy over answered questions.
  */
 export function secondPolePct(answers: number[], key: DichotomyFirst): number {
-  const vals = QUESTIONS.flatMap((q, i) => (q.pairFirst === key && answers[i] ? [answers[i]] : []));
-  if (vals.length === 0) return 50;
-  return ((vals.reduce((a, b) => a + b, 0) / vals.length) - 1) * 25;
+  return (pairMeanDelta(answers, key) + 2) * 25;
+}
+
+/**
+ * Maps |d| to Close call, Moderate lean, or Strong lean.
+ */
+export function getLeanLevel(d: number): LeanLevel {
+  const mag = Math.abs(d);
+  if (mag < 0.3) return 'close';
+  if (mag < 1.1) return 'moderate';
+  return 'strong';
 }
 
 /**
@@ -53,7 +74,7 @@ export function buildPlan(answers: number[]): number[] {
 }
 
 /**
- * Computes dichotomy percentages and resolved 4-letter code.
+ * Computes dichotomy mean deltas and resolved 4-letter code.
  */
 export function computeScores(answers: number[]): {
   scores: PairScore[];
@@ -63,13 +84,15 @@ export function computeScores(answers: number[]): {
   const masked = answers.map((v, i) => (used.includes(i) ? v : 0));
 
   const scores: PairScore[] = PAIRS.map((pair) => {
-    const second = Math.round(secondPolePct(masked, pair[0] as DichotomyFirst));
+    const d = pairMeanDelta(masked, pair[0] as DichotomyFirst);
+    const second = Math.round((d + 2) * 25);
     const first = 100 - second;
-    // Tiebreakers eliminate middle option, but guard exact 50% safely toward first pole
-    const letter = (second <= 50 ? pair[0] : pair[1]) as DichotomyLetter;
+    // Tiebreakers eliminate middle option, but guard exact 0 safely toward first pole
+    const letter = (d <= 0 ? pair[0] : pair[1]) as DichotomyLetter;
     const count = used.filter((i) => QUESTIONS[i].pairFirst === pair[0]).length;
     return {
       pair,
+      d,
       firstPct: first,
       secondPct: second,
       letter,
@@ -101,15 +124,26 @@ export function deriveStack(code: MbtiCode): [FunctionCode, FunctionCode, Functi
 }
 
 /**
- * Returns adjacent types when a dichotomy score is within 10% of the 50/50 midpoint.
+ * Returns neighbouring types for any axis classified as a Close call (|d| < 0.3).
+ */
+export function getCloseCallAxes(
+  code: MbtiCode,
+  scores: PairScore[]
+): { pair: DichotomyPair; flippedLetter: DichotomyLetter; neighbourCode: MbtiCode }[] {
+  return scores.flatMap((item, idx) => {
+    if (getLeanLevel(item.d) !== 'close') return [];
+    const altLetter = (code[idx] === item.pair[0] ? item.pair[1] : item.pair[0]) as DichotomyLetter;
+    const candidate = (code.slice(0, idx) + altLetter + code.slice(idx + 1)) as MbtiCode;
+    if (!(candidate in TYPES)) return [];
+    return [{ pair: item.pair, flippedLetter: altLetter, neighbourCode: candidate }];
+  });
+}
+
+/**
+ * Returns adjacent types when a dichotomy axis is a close call.
  */
 export function getNearTypes(code: MbtiCode, scores: PairScore[]): MbtiCode[] {
-  return scores.flatMap((item, idx) => {
-    if (Math.abs(item.firstPct - 50) > 10) return [];
-    const altLetter = code[idx] === item.pair[0] ? item.pair[1] : item.pair[0];
-    const candidate = (code.slice(0, idx) + altLetter + code.slice(idx + 1)) as MbtiCode;
-    return candidate in TYPES ? [candidate] : [];
-  });
+  return getCloseCallAxes(code, scores).map((item) => item.neighbourCode);
 }
 
 /**

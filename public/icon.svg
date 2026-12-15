@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="104" fill="#12110F" />
+  <rect x="24" y="24" width="464" height="464" rx="84" fill="none" stroke="#D99B43" stroke-opacity="0.28" stroke-width="3" />
+  <path d="M56 364 Q156 332 256 364 T456 356" fill="none" stroke="#D99B43" stroke-opacity="0.35" stroke-width="3" />
+  <path d="M56 392 Q156 362 256 392 T456 384" fill="none" stroke="#F3EFE6" stroke-opacity="0.18" stroke-width="2.5" />
+  <!-- Crisp geometric editorial YZ monogram (safe zone centered) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Y -->
+    <path d="M138 158 L196 244 L254 158" stroke="#D99B43" stroke-width="22" />
+    <path d="M196 244 L196 334" stroke="#D99B43" stroke-width="22" />
+    <!-- Z -->
+    <path d="M274 158 L374 158 L274 334 L376 334" stroke="#F3EFE6" stroke-width="20" />
+  </g>
+</svg>

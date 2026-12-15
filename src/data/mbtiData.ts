@@ -46,20 +46,119 @@ export interface FunctionInfo {
   category: 'Judging' | 'Perceiving';
   name: { id: string; en: string };
   short: { id: string; en: string };
+  asks: { id: string; en: string };
+  looksLike: { id: string; en: string };
   studyNote: { id: string; en: string };
+}
+
+export interface CoreFunctionGroup {
+  id: 'intuition' | 'sensing' | 'thinking' | 'feeling';
+  category: 'Perceiving' | 'Judging';
+  title: { id: string; en: string };
+  pair: readonly [FunctionCode, FunctionCode];
+  keyDifference: { id: string; en: string };
 }
 
 export const PAIRS: DichotomyPair[] = ['EI', 'SN', 'TF', 'JP'];
 
-export const TEMPERAMENTS: {
-  id: Temperament;
-  codes: MbtiCode[];
-}[] = [
-  { id: 'NT', codes: ['INTJ', 'INTP', 'ENTJ', 'ENTP'] },
-  { id: 'NF', codes: ['INFJ', 'INFP', 'ENFJ', 'ENFP'] },
-  { id: 'SJ', codes: ['ISTJ', 'ISFJ', 'ESTJ', 'ESFJ'] },
-  { id: 'SP', codes: ['ISTP', 'ISFP', 'ESTP', 'ESFP'] },
-];
+export interface TemperamentInfo {
+  name: { id: string; en: string };
+  letters: { id: string; en: string };
+  desc: { id: string; en: string };
+  drive: { id: string; en: string };
+  strong: { id: string; en: string };
+}
+
+export const TEMPERAMENTS: Record<Temperament, TemperamentInfo> = {
+  NT: {
+    name: { en: 'Analysts', id: 'Analis' },
+    letters: { en: 'N + T', id: 'N + T' },
+    desc: {
+      en: 'Conceptual strategists and independent thinkers drawn to systems, root principles, and how ideas hold together. They value logical precision, long-term mastery, and rigorous problem solving.',
+      id: 'Ahli strategi konseptual dan pemikir mandiri yang tertarik pada sistem, prinsip dasar, dan keutuhan gagasan. Mereka menghargai ketepatan logika, penguasaan jangka panjang, dan pemecahan masalah yang mendalam.',
+    },
+    drive: {
+      en: 'Competence, mastery, and coherent models',
+      id: 'Kompetensi, penguasaan, dan model yang utuh',
+    },
+    strong: {
+      en: 'Long-range strategy, systems design, and analytical problem solving',
+      id: 'Strategi jangka panjang, perancangan sistem, dan analisis masalah',
+    },
+  },
+  NF: {
+    name: { en: 'Idealists', id: 'Idealis' },
+    letters: { en: 'N + F', id: 'N + F' },
+    desc: {
+      en: 'Meaning-seekers focused on human potential, personal authenticity, and how values shape lives and culture. They look beneath the surface to connect insight with empathy and purpose.',
+      id: 'Pencari makna yang berfokus pada potensi manusia, keautentikan diri, dan bagaimana nilai membentuk relasi serta budaya. Mereka membaca lapisan terdalam untuk memadukan wawasan dengan empati dan tujuan.',
+    },
+    drive: {
+      en: 'Purpose, authenticity, and human growth',
+      id: 'Makna, keautentikan, dan pertumbuhan manusia',
+    },
+    strong: {
+      en: 'Reading unspoken dynamics, inspiring people, and aligning action with values',
+      id: 'Membaca dinamika batin, menginspirasi orang lain, dan menyelaraskan tindakan dengan nilai',
+    },
+  },
+  SJ: {
+    name: { en: 'Guardians', id: 'Penjaga' },
+    letters: { en: 'S + J', id: 'S + J' },
+    desc: {
+      en: 'Steady stewards who value reliability, tested precedent, and clear structures that keep communities safe and functional. They take ownership seriously and build trust through consistent follow-through.',
+      id: 'Penjaga yang teguh dan menghargai keandalan, preseden teruji, serta struktur jelas agar komunitas tetap aman dan berjalan baik. Mereka memikul tanggung jawab dengan sungguh-sungguh dan membangun kepercayaan lewat konsistensi.',
+    },
+    drive: {
+      en: 'Responsibility, continuity, and dependable order',
+      id: 'Tanggung jawab, keberlanjutan, dan keteraturan yang tepercaya',
+    },
+    strong: {
+      en: 'Execution, operational discipline, and safeguarding shared commitments',
+      id: 'Eksekusi, disiplin operasional, dan menjaga komitmen bersama',
+    },
+  },
+  SP: {
+    name: { en: 'Artisans', id: 'Perajin' },
+    letters: { en: 'S + P', id: 'S + P' },
+    desc: {
+      en: 'Practical improvisers attuned to the immediate environment, hands-on craft, and responding decisively in real time. They learn through direct action and bring tactile realism and momentum to the moment.',
+      id: 'Improvisator praktis yang peka terhadap situasi sekitar, keterampilan langsung, dan sigap bertindak pada momen kini. Mereka belajar lewat praktik nyata dan membawa ketangkasan serta energi ke situasi langsung.',
+    },
+    drive: {
+      en: 'Freedom, craft, and vivid direct experience',
+      id: 'Kebebasan, penguasaan karya, dan pengalaman langsung yang hidup',
+    },
+    strong: {
+      en: 'Real-time adaptability, tactical execution, and tangible craft',
+      id: 'Adaptasi langsung di lapangan, eksekusi taktis, dan karya nyata',
+    },
+  },
+};
+
+export const TEMPERAMENT_ORDER: readonly Temperament[] = ['NT', 'NF', 'SJ', 'SP'];
+
+// Ordered introverts first, then extraverts within each temperament
+export const TEMPERAMENT_TYPES: Record<Temperament, readonly MbtiCode[]> = {
+  NT: ['INTJ', 'INTP', 'ENTJ', 'ENTP'],
+  NF: ['INFJ', 'INFP', 'ENFJ', 'ENFP'],
+  SJ: ['ISTJ', 'ISFJ', 'ESTJ', 'ESFJ'],
+  SP: ['ISTP', 'ISFP', 'ESTP', 'ESFP'],
+};
+
+export const TEMPERAMENT_SLUGS: Record<Temperament, string> = {
+  NT: 'analysts',
+  NF: 'idealists',
+  SJ: 'guardians',
+  SP: 'artisans',
+};
+
+export const SLUG_TO_TEMPERAMENT: Record<string, Temperament> = {
+  analysts: 'NT',
+  idealists: 'NF',
+  guardians: 'SJ',
+  artisans: 'SP',
+};
 
 export const COMPAT_ORDER: MbtiCode[] = [
   'ENFJ', 'ENFP', 'ENTJ', 'ENTP',
@@ -759,6 +858,49 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
   },
 };
 
+export const CORE_FUNCTION_GROUPS: readonly CoreFunctionGroup[] = [
+  {
+    id: 'intuition',
+    category: 'Perceiving',
+    title: { id: 'Intuisi', en: 'Intuition' },
+    pair: ['Ni', 'Ne'],
+    keyDifference: {
+      id: 'Ni menyaring pola ke dalam menuju satu arah utama; Ne bercabang ke luar dari satu pemantik menjadi banyak kemungkinan baru.',
+      en: 'Ni narrows scattered patterns inward toward one singular trajectory; Ne branches outward from one spark into many new possibilities.',
+    },
+  },
+  {
+    id: 'sensing',
+    category: 'Perceiving',
+    title: { id: 'Pengindraan', en: 'Sensing' },
+    pair: ['Si', 'Se'],
+    keyDifference: {
+      id: 'Si menambatkan persepsi masa kini pada pengalaman yang tersimpan; Se menyelam langsung ke data indrawi dan momentum saat ini.',
+      en: 'Si anchors present perception against stored personal precedent; Se immerses directly in live sensory data and immediate physical impact.',
+    },
+  },
+  {
+    id: 'thinking',
+    category: 'Judging',
+    title: { id: 'Pemikiran', en: 'Thinking' },
+    pair: ['Ti', 'Te'],
+    keyDifference: {
+      id: 'Ti menguji kebenaran lewat koherensi logika internal; Te menilai efektivitas lewat bukti nyata, struktur kerja, dan hasil.',
+      en: 'Ti judges truth by internal logical coherence regardless of utility; Te judges effectiveness by external evidence, structure, and results.',
+    },
+  },
+  {
+    id: 'feeling',
+    category: 'Judging',
+    title: { id: 'Perasaan', en: 'Feeling' },
+    pair: ['Fi', 'Fe'],
+    keyDifference: {
+      id: 'Fi menilai keselarasan ke dalam berdasarkan nurani pribadi; Fe menjaga harmoni ke luar melalui nilai bersama dan suasana sosial.',
+      en: 'Fi evaluates alignment inward against personal conscience; Fe evaluates harmony outward through shared values and social atmosphere.',
+    },
+  },
+];
+
 export const FUNCTIONS: Record<FunctionCode, FunctionInfo> = {
   Te: {
     code: 'Te',
@@ -768,6 +910,14 @@ export const FUNCTIONS: Record<FunctionCode, FunctionInfo> = {
     short: {
       id: 'Menata dunia luar dengan target dan hasil.',
       en: 'Organises the outside world around goals and results.',
+    },
+    asks: {
+      id: 'Langkah terukur apa yang paling efektif menuntaskan tujuan ini?',
+      en: 'What measurable step moves this toward completion?',
+    },
+    looksLike: {
+      id: 'Menyusun jadwal kerja, menetapkan tolok ukur jelas, membagi peran, dan membereskan hambatan di lapangan.',
+      en: 'Structuring timelines, defining clear criteria, delegating roles, and clearing bottlenecks in the external workflow.',
     },
     studyNote: {
       id: 'Menilai gagasan dari efektivitas, struktur langkah, metrik terukur, dan eksekusi nyata.',
@@ -783,6 +933,14 @@ export const FUNCTIONS: Record<FunctionCode, FunctionInfo> = {
       id: 'Menyusun logika internal yang konsisten.',
       en: 'Builds a consistent inner logic.',
     },
+    asks: {
+      id: 'Apakah kerangka logikanya konsisten dari prinsip dasarnya?',
+      en: 'Does the underlying logic hold up from first principles?',
+    },
+    looksLike: {
+      id: 'Membedah definisi dalam diam, menguji celah kontradiksi, dan merakit ulang model berpikir yang presisi.',
+      en: 'Dissecting terms silently, testing edge cases for contradictions, and rebuilding a cleaner mental model.',
+    },
     studyNote: {
       id: 'Membedah definisi, mencari prinsip dasar, dan memastikan setiap argumen bebas kontradiksi.',
       en: 'Refines definitions, hunts for first principles, and checks every premise for internal consistency.',
@@ -796,6 +954,14 @@ export const FUNCTIONS: Record<FunctionCode, FunctionInfo> = {
     short: {
       id: 'Menyelaraskan diri dengan perasaan kelompok.',
       en: 'Tunes in to the feelings of the group.',
+    },
+    asks: {
+      id: 'Bagaimana dampaknya terhadap suasana kelompok dan relasi bersama?',
+      en: 'How does this land on the group and our shared harmony?',
+    },
+    looksLike: {
+      id: 'Menyesuaikan nada bicara agar semua nyaman, menyuarakan norma bersama, dan menjaga kehangatan relasi.',
+      en: 'Adjusting tone to put others at ease, articulating shared expectations, and rallying people around mutual care.',
     },
     studyNote: {
       id: 'Menangkap iklim sosial, menjaga etika bersama, dan mengambil keputusan demi kohesi relasi.',
@@ -811,6 +977,14 @@ export const FUNCTIONS: Record<FunctionCode, FunctionInfo> = {
       id: 'Menimbang dengan nilai pribadi.',
       en: 'Weighs choices against personal values.',
     },
+    asks: {
+      id: 'Apakah pilihan ini selaras dengan nurani dan nilai pribadiku?',
+      en: 'Does this truly ring honest with my core values?',
+    },
+    looksLike: {
+      id: 'Menjaga batas prinsip secara tenang, langsung merasakan ketulusan seseorang, dan menolak kompromi yang terasa palsu.',
+      en: 'Holding firm quiet boundaries, sensing emotional authenticity immediately, and refusing compromises that feel false.',
+    },
     studyNote: {
       id: 'Menguji keselarasan tindakan dengan nurani, autentisitas, dan empati mendalam pada individu.',
       en: 'Tests actions against personal conscience, authenticity, and deep individual resonance.',
@@ -824,6 +998,14 @@ export const FUNCTIONS: Record<FunctionCode, FunctionInfo> = {
     short: {
       id: 'Melihat banyak kemungkinan.',
       en: 'Sees many possibilities.',
+    },
+    asks: {
+      id: 'Kemungkinan baru apa lagi yang bisa terhubung dari sini?',
+      en: 'What else could this connect to or become?',
+    },
+    looksLike: {
+      id: 'Menghubungkan ide lintas bidang dalam obrolan, melihat sudut tak terduga, dan membuka banyak jalur baru.',
+      en: 'Riffing across unrelated fields in conversation, spotting hidden angles, and keeping several fresh paths open.',
     },
     studyNote: {
       id: 'Menghubungkan ide-ide yang berjauhan, memunculkan alternatif baru, dan nyaman dengan ambiguitas.',
@@ -839,6 +1021,14 @@ export const FUNCTIONS: Record<FunctionCode, FunctionInfo> = {
       id: 'Merangkai pola menjadi satu arah.',
       en: 'Draws patterns into one direction.',
     },
+    asks: {
+      id: 'Ke mana semua pola ini akan mengerucut seiring waktu?',
+      en: 'Where is this all converging over time?',
+    },
+    looksLike: {
+      id: 'Mengambil jarak sejenak hingga petunjuk yang terpisah menyatu menjadi satu proyeksi jangka panjang yang jelas.',
+      en: 'Stepping back quietly until fragmented clues snap into a single long-range forecast or inevitability.',
+    },
     studyNote: {
       id: 'Menyaring sinyal bawah sadar menjadi satu sintesis jangka panjang tentang ke mana sesuatu bergerak.',
       en: 'Distills scattered impressions into a single convergent insight about where events are heading.',
@@ -853,6 +1043,14 @@ export const FUNCTIONS: Record<FunctionCode, FunctionInfo> = {
       id: 'Menangkap yang terjadi saat ini.',
       en: 'Takes in what is happening right now.',
     },
+    asks: {
+      id: 'Apa yang benar-benar terjadi di depan mata saat ini?',
+      en: 'What is physically happening right here, right now?',
+    },
+    looksLike: {
+      id: 'Membaca momentum ruangan secara langsung, bereaksi cepat di tempat, dan terlibat penuh pada aksi nyata.',
+      en: 'Reading live energy in the room, reacting in real time, and engaging directly with texture, action, and momentum.',
+    },
     studyNote: {
       id: 'Peka pada detail fisik langsung, momentum ruangan, dan tanggap berimprovisasi di situasi nyata.',
       en: 'Attuned to immediate sensory detail, physical momentum, and real-time responsiveness.',
@@ -866,6 +1064,14 @@ export const FUNCTIONS: Record<FunctionCode, FunctionInfo> = {
     short: {
       id: 'Membandingkan dengan pengalaman.',
       en: 'Compares with past experience.',
+    },
+    asks: {
+      id: 'Bagaimana ini dibandingkan dengan pengalaman nyata yang sudah teruji?',
+      en: 'How does this compare with what proved true before?',
+    },
+    looksLike: {
+      id: 'Peka pada perubahan kecil dari kondisi baku, menjaga rutinitas tepercaya, dan mengingat preseden secara rinci.',
+      en: 'Noticing subtle shifts from baseline, preserving trusted routines, and recalling exact precedent.',
     },
     studyNote: {
       id: 'Menyimpan preseden konkret secara rinci untuk mengenali pola yang stabil, aman, dan tepercaya.',
@@ -958,45 +1164,67 @@ export const UI_COPY = {
       res: 'Tipemu',
       view: 'Profil tipe',
       letters: 'Rincian huruf',
-      funcs: 'Fungsi kognitif',
-      fnote: 'Susunan ini diturunkan dari empat hurufmu menurut teori tipe, tidak diukur langsung oleh tes.',
+      funcs: 'Susunan fungsi kognitif',
+      fnote: 'Diturunkan dari empat hurufmu menurut teori tipe. Tes ini tidak mengukurnya secara langsung.',
       roles: ['Dominan', 'Pendukung', 'Tersier', 'Inferior'],
+      lean: {
+        close: 'Hampir imbang',
+        moderate: 'Cenderung sedang',
+        strong: 'Cenderung kuat',
+      },
       strengths: 'Kekuatan utama',
       growthEdge: 'Ruang bertumbuh',
       famous: 'Tokoh yang sering dikaitkan',
       pnote: 'Tebakan komunitas dari wawancara dan biografi, bukan hasil tes mereka. Sering diperdebatkan.',
-      near: 'Pasangan huruf yang tipis. Baca juga:',
+      near: 'Kecenderungan tipis pada sumbu ini. Bandingkan juga dengan tipe terdekat:',
       copy: 'Salin hasil',
       copied: 'Hasil tersalin',
-      copyLink: 'Salin tautan profil',
+      shareCard: 'Bagikan kartu',
+      cardShared: 'Kartu siap dibagikan',
+      copyLink: 'Salin tautan',
       linkCopied: 'Tautan tersalin',
       downloadCard: 'Unduh kartu (.png)',
       cardDownloaded: 'Kartu tipemu diunduh',
       print: 'Cetak / PDF',
       retake: 'Ulangi tes',
+      disclaimer: 'Indikator 16 pertanyaan untuk refleksi diri, bukan asesmen resmi atau klinis.',
       checkCompatibility: 'Cek kecocokan tipe ini',
       backResult: 'Kembali ke hasilmu',
-      equilibrium: 'Titik imbang 50%',
+      equilibrium: 'Titik imbang',
       dominantVsInferior: 'Sumbu Dominan ↔ Inferior',
       auxiliaryVsTertiary: 'Sumbu Pendukung ↔ Tersier',
     },
     browse: {
-      title: 'Jelajahi 16 tipe',
-      subtitle: 'Pilih kelompok temperamen, saring fungsi kognitif, atau cari tipe, arketipe, maupun tokoh.',
+      title: '16 tipe menurut temperamen',
+      subtitle: 'Jelajahi kelompok temperamen berdasarkan kecenderungan berpikir dan mengambil keputusan, atau cari kode, arketipe, tokoh, dan fungsi.',
       all: 'Semua',
+      filterGroupAria: 'Saring kelompok temperamen',
       filterByFn: 'Saring fungsi dominan/pendukung:',
       anyFn: 'Semua fungsi',
-      searchPlaceholder: 'Cari kode (INTJ), arketipe, atau tokoh...',
+      searchPlaceholder: 'Cari kode (INTJ), arketipe, tokoh, atau fungsi (Ni)...',
+      clearSearch: 'Hapus pencarian',
+      searchResultsLabel: 'Hasil pencarian',
+      coreDrive: 'Dorongan inti',
+      oftenStrongAt: 'Sering unggul di',
+      youBadge: 'Kamu',
       noMatches: 'Tidak ada tipe yang cocok dengan pencarianmu.',
       resetFilters: 'Atur ulang penyaring',
     },
     functions: {
       title: 'Delapan Fungsi Kognitif',
       subtitle: 'Dalam tipologi Jungian, tiap tipe memadukan fungsi persepsi (S/N) dan fungsi penilaian (T/F) dengan arah ekstrovert atau introvert.',
+      parentPerceiving: 'Persepsi',
+      parentJudging: 'Penilaian',
+      introvertedTag: 'Introvert',
+      extravertedTag: 'Ekstrovert',
+      asksLabel: 'Pertanyaan inti',
+      looksLikeLabel: 'Tampak seperti',
+      keyDifferenceLabel: 'Perbedaan utama',
       judging: 'Fungsi Penilaian (Keputusan)',
       perceiving: 'Fungsi Persepsi (Informasi)',
       domIn: 'Dominan pada',
       auxIn: 'Pendukung pada',
+      opposingStackHeading: 'Bagaimana fungsi saling berlawanan dalam susunanmu',
       axisPairs: 'Pasangan Sumbu Berlawanan',
       axisPairsNote: 'Setiap fungsi selalu berpasangan dengan kutub lawannya dalam susunan kognitif seseorang.',
     },
@@ -1080,45 +1308,67 @@ export const UI_COPY = {
       res: 'Your type',
       view: 'Type profile',
       letters: 'Letter breakdown',
-      funcs: 'Cognitive functions',
-      fnote: 'This stack is derived from your four letters using type theory. The test does not measure it directly.',
+      funcs: 'Cognitive function stack',
+      fnote: 'Derived from your four letters using type theory. The test does not measure it directly.',
       roles: ['Dominant', 'Auxiliary', 'Tertiary', 'Inferior'],
+      lean: {
+        close: 'Close call',
+        moderate: 'Moderate lean',
+        strong: 'Strong lean',
+      },
       strengths: 'Core strengths',
       growthEdge: 'Growth edge',
       famous: 'People often linked to this type',
       pnote: 'Community guesses from interviews and biographies, not their test results. Often disputed.',
-      near: 'A letter pair is close. Also read:',
+      near: 'Close call on an axis. Also explore the neighbouring type:',
       copy: 'Copy result',
       copied: 'Result copied',
-      copyLink: 'Copy profile link',
+      shareCard: 'Share card',
+      cardShared: 'Card ready',
+      copyLink: 'Copy link',
       linkCopied: 'Link copied',
       downloadCard: 'Download card (.png)',
       cardDownloaded: 'Type card downloaded',
       print: 'Print / PDF',
-      retake: 'Retake test',
+      retake: 'Retake',
+      disclaimer: 'A 16-question indicator for self-reflection, not an official or clinical assessment.',
       checkCompatibility: 'Explore compatibility',
       backResult: 'Back to your result',
-      equilibrium: '50% midpoint',
+      equilibrium: 'Midpoint',
       dominantVsInferior: 'Dominant ↔ Inferior Axis',
       auxiliaryVsTertiary: 'Auxiliary ↔ Tertiary Axis',
     },
     browse: {
-      title: 'Explore the 16 types',
-      subtitle: 'Filter by temperament group, cognitive function, or search by code, archetype, or figure.',
+      title: '16 types by temperament',
+      subtitle: 'Explore personality types by temperament group, or search by code, archetype, figure, or cognitive function.',
       all: 'All',
+      filterGroupAria: 'Temperament group filter',
       filterByFn: 'Filter by dominant or auxiliary function:',
       anyFn: 'All functions',
-      searchPlaceholder: 'Search code (INTJ), archetype, or figure...',
+      searchPlaceholder: 'Search code (INTJ), archetype, figure, or function (Ni)...',
+      clearSearch: 'Clear search',
+      searchResultsLabel: 'Search results',
+      coreDrive: 'Core drive',
+      oftenStrongAt: 'Often strong at',
+      youBadge: 'You',
       noMatches: 'No types match your current search and filters.',
       resetFilters: 'Reset filters',
     },
     functions: {
       title: 'Eight Cognitive Functions',
       subtitle: 'In Jungian typology, each type pairs a perceiving function (S/N) and a judging function (T/F) oriented either outward or inward.',
+      parentPerceiving: 'Perceiving',
+      parentJudging: 'Judging',
+      introvertedTag: 'Introverted',
+      extravertedTag: 'Extraverted',
+      asksLabel: 'Asks',
+      looksLikeLabel: 'Looks like',
+      keyDifferenceLabel: 'Key difference',
       judging: 'Judging Functions (Decision-Making)',
       perceiving: 'Perceiving Functions (Information)',
       domIn: 'Dominant in',
       auxIn: 'Auxiliary in',
+      opposingStackHeading: 'How functions oppose each other in your stack',
       axisPairs: 'Opposing Axis Pairs',
       axisPairsNote: 'Each function always travels alongside its opposite pole inside a person’s cognitive stack.',
     },
