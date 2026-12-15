@@ -4,10 +4,10 @@ import test from 'node:test';
 
 const source = await readFile(new URL('../src/data/mbtiData.ts', import.meta.url), 'utf8');
 const start = source.indexOf('export const COMPAT_MATRIX');
-const end = source.indexOf('\\n];', start);
+const end = source.indexOf('\n];', start);
 const matrixSource = source.slice(start, end);
 const rows = matrixSource
-  .split('\\n')
+  .split('\n')
   .filter((line) => line.trim().startsWith('['))
   .map((line) => (line.match(/[0-9]+/g) ?? []).map(Number));
 
