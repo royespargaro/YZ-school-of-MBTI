@@ -19,7 +19,6 @@ interface TypePageProps {
   code: MbtiCode;
   tab: TypeTab;
   userResultCode?: MbtiCode | null;
-  onSelectType: (code: MbtiCode) => void;
   onSelectTemperamentGroup: (group: Temperament) => void;
   onCheckCompatibility: (code: MbtiCode) => void;
   onOpenFunction: (fnCode: FunctionCode) => void;
@@ -32,7 +31,6 @@ export function TypePage({
   code,
   tab,
   userResultCode,
-  onSelectType,
   onSelectTemperamentGroup,
   onCheckCompatibility,
   onOpenFunction,
