@@ -177,7 +177,7 @@ export function BrowseTypesView({
     <section className="space-y-14 sm:space-y-16">
       <header className="relative pb-2 space-y-2">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <p className="text-[10px] sm:text-[11px] uppercase tracking-[.2em] text-stone/75">THE TYPE ARCHIVE / 16</p>
+          <h1 tabIndex={-1} className="text-[10px] sm:text-[11px] uppercase tracking-[.2em] text-stone/75 focus:outline-none">THE TYPE ARCHIVE / 16</h1>
           <p className="text-[11px] sm:text-xs text-stone/65">
             {lang === 'en'
               ? 'Population figures are estimates; prevalence varies by sample and region.'
