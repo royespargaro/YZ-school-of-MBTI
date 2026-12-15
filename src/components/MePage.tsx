@@ -293,7 +293,6 @@ export function MePage({
                 }}
                 className="tarot-card relative overflow-hidden min-h-[44px] rounded-xl border border-[color-mix(in_srgb,var(--type-accent)_22%,transparent)] bg-gradient-to-b from-vellum-elevated/78 to-vellum/58 backdrop-blur-sm p-6 flex flex-col justify-between gap-4 hover:border-[color-mix(in_srgb,var(--type-accent)_50%,transparent)] focus-visible:outline-2 focus-visible:outline-amber-gold"
               >
-                <TarotFrame tone="accent" insetClassName="inset-[6px] rounded-[8px]" />
                 <div className="relative flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <MbtiEmblem
