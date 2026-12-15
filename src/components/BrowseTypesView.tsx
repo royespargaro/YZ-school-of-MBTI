@@ -15,7 +15,7 @@ import {
 } from '../data/mbtiData';
 import { deriveStack } from '../utils/scoring';
 import { MbtiEmblem } from './MbtiEmblem';
-import { MBTI_ARCANA_NUMERAL, TarotFrame } from './shared/TarotFrame';
+import { MBTI_ARCANA_NUMERAL } from './shared/TarotFrame';
 import { Chip } from './ui';
 
 interface BrowseTypesViewProps {
