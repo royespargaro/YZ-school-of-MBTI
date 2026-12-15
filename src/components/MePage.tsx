@@ -24,7 +24,7 @@ import { shareOrDownloadTypeCard } from '../utils/exportCard';
 import { MbtiEmblem } from './MbtiEmblem';
 import { LetterStrip } from './shared/LetterStrip';
 import { FunctionStack } from './shared/FunctionStack';
-import { MBTI_ARCANA_NUMERAL, TarotFrame } from './shared/TarotFrame';
+import { MBTI_ARCANA_NUMERAL } from './shared/TarotFrame';
 import { Button, Chip, SectionHeader, Tile } from './ui';
 
 interface MePageProps {
@@ -105,32 +105,19 @@ export function MePage({
   };
 
   return (
-    <article className="space-y-10 pb-8">
+    <article className="space-y-14 sm:space-y-16 pb-8">
       {/* Hero Result Strip */}
       <header
         data-mbti={code}
-        className="relative overflow-hidden rounded-2xl border border-[color-mix(in_srgb,var(--type-accent)_22%,transparent)] bg-gradient-to-br from-vellum-elevated/90 via-vellum/76 to-ink/86 backdrop-blur-md shadow-[0_18px_44px_-24px_color-mix(in_srgb,var(--color-ink)_85%,transparent)] px-5 py-7 sm:p-10 text-center space-y-5 sm:space-y-6"
+        className="relative overflow-hidden border-y border-[color-mix(in_srgb,var(--type-accent)_32%,transparent)] bg-transparent px-2 py-8 sm:py-12 text-center space-y-5 sm:space-y-7"
       >
-        <TarotFrame tone="accent" />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[color-mix(in_srgb,var(--type-accent)_48%,transparent)] to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[380px] h-[220px] rounded-full bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--type-accent)_9%,transparent),transparent_72%)]"
-        />
 
         <div className="relative flex flex-col items-center gap-2.5 sm:gap-3">
           <span className="font-serif text-[13px] tracking-[0.26em] text-[color-mix(in_srgb,var(--type-accent)_75%,var(--color-ivory))] leading-none">
             {MBTI_ARCANA_NUMERAL[code]}
           </span>
           <div className="relative flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-1 rounded-full bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--type-accent)_12%,transparent),transparent_70%)]"
-            />
-            <MbtiEmblem
+                <MbtiEmblem
               code={code}
               strokeWidth={2.35}
               className="relative w-16 h-16 sm:w-20 sm:h-20 text-[color-mix(in_srgb,var(--type-accent)_76%,var(--color-ivory))]"
@@ -143,7 +130,7 @@ export function MePage({
 
         <LetterStrip lang={lang} code={code} scores={scores} />
 
-        <div className="relative pt-4 space-y-2.5 border-t border-ivory/12">
+        <div className="relative pt-5 space-y-3 border-t border-ivory/12">
           <h1
             tabIndex={-1}
             className="font-serif italic text-[clamp(1.625rem,4.5vw,2.625rem)] font-medium text-ivory leading-tight focus:outline-none"
@@ -171,7 +158,7 @@ export function MePage({
       </header>
 
       {/* 1. Strengths & Growth edge cards */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-2">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Tile className="space-y-2">
           <h2 className="font-serif text-2xl sm:text-[28px] font-medium text-ivory">
             {copy.profile.strengths}
@@ -291,7 +278,7 @@ export function MePage({
           }
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {topMatches.map(({ code: matchCode, pct }) => {
             const matchInfo = TYPES[matchCode];
             const tier = getCompatibilityLevel(pct);
@@ -306,7 +293,6 @@ export function MePage({
                 }}
                 className="tarot-card relative overflow-hidden min-h-[44px] rounded-xl border border-[color-mix(in_srgb,var(--type-accent)_22%,transparent)] bg-gradient-to-b from-vellum-elevated/78 to-vellum/58 backdrop-blur-sm p-6 flex flex-col justify-between gap-4 hover:border-[color-mix(in_srgb,var(--type-accent)_50%,transparent)] focus-visible:outline-2 focus-visible:outline-amber-gold"
               >
-                <TarotFrame tone="accent" insetClassName="inset-[6px] rounded-[8px]" />
                 <div className="relative flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <MbtiEmblem

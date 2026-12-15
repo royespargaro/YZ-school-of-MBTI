@@ -12,7 +12,7 @@ import {
 } from '../../data/mbtiData';
 import { deriveStack } from '../../utils/scoring';
 import { MbtiEmblem } from '../MbtiEmblem';
-import { MBTI_ARCANA_NUMERAL, TarotFrame } from './TarotFrame';
+import { MBTI_ARCANA_NUMERAL } from './TarotFrame';
 
 interface TypeHeaderProps {
   lang: Lang;
@@ -33,21 +33,8 @@ export function TypeHeader({ lang, code, onSelectTemperamentGroup }: TypeHeaderP
   return (
     <header
       data-mbti={code}
-      className="relative overflow-hidden rounded-2xl border border-[color-mix(in_srgb,var(--type-accent)_22%,transparent)] bg-gradient-to-br from-vellum-elevated/90 via-vellum/76 to-ink/86 backdrop-blur-md shadow-[0_18px_44px_-24px_color-mix(in_srgb,var(--color-ink)_85%,transparent)] px-5 py-6 sm:p-10 md:p-12"
+      className="relative overflow-hidden border-y border-[color-mix(in_srgb,var(--type-accent)_32%,transparent)] bg-transparent px-2 py-7 sm:py-10 md:py-12"
     >
-      <TarotFrame tone="accent" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[color-mix(in_srgb,var(--type-accent)_48%,transparent)] to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[color-mix(in_srgb,var(--type-accent)_18%,transparent)] to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_58%_85%_at_18%_50%,color-mix(in_srgb,var(--type-accent)_9%,transparent),transparent_68%)]"
-      />
 
       <div className="relative grid grid-cols-[84px_minmax(0,1fr)] sm:grid-cols-[156px_minmax(0,1fr)] md:grid-cols-[188px_minmax(0,1fr)] gap-x-4 gap-y-4 sm:gap-x-9 sm:gap-y-3 items-center text-left">
         {/* Large Unframed Standalone Emblem */}
@@ -56,11 +43,7 @@ export function TypeHeader({ lang, code, onSelectTemperamentGroup }: TypeHeaderP
             {numeral}
           </span>
           <div className="relative flex items-center justify-center w-full aspect-square">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-2 rounded-full bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--type-accent)_12%,transparent),transparent_70%)]"
-            />
-            <MbtiEmblem
+                  <MbtiEmblem
               code={code}
               strokeWidth={2.25}
               className="relative w-20 h-20 sm:w-32 sm:h-32 md:w-40 md:h-40 text-[color-mix(in_srgb,var(--type-accent)_76%,var(--color-ivory))]"
@@ -70,7 +53,7 @@ export function TypeHeader({ lang, code, onSelectTemperamentGroup }: TypeHeaderP
 
         {/* Primary Identity Beside Emblem */}
         <div className="min-w-0 flex flex-col items-start">
-          <div className="font-serif text-[clamp(2.25rem,8vw,4.75rem)] font-medium text-ivory leading-none">
+          <div className="font-serif text-[clamp(2.5rem,8vw,5.5rem)] font-medium text-ivory leading-none">
             {code}
           </div>
 

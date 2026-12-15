@@ -176,3 +176,52 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* YZ School editorial system — quiet surfaces, clear hierarchy, consistent rhythm */
+@layer base {
+  :root {
+    --yz-page-width: 76rem;
+    --yz-reading-width: 68ch;
+    --yz-rule: color-mix(in srgb, var(--color-ivory) 13%, transparent);
+    --yz-muted: #A9A397;
+    --yz-gold-soft: #B99561;
+  }
+  body {
+    background-color: #12110F;
+    background-image: linear-gradient(180deg, #12110F 0%, #171511 54%, #12110F 100%);
+    background-attachment: scroll;
+  }
+  ::selection { background: color-mix(in srgb, var(--color-amber-gold) 34%, transparent); color: var(--color-ivory); }
+  :focus-visible { outline-offset: 3px; }
+}
+.yz-editorial { isolation: isolate; }
+.yz-editorial .tarot-card { border-radius: .55rem; box-shadow: none !important; transition: border-color 180ms ease, background-color 180ms ease; }
+.yz-editorial .tarot-card::after { display: none; }
+.yz-editorial .tarot-card:hover { transform: translateY(-1px); }
+.yz-editorial .rounded-2xl.border { border-radius: .65rem; box-shadow: none; }
+.yz-editorial .rounded-xl.border { border-radius: .5rem; box-shadow: none; }
+.yz-editorial .backdrop-blur-md,
+.yz-editorial .backdrop-blur-xl,
+.yz-editorial .backdrop-blur-sm { backdrop-filter: none; }
+.yz-editorial [class*="shadow-"] { box-shadow: none !important; }
+.yz-editorial [class*="text-shadow"] { text-shadow: none !important; }
+.yz-editorial .bg-gradient-to-br,
+.yz-editorial .bg-gradient-to-b { background-image: none; }
+.yz-editorial .bg-vellum-elevated\/88,
+.yz-editorial .bg-vellum-elevated\/90,
+.yz-editorial .bg-vellum-elevated\/85 { background-color: #1B1915; }
+.yz-editorial main { width: 100%; }
+.yz-editorial header h1 { letter-spacing: -.025em; }
+.yz-editorial section > header { border-color: var(--yz-rule); }
+.yz-editorial button, .yz-editorial a { -webkit-tap-highlight-color: transparent; }
+.yz-editorial input, .yz-editorial select { border-radius: .4rem; background-color: #1A1814; }
+.yz-editorial .sticky.bottom-\[calc\(12px\+env\(safe-area-inset-bottom\)\)\] > div {
+  border-radius: .6rem; background: rgba(25,23,19,.96); box-shadow: 0 -8px 24px rgba(0,0,0,.24);
+}
+@media (min-width: 768px) {
+  .yz-editorial .rounded-xl.border { border-radius: .55rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yz-editorial .tarot-card:hover { transform: none; }
+}

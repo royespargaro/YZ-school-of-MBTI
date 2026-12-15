@@ -33,14 +33,14 @@ export function FunctionSheet({ fnCode, lang, onClose, onOpenInLearn }: Function
       closeLabel={copy.sheet.close}
     >
       {fn && (
-        <div className="space-y-5">
+        <div className="space-y-6">
           <div className="flex flex-wrap items-center gap-2">
             <Chip>{fn.code}</Chip>
             <Chip>{attitudeLabel}</Chip>
             <Chip>{categoryLabel}</Chip>
           </div>
 
-          <p className="text-base text-ivory/95 leading-relaxed">{fn.short[lang]}</p>
+          <p className="text-lg text-ivory/95 leading-relaxed max-w-[60ch]">{fn.short[lang]}</p>
 
           <div className="pt-2 flex flex-col sm:flex-row gap-2">
             <Button

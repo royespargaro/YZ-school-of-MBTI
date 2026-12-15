@@ -145,14 +145,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-dvh bg-ink text-ivory overflow-x-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_80%_45%_at_50%_-8%,color-mix(in_srgb,var(--color-amber-gold)_8%,transparent),transparent_72%)]"
-        />
+      <div className="yz-editorial relative min-h-dvh bg-ink text-ivory overflow-x-hidden">
         <EngravedPlate lang={lang} prominent={effectivePage === 'home'} />
 
-        <main className="relative z-10 max-w-3xl lg:max-w-4xl mx-auto px-4 sm:px-6 pt-2 pb-[calc(32px+env(safe-area-inset-bottom))]">
+        <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-3 pb-[calc(32px+env(safe-area-inset-bottom))]">
           <TopNav
             lang={lang}
             route={route}
@@ -167,7 +163,8 @@ export default function App() {
             initial={{ opacity: 0.35 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="pt-5 sm:pt-10"
+            data-editorial-page={effectivePage}
+            className="pt-7 sm:pt-12"
           >
             {effectivePage === 'home' && (
               <HomeView
@@ -260,7 +257,7 @@ export default function App() {
             )}
           </motion.div>
 
-          <footer className="mt-10" data-route={routeKey}>
+          <footer className="mt-16" data-route={routeKey}>
             <WaveFooter />
           </footer>
         </main>

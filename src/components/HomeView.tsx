@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, Check, Copy } from 'lucide-react';
 import { Lang, UI_COPY } from '../data/mbtiData';
-import { TarotFrame } from './shared/TarotFrame';
 import { Button } from './ui';
 
 interface HomeViewProps {
@@ -41,26 +40,26 @@ export function HomeView({
   };
 
   return (
-    <div className="space-y-10">
-      <section className="relative pt-2 sm:pt-8 pb-2 space-y-6">
-        <div className="relative max-w-xl space-y-3 sm:space-y-4">
+    <div className="space-y-16 sm:space-y-20">
+      <section className="relative pt-5 sm:pt-12 pb-4 space-y-8 sm:space-y-10">
+        <div className="relative max-w-4xl space-y-5 sm:space-y-6">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -inset-x-4 -inset-y-3 -z-10 rounded-3xl bg-[radial-gradient(ellipse_90%_85%_at_30%_45%,color-mix(in_srgb,var(--color-ink)_72%,transparent),transparent_78%)]"
           />
-          <p className="text-[13px] sm:text-sm font-medium text-amber-gold/95">{copy.home.eyebrow}</p>
+          <p className="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-amber-gold/90">{copy.home.eyebrow}</p>
           <h1
             tabIndex={-1}
-            className="font-serif text-[clamp(2rem,6.5vw,3.5rem)] font-medium leading-[1.08] tracking-[-0.015em] text-ivory max-w-[18ch] focus:outline-none"
+            className="font-serif text-[clamp(2.75rem,7.2vw,5.6rem)] font-medium leading-[1.08] tracking-[-0.015em] text-ivory max-w-[15ch] focus:outline-none"
           >
             {copy.home.title}
           </h1>
-          <p className="text-[15px] sm:text-base text-stone leading-relaxed max-w-[52ch]">
+          <p className="text-base sm:text-lg text-stone leading-[1.8] max-w-[58ch]">
             {copy.home.lead}
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
           {hasResult ? (
             <Button variant="primary" className="min-h-[48px] px-6" onClick={onSeeResult}>
               <span>{copy.home.seeResult}</span>
@@ -91,14 +90,13 @@ export function HomeView({
         </div>
 
         {/* Quiet translucent glass ribbon for 3 user-perspective benefits */}
-        <div className="relative rounded-xl border border-amber-gold/22 bg-gradient-to-b from-vellum-elevated/66 to-vellum/48 backdrop-blur-md p-5 sm:p-6">
-          <TarotFrame tone="amber" insetClassName="inset-[6px] rounded-[8px]" />
+        <div className="relative border-y border-ivory/15 py-5 sm:py-6">
           <ul
             aria-label={copy.home.benefitsAria}
-            className="relative grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6 text-[15px] text-stone"
+            className="relative grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 text-[14px] sm:text-[15px] text-stone"
           >
             {copy.home.benefits.map((benefit) => (
-              <li key={benefit} className="leading-relaxed">
+              <li key={benefit} className="leading-relaxed sm:pr-5 sm:border-r sm:last:border-r-0 sm:border-ivory/10">
                 {benefit}
               </li>
             ))}
@@ -106,8 +104,7 @@ export function HomeView({
         </div>
       </section>
 
-      <section className="relative pt-10 pb-2 space-y-6">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-amber-gold/55 via-ivory/18 to-transparent" />
+      <section className="relative pt-8 pb-2 space-y-6 border-t border-ivory/15">
         <h2 className="font-serif text-2xl sm:text-[28px] font-medium text-ivory pb-3 border-b border-ivory/12 leading-tight">
           {copy.about.heading}
         </h2>

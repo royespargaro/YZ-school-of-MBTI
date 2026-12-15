@@ -5,9 +5,9 @@ type ButtonSize = 'md' | 'sm';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-gradient-to-r from-amber-gold via-amber-gold to-amber-gold/85 text-ink font-semibold shadow-[0_8px_24px_-6px_color-mix(in_srgb,var(--color-amber-gold)_45%,transparent)] hover:brightness-105 active:translate-y-px border border-transparent',
+    'bg-amber-gold text-ink font-semibold hover:bg-[#E0B36F] active:translate-y-px border border-amber-gold',
   secondary:
-    'border border-ivory/18 bg-gradient-to-b from-vellum-elevated/80 to-vellum/65 backdrop-blur-sm text-ivory font-medium hover:border-ivory/38 hover:from-vellum-elevated hover:to-vellum/80 active:translate-y-px',
+    'border border-ivory/20 bg-transparent text-ivory font-medium hover:border-ivory/45 hover:bg-ivory/[0.04] active:translate-y-px',
   quiet:
     'text-stone font-medium hover:text-ivory underline underline-offset-4 border border-transparent',
 };
@@ -18,7 +18,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center gap-2 rounded-md transition-colors duration-150 motion-reduce:transition-none cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
+  'inline-flex items-center justify-center gap-2 rounded-[4px] transition-colors duration-150 motion-reduce:transition-none cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
 
 type BaseProps = {
   variant?: ButtonVariant;
