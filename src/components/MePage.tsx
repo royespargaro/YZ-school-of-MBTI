@@ -109,9 +109,9 @@ export function MePage({
       {/* Hero Result Strip */}
       <header
         data-mbti={code}
-        className="relative overflow-hidden border-y border-[color-mix(in_srgb,var(--type-accent)_32%,transparent)] bg-transparent px-2 py-8 sm:py-12 text-center space-y-5 sm:space-y-7"
+        className="yz-result-plate relative overflow-hidden border border-[color-mix(in_srgb,var(--type-accent)_32%,transparent)] bg-transparent px-4 py-8 sm:px-8 sm:py-12 text-center space-y-5 sm:space-y-7"
       >
-
+        <div className="yz-result-plate__index"><span>YZ / PERSONAL PROFILE</span><span>{MBTI_ARCANA_NUMERAL[code]} · {code}</span></div>
         <div className="relative flex flex-col items-center gap-2.5 sm:gap-3">
           <span className="font-serif text-[13px] tracking-[0.26em] text-[color-mix(in_srgb,var(--type-accent)_75%,var(--color-ivory))] leading-none">
             {MBTI_ARCANA_NUMERAL[code]}
@@ -140,19 +140,11 @@ export function MePage({
           <p className="max-w-xl mx-auto text-[15px] sm:text-base text-stone leading-relaxed">
             {info.summary[lang]}
           </p>
-          <p className="text-[13px] sm:text-sm text-ivory/85 tabular-nums">
-            <span>
-              {pop.pct} {copy.profile.populationLabel}
-            </span>
-            <span className="text-stone mx-2" aria-hidden="true">
-              ·
-            </span>
-            <span className="text-stone">
-              {copy.profile.dominantLabel}:{' '}
-              <span className="text-ivory/90">
-                {domFn.name[lang]} ({pop.dominant})
-              </span>
-            </span>
+          <p className="text-[13px] sm:text-sm text-ivory/85">
+            <span className="text-stone">{copy.profile.dominantLabel}: </span>
+            <span className="text-ivory/90">{domFn.name[lang]} ({pop.dominant})</span>
+            <span className="text-stone mx-2" aria-hidden="true">·</span>
+            <span className="text-stone">{fnStack.join(' → ')}</span>
           </p>
         </div>
       </header>

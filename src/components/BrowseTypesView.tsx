@@ -155,14 +155,10 @@ export function BrowseTypesView({
               {info.summary[lang]}
             </p>
 
-            <div className="pt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] sm:text-[13px] tabular-nums">
-              <span className="font-medium text-ivory/85">{pop.pct}</span>
-              <span className="text-stone/70" aria-hidden="true">
-                ·
-              </span>
-              <span className="text-stone">
-                {domFn.name[lang]} ({pop.dominant})
-              </span>
+            <div className="pt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] sm:text-[13px]">
+              <span className="text-[color-mix(in_srgb,var(--type-accent)_82%,var(--color-ivory))] font-medium">{domFn.name[lang]}</span>
+              <span className="text-stone/70" aria-hidden="true">·</span>
+              <span className="text-stone">{temperament.name[lang]}</span>
             </div>
           </div>
         </div>

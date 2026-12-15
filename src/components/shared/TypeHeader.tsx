@@ -33,9 +33,9 @@ export function TypeHeader({ lang, code, onSelectTemperamentGroup }: TypeHeaderP
   return (
     <header
       data-mbti={code}
-      className="relative overflow-hidden border-y border-[color-mix(in_srgb,var(--type-accent)_32%,transparent)] bg-transparent px-2 py-7 sm:py-10 md:py-12"
+      className="yz-type-plate relative overflow-hidden border border-[color-mix(in_srgb,var(--type-accent)_32%,transparent)] bg-transparent px-4 sm:px-7 py-7 sm:py-10 md:py-12"
     >
-
+      <div className="yz-type-plate__index"><span>THE TYPE ARCHIVE</span><span>{numeral} / 16</span></div>
       <div className="relative grid grid-cols-[84px_minmax(0,1fr)] sm:grid-cols-[156px_minmax(0,1fr)] md:grid-cols-[188px_minmax(0,1fr)] gap-x-4 gap-y-4 sm:gap-x-9 sm:gap-y-3 items-center text-left">
         {/* Large Unframed Standalone Emblem */}
         <div className="sm:row-span-2 relative flex flex-col items-center justify-center gap-2 self-center">
@@ -64,10 +64,8 @@ export function TypeHeader({ lang, code, onSelectTemperamentGroup }: TypeHeaderP
             {info.title[lang]}
           </h1>
 
-          <div className="mt-2 inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px] tabular-nums">
-            <span className="font-medium text-stone">
-              {pop.pct} {copy.profile.populationLabel}
-            </span>
+          <div className="mt-3 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] uppercase tracking-[0.14em] text-stone">
+            <span>{temperament.name[lang]}</span><span aria-hidden="true">/</span><span>{temperament.letters[lang]}</span>
           </div>
         </div>
 
