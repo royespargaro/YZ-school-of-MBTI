@@ -18,6 +18,7 @@ interface TypePageProps {
   lang: Lang;
   code: MbtiCode;
   tab: TypeTab;
+  onChangeTab: (tab: TypeTab) => void;
   userResultCode?: MbtiCode | null;
   onSelectTemperamentGroup: (group: Temperament) => void;
   onCheckCompatibility: (code: MbtiCode) => void;
@@ -30,6 +31,7 @@ export function TypePage({
   lang,
   code,
   tab,
+  onChangeTab,
   userResultCode,
   onSelectTemperamentGroup,
   onCheckCompatibility,
@@ -74,6 +76,7 @@ export function TypePage({
         <Tabs
           tabs={tabs}
           activeId={tab}
+          onChange={onChangeTab}
           ariaLabel={copy.profile.tabsAria}
           panelId={`type-panel-${tab}`}
         />
