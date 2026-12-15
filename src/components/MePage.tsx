@@ -105,11 +105,11 @@ export function MePage({
   };
 
   return (
-    <article className="space-y-10 pb-8">
+    <article className="space-y-14 sm:space-y-16 pb-8">
       {/* Hero Result Strip */}
       <header
         data-mbti={code}
-        className="relative overflow-hidden rounded-2xl border border-[color-mix(in_srgb,var(--type-accent)_22%,transparent)] bg-gradient-to-br from-vellum-elevated/90 via-vellum/76 to-ink/86 backdrop-blur-md shadow-[0_18px_44px_-24px_color-mix(in_srgb,var(--color-ink)_85%,transparent)] px-5 py-7 sm:p-10 text-center space-y-5 sm:space-y-6"
+        className="relative overflow-hidden border-y border-[color-mix(in_srgb,var(--type-accent)_32%,transparent)] bg-transparent px-2 py-8 sm:py-12 text-center space-y-5 sm:space-y-7"
       >
         <TarotFrame tone="accent" />
         <div
@@ -143,7 +143,7 @@ export function MePage({
 
         <LetterStrip lang={lang} code={code} scores={scores} />
 
-        <div className="relative pt-4 space-y-2.5 border-t border-ivory/12">
+        <div className="relative pt-5 space-y-3 border-t border-ivory/12">
           <h1
             tabIndex={-1}
             className="font-serif italic text-[clamp(1.625rem,4.5vw,2.625rem)] font-medium text-ivory leading-tight focus:outline-none"
@@ -171,7 +171,7 @@ export function MePage({
       </header>
 
       {/* 1. Strengths & Growth edge cards */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-2">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Tile className="space-y-2">
           <h2 className="font-serif text-2xl sm:text-[28px] font-medium text-ivory">
             {copy.profile.strengths}
@@ -291,7 +291,7 @@ export function MePage({
           }
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {topMatches.map(({ code: matchCode, pct }) => {
             const matchInfo = TYPES[matchCode];
             const tier = getCompatibilityLevel(pct);
