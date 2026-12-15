@@ -75,15 +75,17 @@ export function TypeHeader({ lang, code, onSelectTemperamentGroup }: TypeHeaderP
             {info.summary[lang]}
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] sm:text-sm">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] sm:text-sm">
             <span className="text-ivory/90">
               <span className="text-stone">{copy.profile.dominantLabel}:</span>{' '}
               {dominantFn.name[lang]} ({pop.dominant})
             </span>
-            <span className="text-stone/70" aria-hidden="true">
-              ·
-            </span>
+            <span className="text-stone/70" aria-hidden="true">·</span>
             <span className="text-stone tabular-nums">{fnStack.join(' → ')}</span>
+            <span className="yz-type-population inline-flex items-baseline gap-1.5 rounded-full border border-ivory/12 bg-ivory/[0.035] px-3 py-1">
+              <strong className="font-serif text-lg font-medium text-ivory tabular-nums">{pop.pct}</strong>
+              <span className="text-[10px] uppercase tracking-[.1em] text-stone">{copy.profile.populationLabel}</span>
+            </span>
           </div>
 
           <div>
