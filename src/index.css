@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
   --color-ink: #111314;
   --color-vellum: #15191A;
   --color-vellum-elevated: #1B2427;
@@ -414,7 +414,7 @@
 
 /* Final editorial finish — a recognisable YZ publication system */
 .yz-editorial {
-  --yz-display-serif: "Cormorant Garamond", Georgia, serif;
+  --yz-display-serif: "Manrope", system-ui, -apple-system, sans-serif;
   --yz-ink: #111314;
   --yz-paper: #F5ECC2;
   --yz-muted: #B8B9AE;
@@ -2158,3 +2158,39 @@
 .yz-editorial a:focus-visible,
 .yz-editorial input:focus-visible,
 .yz-editorial select:focus-visible { outline-color: #064F6E; }
+
+
+/* Typography refactor — one confident sans-serif voice across YZ */
+@layer base {
+  :root {
+    --font-serif: "Manrope", system-ui, -apple-system, sans-serif;
+    --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  }
+  body, button, input, select, textarea {
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+  h1, h2, h3, h4, h5, h6,
+  .font-serif,
+  [class*="font-serif"] {
+    font-family: var(--font-sans) !important;
+    font-weight: 700;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  h1 { font-weight: 800; }
+  button, [role="button"], label { font-weight: 650; }
+}
+.yz-editorial {
+  --yz-display-serif: "Manrope", system-ui, -apple-system, sans-serif;
+}
+.yz-editorial .yz-home-art__core span {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -.08em;
+}
+.yz-editorial .yz-result-plate__type,
+.yz-editorial .yz-type-plate__type {
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
