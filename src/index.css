@@ -256,3 +256,156 @@
   .yz-editorial .compatibility-hero__type-mark { width: 2.5rem; height: 2.5rem; }
   .yz-editorial .compatibility-hero__score { min-width: 4.6rem; padding-left: .7rem; }
 }
+
+
+/* YZ editorial system — second pass: coherent depth across every destination */
+.yz-editorial {
+  --yz-surface: #1a1814;
+  --yz-surface-raised: #211e19;
+  --yz-surface-high: #29251e;
+  --yz-border-soft: color-mix(in srgb, var(--color-ivory) 11%, transparent);
+  --yz-border-strong: color-mix(in srgb, var(--color-ivory) 19%, transparent);
+  --yz-shadow-soft: 0 12px 30px rgba(0,0,0,.16);
+  --yz-shadow-deep: 0 22px 56px rgba(0,0,0,.24);
+}
+.yz-editorial [data-editorial-page] {
+  animation: yz-page-arrive 420ms cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes yz-page-arrive {
+  from { opacity: .72; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.yz-editorial .no-print.relative.border-b {
+  border-color: var(--yz-border-strong);
+}
+.yz-editorial nav[aria-label] button[aria-current="page"] {
+  text-shadow: 0 0 22px color-mix(in srgb, var(--color-amber-gold) 22%, transparent);
+}
+.yz-editorial button:not(:disabled),
+.yz-editorial a {
+  transition-timing-function: cubic-bezier(.2,.75,.25,1);
+}
+.yz-editorial button:disabled { cursor: not-allowed; }
+.yz-editorial input:focus-visible,
+.yz-editorial select:focus-visible {
+  border-color: color-mix(in srgb, var(--color-amber-gold) 60%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-amber-gold) 12%, transparent);
+}
+
+/* Landing — a deliberate opening spread with a quiet illuminated field */
+.yz-editorial [data-editorial-page="home"] > div > section:first-child {
+  isolation: isolate;
+}
+.yz-editorial [data-editorial-page="home"] > div > section:first-child h1 {
+  max-width: 13ch;
+  letter-spacing: -.035em;
+  text-shadow: 0 8px 42px rgba(0,0,0,.24);
+}
+.yz-editorial [data-editorial-page="home"] > div > section:first-child > div:last-child {
+  border-color: var(--yz-border-strong);
+  background: linear-gradient(105deg, rgba(255,255,255,.018), transparent 72%);
+}
+.yz-editorial [data-editorial-page="home"] > div > section:nth-child(2) {
+  border-color: var(--yz-border-strong);
+}
+
+/* Assessment — focused instrument panel; answers feel tactile, not like form fields */
+.yz-editorial [data-editorial-page="quiz"] button.rounded-xl.border {
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.035), transparent 58%),
+    var(--yz-surface-raised);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 8px 24px rgba(0,0,0,.12);
+}
+.yz-editorial [data-editorial-page="quiz"] button.rounded-xl.border:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--color-amber-gold) 52%, transparent);
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--color-amber-gold) 8%, transparent), transparent 64%),
+    var(--yz-surface-high);
+  box-shadow: 0 12px 30px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.055);
+  transform: translateY(-2px);
+}
+.yz-editorial [data-editorial-page="quiz"] .grid.rounded-xl.overflow-hidden {
+  background: #171511;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+}
+
+/* Personal result — make the type identity feel like a collected profile plate */
+.yz-editorial [data-editorial-page="me"] article > header[data-mbti] {
+  border: 1px solid color-mix(in srgb, var(--type-accent) 28%, transparent);
+  border-radius: 1rem;
+  padding: 2rem 1.25rem;
+  background:
+    radial-gradient(ellipse 75% 95% at 50% 0%, color-mix(in srgb, var(--type-accent) 13%, transparent), transparent 72%),
+    linear-gradient(145deg, #211e19 0%, #171511 72%);
+  box-shadow: var(--yz-shadow-deep), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.yz-editorial [data-editorial-page="me"] article > section.grid > div {
+  border-color: var(--yz-border-strong);
+  background: linear-gradient(145deg, rgba(255,255,255,.025), transparent 70%), var(--yz-surface);
+  box-shadow: var(--yz-shadow-soft), inset 0 1px 0 rgba(255,255,255,.025);
+}
+
+/* Type library — type accents become the navigation system, not decoration */
+.yz-editorial [data-editorial-page="types"] .tarot-card[data-mbti] {
+  border-color: color-mix(in srgb, var(--type-accent) 26%, transparent);
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--type-accent) 7%, transparent), transparent 58%),
+    #191714;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 8px 24px rgba(0,0,0,.12);
+}
+.yz-editorial [data-editorial-page="types"] .tarot-card[data-mbti]:hover {
+  border-color: color-mix(in srgb, var(--type-accent) 56%, transparent);
+  box-shadow: 0 16px 34px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.04);
+  transform: translateY(-3px);
+}
+.yz-editorial [data-editorial-page="types"] header {
+  border-bottom: 1px solid var(--yz-border-soft);
+}
+
+/* Cognitive functions — give each function its own quiet, tactile reading surface */
+.yz-editorial [data-editorial-page="learn"] section > div.grid > article,
+.yz-editorial [data-editorial-page="learn"] section > div.grid > div {
+  box-shadow: var(--yz-shadow-soft), inset 0 1px 0 rgba(255,255,255,.025);
+}
+.yz-editorial [data-editorial-page="learn"] section > div.grid > div[class*="border"] {
+  background-image: linear-gradient(145deg, rgba(255,255,255,.025), transparent 62%);
+}
+
+/* Type profile and its tabs */
+.yz-editorial [data-editorial-page="type"] article {
+  --type-profile-glow: color-mix(in srgb, var(--type-accent) 10%, transparent);
+}
+.yz-editorial [data-editorial-page="type"] article > header,
+.yz-editorial [data-editorial-page="type"] article > div:first-child {
+  border-color: color-mix(in srgb, var(--type-accent) 24%, transparent);
+}
+.yz-editorial [data-editorial-page="type"] [role="tablist"] {
+  border-bottom: 1px solid var(--yz-border-strong);
+}
+.yz-editorial [data-editorial-page="type"] [role="tab"][aria-selected="true"] {
+  color: var(--type-accent);
+  border-color: var(--type-accent);
+}
+
+/* Compatibility is already a dedicated focal surface; keep its neighboring sections quieter */
+.yz-editorial [data-editorial-page="matrix"] section:not(:first-child) {
+  border-color: var(--yz-border-soft);
+}
+
+/* Responsive refinements and motion accessibility */
+@media (max-width: 640px) {
+  .yz-editorial [data-editorial-page="me"] article > header[data-mbti] {
+    border-radius: .8rem;
+    padding: 1.5rem 1rem;
+  }
+  .yz-editorial [data-editorial-page="types"] .tarot-card[data-mbti] {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yz-editorial [data-editorial-page] { animation: none; }
+  .yz-editorial [data-editorial-page="quiz"] button.rounded-xl.border:hover:not(:disabled),
+  .yz-editorial [data-editorial-page="types"] .tarot-card[data-mbti]:hover {
+    transform: none;
+  }
+}
