@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Check, HeartHandshake, Link2, Share2 } from 'lucide-react';
 import {
   FunctionCode,
-  getRankedMatches,
   Lang,
   MbtiCode,
   Temperament,
@@ -14,16 +13,12 @@ import { TypeHeader } from './shared/TypeHeader';
 import { Button, TabOption, Tabs } from './ui';
 import { TypeOverviewTab } from './TypeOverviewTab';
 import { TypeFunctionsTab } from './TypeFunctionsTab';
-import { TypeCompatTab } from './TypeCompatTab';
 
 interface TypePageProps {
   lang: Lang;
   code: MbtiCode;
   tab: TypeTab;
-  partner?: MbtiCode;
   userResultCode?: MbtiCode | null;
-  onChangeTab: (tab: TypeTab, partner?: MbtiCode) => void;
-  onSelectType: (code: MbtiCode) => void;
   onSelectTemperamentGroup: (group: Temperament) => void;
   onCheckCompatibility: (code: MbtiCode) => void;
   onOpenFunction: (fnCode: FunctionCode) => void;
@@ -35,10 +30,7 @@ export function TypePage({
   lang,
   code,
   tab,
-  partner,
   userResultCode,
-  onChangeTab,
-  onSelectType,
   onSelectTemperamentGroup,
   onCheckCompatibility,
   onOpenFunction,
@@ -48,26 +40,14 @@ export function TypePage({
   const copy = UI_COPY[lang];
   const [statusMsg, setStatusMsg] = useState<string>('');
 
-  const defaultPartner: MbtiCode =
-    userResultCode && userResultCode !== code
-      ? userResultCode
-      : (getRankedMatches(code)[0]?.code ?? (code === 'INTJ' ? 'ENFP' : 'INTJ'));
-
-  const resolvedPartner = partner ?? defaultPartner;
-
   const tabs: readonly TabOption<TypeTab>[] = [
     { id: 'overview', label: copy.profile.tabOverview },
     { id: 'functions', label: copy.profile.tabFunctions },
-    { id: 'compat', label: copy.profile.tabCompat },
   ];
 
   const handleCopyLink = async () => {
     const suffix =
-      tab === 'functions'
-        ? '-functions'
-        : tab === 'compat'
-        ? `-compat${partner ? `-${partner.toLowerCase()}` : ''}`
-        : '';
+      tab === 'functions' ? '-functions' : '';
     const url = `${window.location.origin}${window.location.pathname}#type-${code.toLowerCase()}${suffix}`;
     try {
       await navigator.clipboard.writeText(url);
@@ -94,9 +74,6 @@ export function TypePage({
         <Tabs
           tabs={tabs}
           activeId={tab}
-          onChange={(nextTab) =>
-            onChangeTab(nextTab, nextTab === 'compat' ? partner : undefined)
-          }
           ariaLabel={copy.profile.tabsAria}
           panelId={`type-panel-${tab}`}
         />
@@ -117,17 +94,6 @@ export function TypePage({
             />
           )}
 
-          {tab === 'compat' && (
-            <TypeCompatTab
-              lang={lang}
-              code={code}
-              partnerCode={resolvedPartner}
-              userResultCode={userResultCode}
-              onChangePartner={(nextPartner) => onChangeTab('compat', nextPartner)}
-              onSelectType={onSelectType}
-              onOpenFunction={onOpenFunction}
-            />
-          )}
         </div>
       </div>
 
