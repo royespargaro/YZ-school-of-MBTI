@@ -52,10 +52,10 @@ export function HomeView({
             <p className="yz-cover__lead">{copy.home.lead}</p>
             <div className="yz-cover__actions">
               <Button variant="primary" className="yz-primary-action" onClick={primaryAction}>
-                <span>{primaryLabel}</span><span className="yz-text-arrow" aria-hidden="true">→</span>
+                <span>{primaryLabel}</span><EditorialIcon name="external" size={16} />
               </Button>
               <button type="button" className="yz-text-action" onClick={onBrowseTypes}>
-                {copy.home.browse}<span className="yz-text-arrow" aria-hidden="true">↗</span>
+                {copy.home.browse}<EditorialIcon name="external" size={16} />
               </button>
             </div>
           </div>
@@ -76,7 +76,7 @@ export function HomeView({
         </div>
         <div className="yz-cover__foot">
           <span>A PERSONAL EXPLORATION OF COGNITIVE PREFERENCES</span>
-          <span className="yz-text-arrow" aria-hidden="true">↓</span>
+          <EditorialIcon name="axis" size={14} />
         </div>
       </section>
 
