@@ -147,7 +147,9 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="yz-editorial relative min-h-dvh bg-ink text-ivory overflow-x-hidden">
         <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-4 pb-[calc(32px+env(safe-area-inset-bottom))]">
-          <EngravedPlate lang={lang} prominent={effectivePage === 'home'} />
+          {(effectivePage === 'home' || effectivePage === 'quiz') && (
+            <EngravedPlate lang={lang} prominent={effectivePage === 'home'} />
+          )}
           <TopNav
             lang={lang}
             route={route}
