@@ -2955,3 +2955,114 @@
   }
 }
 
+
+
+/* YZ identity reset — monochrome black, sans-serif, original geometric emblems. */
+@layer base {
+  :root {
+    --color-ink: #090B0D;
+    --color-vellum: #111517;
+    --color-vellum-elevated: #171D20;
+    --color-ivory: #E9EEF0;
+    --color-stone: #B5C0C4;
+    --color-muted: #87949A;
+    --color-teal: #0B5268;
+    --color-teal-text: #83B8C5;
+    --color-amber-gold: #83B8C5;
+    --color-mirror: #83B8C5;
+    --yz-black: #090B0D;
+    --yz-charcoal: #111517;
+    --yz-panel: #171D20;
+    --yz-panel-raised: #1D262A;
+    --yz-teal: #0B5268;
+    --yz-teal-bright: #83B8C5;
+    --yz-parchment: #E9EEF0;
+    --yz-parchment-muted: #B5C0C4;
+    --yz-line: rgba(233,238,240,.12);
+    --yz-line-strong: rgba(233,238,240,.2);
+    --yz-gold: #83B8C5;
+    --yz-brass: #83B8C5;
+    --yz-gold-soft: #83B8C5;
+    --font-serif: "Manrope", system-ui, -apple-system, sans-serif;
+    --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+    --color-type-entj: #86AFC2;
+    --color-type-enfp: #9AABC4;
+    --color-type-estj: #8FA9B6;
+    --color-type-esfp: #9BAFC0;
+  }
+  body {
+    background: #090B0D !important;
+    background-image: none !important;
+    color: #E9EEF0;
+    font-family: "Manrope", system-ui, -apple-system, sans-serif !important;
+  }
+  h1, h2, h3, h4, h5, h6, button, input, select, textarea {
+    font-family: "Manrope", system-ui, -apple-system, sans-serif !important;
+  }
+}
+.yz-editorial {
+  --yz-ink: #090B0D;
+  --yz-paper: #E9EEF0;
+  --yz-muted: #B5C0C4;
+  --yz-surface: #111517;
+  --yz-surface-raised: #171D20;
+  --yz-surface-high: #1D262A;
+  --yz-gold: #83B8C5;
+  --yz-brass: #83B8C5;
+  --yz-gold-soft: #83B8C5;
+  color: #E9EEF0;
+}
+.yz-editorial .yz-home-hero,
+.yz-editorial .yz-home-art,
+.yz-editorial .yz-result-plate,
+.yz-editorial .yz-type-plate,
+.yz-editorial .compatibility-hero {
+  filter: none;
+}
+.yz-editorial .yz-home-art__core {
+  background: radial-gradient(circle at 35% 25%, #1D3037, #090B0D 74%);
+  border-color: rgba(131,184,197,.42);
+  box-shadow: 0 0 56px rgba(11,82,104,.14), inset 0 1px 0 rgba(233,238,240,.08);
+}
+.yz-editorial .yz-home-art__orbit,
+.yz-editorial .yz-result-plate::before,
+.yz-editorial .yz-type-plate::before {
+  border-color: rgba(131,184,197,.25);
+}
+.yz-editorial .yz-result-plate,
+.yz-editorial .yz-type-plate,
+.yz-editorial .compatibility-hero,
+.yz-editorial .yz-type-card,
+.yz-editorial .yz-golden-pair {
+  background-color: #111517;
+  border-color: rgba(233,238,240,.14);
+}
+.yz-editorial [data-mbti] {
+  --component-accent: var(--type-accent);
+}
+.yz-editorial [class*="text-amber"],
+.yz-editorial [class*="text-yellow"],
+.yz-editorial [class*="text-gold"] {
+  color: #83B8C5 !important;
+}
+.yz-editorial [class*="bg-amber"],
+.yz-editorial [class*="bg-yellow"],
+.yz-editorial [class*="bg-gold"] {
+  background-color: #0B5268 !important;
+}
+.yz-editorial [class*="border-amber"],
+.yz-editorial [class*="border-yellow"],
+.yz-editorial [class*="border-gold"] {
+  border-color: rgba(131,184,197,.42) !important;
+}
+.yz-editorial :focus-visible {
+  outline-color: #83B8C5 !important;
+}
+.yz-editorial .yz-type-card {
+  border-radius: .8rem;
+  box-shadow: inset 0 1px 0 rgba(233,238,240,.025), 0 12px 28px rgba(0,0,0,.18);
+}
+.yz-editorial .yz-type-card:hover {
+  border-color: color-mix(in srgb, var(--type-accent) 58%, transparent);
+  transform: translateY(-2px);
+}

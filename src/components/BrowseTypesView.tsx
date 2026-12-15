@@ -14,7 +14,9 @@ import {
   UI_COPY,
 } from '../data/mbtiData';
 import { deriveStack } from '../utils/scoring';
-import { ArchetypeCardArt } from './shared/ArchetypeCardArt';
+import { MbtiEmblem } from './MbtiEmblem';
+import { MBTI_ARCANA_NUMERAL } from './shared/TarotFrame';
+import { Chip } from './ui';
 
 interface BrowseTypesViewProps {
   lang: Lang;
@@ -92,6 +94,7 @@ export function BrowseTypesView({
     const domFn = FUNCTIONS[pop.dominant];
     const isUserType = userResultCode === code;
     const temperament = TEMPERAMENTS[info.temperament];
+    const numeral = MBTI_ARCANA_NUMERAL[code];
 
     return (
       <a
@@ -103,45 +106,40 @@ export function BrowseTypesView({
           e.preventDefault();
           onSelectType(code);
         }}
-        className={`yz-type-card group relative flex flex-col overflow-hidden p-3.5 sm:p-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text focus-visible:outline-offset-2 ${
-          isUserType ? 'yz-type-card--you' : ''
+        className={`yz-type-card group relative overflow-hidden p-5 sm:p-6 text-left border rounded-xl cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text focus-visible:outline-offset-2 ${
+          isUserType
+            ? 'yz-type-card--you border-teal-text/60 shadow-[0_18px_60px_-24px_color-mix(in_srgb,var(--color-teal-text)_55%,transparent)]'
+            : 'border-[color-mix(in_srgb,var(--type-accent)_25%,transparent)] hover:border-[color-mix(in_srgb,var(--type-accent)_58%,transparent)]'
         }`}
       >
-        <div className="yz-type-card__layout relative grid grid-cols-[96px_minmax(0,1fr)] sm:flex sm:flex-col flex-1 items-start sm:items-stretch gap-3.5 sm:gap-3.5">
-          {/* Illustrated Collector Card */}
-          <div className="w-full shrink-0">
-            <ArchetypeCardArt
+
+        <div className="relative grid grid-cols-[104px_minmax(0,1fr)] sm:grid-cols-[132px_minmax(0,1fr)] xl:grid-cols-[148px_minmax(0,1fr)] items-center gap-4 sm:gap-6">
+          {/* Free-Floating Emblem */}
+          <div className="relative flex items-center justify-center aspect-square w-full">
+                <MbtiEmblem
               code={code}
-              size="card"
-              className="transition-transform duration-300 ease-out group-hover:scale-[1.015]"
+              strokeWidth={2.3}
+              className="relative w-24 h-24 sm:w-32 sm:h-32 xl:w-36 xl:h-36 text-[color-mix(in_srgb,var(--type-accent)_78%,var(--color-ivory))] transition-transform duration-500 ease-out group-hover:scale-[1.05]"
             />
           </div>
 
-          {/* Type Identity, Population & Summary */}
-          <div className="min-w-0 flex-1 flex flex-col w-full space-y-1.5">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
-              <div className="flex items-baseline gap-1.5">
-                <span className="font-mono text-[11px] tracking-[0.14em] text-teal-text leading-none">
-                  {pop.roman}
+          {/* Type Explanation */}
+          <div className="min-w-0 space-y-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+              <div className="flex items-baseline gap-2">
+                <span className="font-sans text-[13px] tracking-[0.2em] text-[color-mix(in_srgb,var(--type-accent)_75%,var(--color-ivory))] leading-none">
+                  {numeral}
                 </span>
-                <span className="text-muted text-[11px]" aria-hidden="true">·</span>
-                <span className="font-serif text-[22px] sm:text-2xl font-medium text-ivory leading-none">
+                <span className="font-sans text-2xl sm:text-[28px] font-semibold text-ivory leading-none">
                   {code}
                 </span>
               </div>
 
               {(isUserType || showTemperamentLabel) && (
                 <div className="flex items-center gap-1.5 min-w-0">
-                  {isUserType && (
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-teal-text font-semibold">
-                      {copy.browse.youBadge}
-                    </span>
-                  )}
-                  {isUserType && showTemperamentLabel && (
-                    <span className="text-muted" aria-hidden="true">·</span>
-                  )}
+                  {isUserType && <Chip tone="teal">{copy.browse.youBadge}</Chip>}
                   {showTemperamentLabel && (
-                    <span className="text-[11px] font-medium text-stone truncate">
+                    <span className="text-[12px] sm:text-[13px] font-medium text-stone truncate">
                       {temperament.name[lang]}
                     </span>
                   )}
@@ -149,34 +147,26 @@ export function BrowseTypesView({
               )}
             </div>
 
-            <div className="font-serif italic text-[17px] sm:text-[18px] text-ivory/95 leading-snug">
+            <div className="font-sans italic text-[17px] sm:text-lg text-[color-mix(in_srgb,var(--type-accent)_58%,var(--color-ivory))] leading-snug">
               {info.title[lang]}
             </div>
 
-            <p className="text-[13px] text-stone leading-relaxed line-clamp-2 sm:line-clamp-3">
+            <p className="text-[14px] text-stone leading-relaxed line-clamp-2 sm:line-clamp-3">
               {info.summary[lang]}
             </p>
 
-            <div className="mt-auto pt-2.5 space-y-2 border-t border-ivory/10">
-              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[12px]">
-                <span className="text-teal-text font-medium">{domFn.name[lang]}</span>
-                <span className="text-muted" aria-hidden="true">·</span>
-                <span className="text-stone">{temperament.name[lang]}</span>
-              </div>
-
-              <div className="yz-type-card__population flex items-baseline justify-between gap-2 pt-1.5 border-t border-ivory/8">
-                <span className="font-serif text-lg sm:text-xl leading-none text-ivory tabular-nums">
-                  {pop.pct}
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-[.12em] text-muted">
-                  {copy.profile.populationLabel}
-                </span>
-              </div>
+            <div className="pt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] sm:text-[13px]">
+              <span className="text-[color-mix(in_srgb,var(--type-accent)_82%,var(--color-ivory))] font-medium">{domFn.name[lang]}</span>
+              <span className="text-stone/70" aria-hidden="true">·</span>
+              <span className="text-stone">{temperament.name[lang]}</span>
+            </div>
+            <div className="yz-type-card__population mt-3 pt-3 flex items-baseline gap-2 border-t border-ivory/10">
+              <span className="font-sans text-xl sm:text-2xl leading-none text-ivory tabular-nums">{pop.pct}</span>
+              <span className="text-[10px] sm:text-[11px] uppercase tracking-[.12em] text-stone">{copy.profile.populationLabel}</span>
             </div>
           </div>
         </div>
-
-        <div className="yz-type-card__discover relative z-[1] mt-3 flex items-center font-mono text-[10px] font-medium uppercase tracking-[.14em] text-stone">
+        <div className="yz-type-card__discover relative z-[1] mt-4 flex items-center text-[10px] font-semibold uppercase tracking-[.14em] text-stone/80">
           <span>{lang === 'en' ? 'Explore profile' : 'Lihat profil'}</span>
         </div>
       </a>
@@ -184,27 +174,22 @@ export function BrowseTypesView({
   };
 
   return (
-    <section className="space-y-12 sm:space-y-16">
-      <header className="relative pb-6 space-y-5">
+    <section className="space-y-14 sm:space-y-16">
+      <header className="relative pb-2 space-y-2">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h1 tabIndex={-1} className="font-serif text-[clamp(2rem,4.5vw,3rem)] font-medium text-ivory leading-tight focus:outline-none">
-            {copy.nav.types}
-          </h1>
-          <p className="font-mono text-[11px] tracking-[0.12em] uppercase text-muted">
-            16 ARCHETYPES · 4 TEMPERAMENTS
+          <h1 tabIndex={-1} className="text-[10px] sm:text-[11px] uppercase tracking-[.2em] text-stone/75 focus:outline-none">THE TYPE ARCHIVE / 16</h1>
+          <p className="text-[11px] sm:text-xs text-stone/65">
+            {lang === 'en'
+              ? 'Population figures are estimates; prevalence varies by sample and region.'
+              : 'Angka populasi adalah perkiraan; prevalensi berbeda menurut sampel dan wilayah.'}
           </p>
         </div>
-        <p className="text-[14px] sm:text-[15px] text-stone max-w-2xl leading-relaxed">
-          {lang === 'en'
-            ? 'Population figures are estimates; prevalence varies by sample and region.'
-            : 'Angka populasi adalah perkiraan; prevalensi berbeda menurut sampel dan wilayah.'}
-        </p>
 
         <div className="flex flex-col gap-3">
           {/* Segmented filter: All / the 4 temperaments */}
           <nav
             aria-label={copy.browse.filterGroupAria}
-            className="grid grid-cols-2 sm:inline-flex sm:flex-wrap items-center w-full sm:w-auto self-start border border-ivory/15 rounded-md bg-vellum p-1 gap-1"
+            className="inline-flex flex-wrap items-center w-full sm:w-auto self-start border border-ivory/15 rounded-lg bg-vellum/70 backdrop-blur-sm p-1 gap-1"
           >
             <a
               href="#types"
@@ -213,10 +198,10 @@ export function BrowseTypesView({
                 e.preventDefault();
                 onSelectGroupFilter('ALL');
               }}
-              className={`col-span-2 sm:col-span-1 min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-[4px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-teal-text ${
+              className={`min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-amber-gold ${
                 groupFilter === 'ALL'
-                  ? 'bg-teal text-ivory font-semibold'
-                  : 'text-stone hover:text-ivory hover:bg-teal/20'
+                  ? 'bg-amber-gold text-ink font-semibold'
+                  : 'text-stone hover:text-ivory'
               }`}
             >
               {copy.browse.all}
@@ -234,10 +219,10 @@ export function BrowseTypesView({
                     e.preventDefault();
                     onSelectGroupFilter(groupId);
                   }}
-                  className={`min-h-[44px] inline-flex items-center justify-center px-3 sm:px-3.5 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-[4px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-teal-text ${
+                  className={`min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-amber-gold ${
                     isActive
-                      ? 'bg-teal text-ivory font-semibold'
-                      : 'text-stone hover:text-ivory hover:bg-teal/20'
+                      ? 'bg-amber-gold text-ink font-semibold'
+                      : 'text-stone hover:text-ivory'
                   }`}
                 >
                   {group.name[lang]}
@@ -258,14 +243,14 @@ export function BrowseTypesView({
               onChange={(e) => setQuery(e.target.value)}
               placeholder={copy.browse.searchPlaceholder}
               aria-label={copy.browse.searchPlaceholder}
-              className="w-full min-h-[44px] pl-10 pr-11 py-2 bg-vellum border border-ivory/15 rounded-md text-[15px] text-ivory placeholder:text-muted focus-visible:outline-2 focus-visible:outline-teal-text"
+              className="w-full min-h-[44px] pl-10 pr-11 py-2 bg-vellum border border-ivory/15 rounded-lg text-[15px] text-ivory placeholder:text-stone/75 focus-visible:outline-2 focus-visible:outline-amber-gold"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label={copy.browse.clearSearch}
-                className="absolute right-0 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-stone hover:text-ivory cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
+                className="absolute right-0 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-stone hover:text-ivory cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -281,7 +266,7 @@ export function BrowseTypesView({
             <button
               type="button"
               onClick={resetAll}
-              className="min-h-[44px] px-5 py-2 border border-ivory/15 rounded-[4px] bg-vellum text-[13px] font-medium text-ivory hover:border-teal-text/55 hover:bg-teal/25 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-teal-text"
+              className="min-h-[44px] px-5 py-2 border border-ivory/15 rounded-md text-[13px] font-medium text-ivory hover:border-ivory/40 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-amber-gold"
             >
               {copy.browse.resetFilters}
             </button>
@@ -291,7 +276,7 @@ export function BrowseTypesView({
             <p className="text-[13px] font-medium text-stone tabular-nums">
               {copy.browse.searchResultsLabel} · {searchMatches.length}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
               {searchMatches.map((code) => renderTile(code, true))}
             </div>
           </div>
@@ -305,13 +290,11 @@ export function BrowseTypesView({
             return (
               <section key={groupId} className="space-y-4">
                 <div className="pb-4 border-b border-ivory/12 space-y-2.5">
-                  <div className="flex flex-wrap items-baseline gap-3">
-                    <h2 className="font-serif text-2xl sm:text-[28px] font-medium text-ivory leading-tight">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h2 className="font-sans text-2xl sm:text-[28px] font-medium text-ivory leading-tight">
                       {group.name[lang]}
                     </h2>
-                    <span className="font-mono text-xs tracking-[0.12em] text-teal-text">
-                      {group.letters[lang]}
-                    </span>
+                    <Chip>{group.letters[lang]}</Chip>
                   </div>
 
                   <p className="text-[15px] text-stone max-w-2xl leading-relaxed">
@@ -332,7 +315,7 @@ export function BrowseTypesView({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                   {codes.map((code) => renderTile(code, false))}
                 </div>
               </section>
