@@ -3,13 +3,13 @@
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --color-ink: #12110F;
-  --color-vellum: #191714;
-  --color-vellum-elevated: #211E19;
-  --color-ivory: #F3EFE6;
-  --color-stone: #B8B2A6;
-  --color-amber-gold: #D99B43;
-  --color-mirror: #6FD0C2;
+  --color-ink: #111314;
+  --color-vellum: #15191A;
+  --color-vellum-elevated: #1B2427;
+  --color-ivory: #F5ECC2;
+  --color-stone: #C5C7BC;
+  --color-amber-gold: #064F6E;
+  --color-mirror: #F5ECC2;
 }
 
 @layer base {
@@ -150,7 +150,7 @@
 @media print {
   body {
     background: #FFFFFF !important;
-    color: #12110F !important;
+    color: #111314 !important;
   }
   body::before {
     display: none !important;
@@ -185,12 +185,12 @@
     --yz-page-width: 76rem;
     --yz-reading-width: 68ch;
     --yz-rule: color-mix(in srgb, var(--color-ivory) 13%, transparent);
-    --yz-muted: #A9A397;
-    --yz-gold-soft: #B99561;
+    --yz-muted: #B8B9AE;
+    --yz-gold-soft: #064F6E;
   }
   body {
-    background-color: #12110F;
-    background-image: linear-gradient(180deg, #12110F 0%, #171511 54%, #12110F 100%);
+    background-color: #111314;
+    background-image: linear-gradient(180deg, #111314 0%, #13191B 54%, #111314 100%);
     background-attachment: scroll;
   }
   ::selection { background: color-mix(in srgb, var(--color-amber-gold) 34%, transparent); color: var(--color-ivory); }
@@ -215,9 +215,9 @@
 .yz-editorial header h1 { letter-spacing: -.025em; }
 .yz-editorial section > header { border-color: var(--yz-rule); }
 .yz-editorial button, .yz-editorial a { -webkit-tap-highlight-color: transparent; }
-.yz-editorial input, .yz-editorial select { border-radius: .4rem; background-color: #1A1814; }
+.yz-editorial input, .yz-editorial select { border-radius: .4rem; background-color: #182124; }
 .yz-editorial .sticky.bottom-\[calc\(12px\+env\(safe-area-inset-bottom\)\)\] > div {
-  border-radius: .6rem; background: rgba(25,23,19,.96); box-shadow: 0 -8px 24px rgba(0,0,0,.24);
+  border-radius: .6rem; background: rgba(21,25,26,.96); box-shadow: 0 -8px 24px rgba(0,0,0,.24);
 }
 @media (min-width: 768px) {
   .yz-editorial .rounded-xl.border { border-radius: .55rem; }
@@ -231,7 +231,7 @@
 .yz-editorial .compatibility-hero {
   background:
     radial-gradient(ellipse 68% 120% at 8% 0%, color-mix(in srgb, var(--color-amber-gold) 9%, transparent), transparent 72%),
-    linear-gradient(135deg, #211e19 0%, #191714 58%, #151411 100%);
+    linear-gradient(135deg, #1B2427 0%, #15191A 58%, #151411 100%);
   box-shadow: 0 20px 54px rgba(0,0,0,.22), inset 0 1px 0 rgba(243,239,230,.035);
 }
 .yz-editorial .compatibility-hero__grain {
@@ -247,7 +247,7 @@
   height: 3.25rem;
   border: 1px solid color-mix(in srgb, var(--type-accent) 45%, transparent);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--type-accent) 9%, #191714);
+  background: color-mix(in srgb, var(--type-accent) 9%, #15191A);
 }
 .yz-editorial .compatibility-hero__score {
   min-width: 6.25rem;
@@ -262,8 +262,8 @@
 /* YZ editorial system — second pass: coherent depth across every destination */
 .yz-editorial {
   --yz-surface: #1a1814;
-  --yz-surface-raised: #211e19;
-  --yz-surface-high: #29251e;
+  --yz-surface-raised: #1B2427;
+  --yz-surface-high: #202B2E;
   --yz-border-soft: color-mix(in srgb, var(--color-ivory) 11%, transparent);
   --yz-border-strong: color-mix(in srgb, var(--color-ivory) 19%, transparent);
   --yz-shadow-soft: 0 12px 30px rgba(0,0,0,.16);
@@ -326,7 +326,7 @@
   transform: translateY(-2px);
 }
 .yz-editorial [data-editorial-page="quiz"] .grid.rounded-xl.overflow-hidden {
-  background: #171511;
+  background: #13191B;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
 }
 
@@ -337,7 +337,7 @@
   padding: 2rem 1.25rem;
   background:
     radial-gradient(ellipse 75% 95% at 50% 0%, color-mix(in srgb, var(--type-accent) 13%, transparent), transparent 72%),
-    linear-gradient(145deg, #211e19 0%, #171511 72%);
+    linear-gradient(145deg, #1B2427 0%, #13191B 72%);
   box-shadow: var(--yz-shadow-deep), inset 0 1px 0 rgba(255,255,255,.04);
 }
 .yz-editorial [data-editorial-page="me"] article > section.grid > div {
@@ -351,7 +351,7 @@
   border-color: color-mix(in srgb, var(--type-accent) 26%, transparent);
   background:
     linear-gradient(145deg, color-mix(in srgb, var(--type-accent) 7%, transparent), transparent 58%),
-    #191714;
+    #15191A;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 8px 24px rgba(0,0,0,.12);
 }
 .yz-editorial [data-editorial-page="types"] .tarot-card[data-mbti]:hover {
@@ -415,10 +415,10 @@
 /* Final editorial finish — a recognisable YZ publication system */
 .yz-editorial {
   --yz-display-serif: "Cormorant Garamond", Georgia, serif;
-  --yz-ink: #12110F;
-  --yz-paper: #F3EFE6;
-  --yz-muted: #A9A397;
-  --yz-gold: #B99561;
+  --yz-ink: #111314;
+  --yz-paper: #F5ECC2;
+  --yz-muted: #B8B9AE;
+  --yz-gold: #064F6E;
 }
 .yz-editorial .yz-topbar {
   border-color: var(--yz-border-strong);
@@ -460,7 +460,7 @@
 .yz-home-art__orbit--outer::after { inset: 27%; }
 .yz-home-art__core {
   width: 116px; aspect-ratio: 1; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  background: radial-gradient(circle at 35% 25%, #393126, #191714 72%);
+  background: radial-gradient(circle at 35% 25%, #393126, #15191A 72%);
   border: 1px solid color-mix(in srgb, var(--yz-gold) 55%, transparent);
   box-shadow: 0 0 70px color-mix(in srgb, var(--yz-gold) 12%, transparent), inset 0 1px 0 rgba(255,255,255,.1);
 }
@@ -482,7 +482,7 @@
   border-radius: 1rem;
   background:
     radial-gradient(ellipse 70% 90% at 50% 0%, color-mix(in srgb, var(--type-accent) 14%, transparent), transparent 72%),
-    linear-gradient(145deg, #211e19 0%, #171511 76%);
+    linear-gradient(145deg, #1B2427 0%, #13191B 76%);
   box-shadow: var(--yz-shadow-deep), inset 0 1px 0 rgba(255,255,255,.045);
 }
 .yz-editorial .yz-result-plate::before,
@@ -557,8 +557,8 @@
 .yz-editorial {
   --yz-line: rgba(243,239,230,.105);
   --yz-line-bright: rgba(217,155,67,.34);
-  --yz-surface: #191714;
-  --yz-surface-raised: #211e19;
+  --yz-surface: #15191A;
+  --yz-surface-raised: #1B2427;
   --yz-gold-glow: rgba(217,155,67,.075);
 }
 
@@ -631,7 +631,7 @@
 }
 .yz-editorial [data-editorial-page="types"] .tarot-card[data-mbti]:hover {
   border-color: color-mix(in srgb, var(--type-accent) 54%, transparent);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--type-accent) 8%, #211e19), #191714);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--type-accent) 8%, #1B2427), #15191A);
   transform: translateY(-2px);
 }
 .yz-editorial [data-editorial-page="types"] .tarot-card[data-mbti]:focus-visible {
@@ -668,7 +668,7 @@
 /* Quiz: give the current decision a clear visual anchor */
 .yz-editorial [data-editorial-page="quiz"] button.rounded-xl.border {
   border-color: var(--yz-line);
-  background: linear-gradient(145deg, #211e19, #191714);
+  background: linear-gradient(145deg, #1B2427, #15191A);
   transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
 }
 .yz-editorial [data-editorial-page="quiz"] button.rounded-xl.border:hover:not(:disabled) {
@@ -1957,7 +1957,7 @@
   background:
     radial-gradient(ellipse 80% 100% at 0% 0%, color-mix(in srgb, var(--type-accent) 8%, transparent), transparent 70%),
     linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.008) 58%),
-    rgba(25,23,19,.72);
+    rgba(21,25,26,.72);
   border-color: color-mix(in srgb, var(--type-accent) 24%, transparent);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 12px 28px rgba(0,0,0,.12);
   backdrop-filter: blur(14px);
@@ -1969,7 +1969,7 @@
   background:
     radial-gradient(ellipse 85% 110% at 0% 0%, color-mix(in srgb, var(--type-accent) 12%, transparent), transparent 72%),
     linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012) 58%),
-    rgba(25,23,19,.82);
+    rgba(21,25,26,.82);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 18px 38px rgba(0,0,0,.2);
 }
 .yz-editorial .yz-type-card__population {
@@ -2079,7 +2079,7 @@
   background:
     radial-gradient(ellipse 90% 85% at 50% 0%, color-mix(in srgb, var(--color-amber-gold) 13%, transparent), transparent 72%),
     linear-gradient(155deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .01) 60%),
-    rgba(25, 23, 19, .78) !important;
+    rgba(21, 25, 26, .78) !important;
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-amber-gold) 16%, transparent), 0 10px 28px rgba(0, 0, 0, .14) !important;
   transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
 }
@@ -2095,10 +2095,66 @@
   border-color: var(--color-amber-gold) !important;
   background:
     radial-gradient(ellipse 95% 95% at 50% 0%, color-mix(in srgb, var(--color-amber-gold) 22%, transparent), transparent 74%),
-    linear-gradient(155deg, color-mix(in srgb, var(--color-amber-gold) 9%, transparent), rgba(25, 23, 19, .92)) !important;
+    linear-gradient(155deg, color-mix(in srgb, var(--color-amber-gold) 9%, transparent), rgba(21, 25, 26, .92)) !important;
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--color-amber-gold) 42%, transparent),
     0 20px 46px -18px color-mix(in srgb, var(--color-amber-gold) 45%, rgba(0, 0, 0, .8)) !important;
 }
 
 
+
+
+/* YZ new visual direction — deep marine teal, parchment, and near-black */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --color-ink: #111314;
+    --color-vellum: #15191A;
+    --color-vellum-elevated: #1B2427;
+    --color-ivory: #F5ECC2;
+    --color-stone: #C5C7BC;
+    --color-amber-gold: #064F6E;
+    --color-mirror: #F5ECC2;
+    --yz-muted: #B8B9AE;
+    --yz-gold-soft: #064F6E;
+    --yz-gold: #064F6E;
+    --yz-brass: #064F6E;
+    --yz-paper: #F5ECC2;
+    --yz-ink: #111314;
+    --yz-surface: #15191A;
+    --yz-surface-raised: #1B2427;
+    --yz-surface-high: #202B2E;
+    --yz-border-soft: color-mix(in srgb, #F5ECC2 12%, transparent);
+    --yz-border-strong: color-mix(in srgb, #F5ECC2 20%, transparent);
+  }
+  body {
+    background-color: #111314 !important;
+    background-image: linear-gradient(180deg, #111314 0%, #15191A 56%, #111314 100%) !important;
+    color: #F5ECC2;
+  }
+  ::selection { background: color-mix(in srgb, #064F6E 65%, transparent); color: #F5ECC2; }
+}
+.yz-editorial {
+  --yz-surface: #15191A;
+  --yz-surface-raised: #1B2427;
+  --yz-surface-high: #202B2E;
+  --yz-ink: #111314;
+  --yz-paper: #F5ECC2;
+  --yz-muted: #B8B9AE;
+  --yz-gold: #064F6E;
+  --yz-brass: #064F6E;
+  --yz-border-soft: color-mix(in srgb, #F5ECC2 12%, transparent);
+  --yz-border-strong: color-mix(in srgb, #F5ECC2 20%, transparent);
+}
+.yz-editorial .yz-home-art,
+.yz-editorial .yz-home-hero > div:first-child > p:first-of-type,
+.yz-editorial .yz-home-art__index,
+.yz-editorial .yz-result-plate__index,
+.yz-editorial .yz-type-plate__index { color: #F5ECC2; }
+.yz-editorial .yz-home-art__orbit,
+.yz-editorial .yz-result-plate::before,
+.yz-editorial .yz-type-plate::before { border-color: color-mix(in srgb, #064F6E 52%, transparent); }
+.yz-editorial button:focus-visible,
+.yz-editorial a:focus-visible,
+.yz-editorial input:focus-visible,
+.yz-editorial select:focus-visible { outline-color: #064F6E; }
