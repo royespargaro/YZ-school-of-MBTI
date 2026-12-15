@@ -1933,7 +1933,7 @@
 
 /* Mobile header artwork and compatibility ranking polish */
 .yz-editorial .yz-topbar { position: relative; z-index: 10; }
-.yz-editorial .yz-match-filters { border: 0 !important; border-radius: 0 !important; background: transparent !important; padding: 0 !important; backdrop-filter: none !important; }
+.yz-editorial .yz-matches [role="group"].yz-match-filters { border: 0 !important; border-radius: 0 !important; background: transparent !important; padding: 0 !important; backdrop-filter: none !important; }
 .yz-editorial .yz-match-filters button { border: 1px solid rgba(238,233,223,.12); border-radius: 999px !important; padding-inline: .85rem; }
 .yz-editorial .yz-matches .yz-match-rank-row > button:first-child { min-width: 0; gap: .65rem; }
 .yz-editorial .yz-matches .yz-match-rank-row > button:first-child > span { min-width: 0; }
