@@ -38,9 +38,9 @@ export default function App() {
 
   // Sync #pair-<a>-<b> route params into CompatibilityView state
   useEffect(() => {
-    if (route.page === 'matrix' && route.typeA && route.typeB) {
+    if (route.page === 'matrix' && route.typeA) {
       setMatrixA(route.typeA);
-      setMatrixB(route.typeB);
+      if (route.typeB) setMatrixB(route.typeB);
     }
   }, [route]);
 
@@ -212,7 +212,6 @@ export default function App() {
                 code={route.code}
                 tab={route.tab}
                 userResultCode={result?.code ?? null}
-                onSelectType={handleSelectType}
                 onSelectTemperamentGroup={(group) => navigate({ page: 'types', group })}
                 onCheckCompatibility={handleCheckCompatibility}
                 onOpenFunction={setSheetFn}
