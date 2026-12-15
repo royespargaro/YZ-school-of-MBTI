@@ -20,7 +20,7 @@ export function TopNav({ lang, route, hasResult, onNavigate, onOpenTestOrResult,
   ];
 
   return (
-    <header className="yz-topbar no-print relative">
+    <header className="yz-topbar no-print relative z-10">
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 md:flex-nowrap md:gap-10">
         <button
           type="button"

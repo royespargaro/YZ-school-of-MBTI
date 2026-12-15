@@ -536,7 +536,7 @@ export function CompatibilityView({
             <div
               role="group"
               aria-label={compatCopy.spectrumTitle}
-              className="yz-match-filters inline-flex flex-wrap items-center w-full sm:w-auto border border-ivory/15 rounded-lg bg-vellum p-1 gap-1"
+              className="yz-match-filters inline-flex flex-wrap items-center w-full sm:w-auto gap-2"
             >
               {(
                 [
@@ -587,48 +587,25 @@ export function CompatibilityView({
                         return (
                           <div
                             key={code}
-                            className={`yz-match-rank-row min-h-[56px] grid grid-cols-[minmax(0,1fr)_auto] items-center transition-colors ${
-                              isSelected
-                                ? 'bg-amber-gold/10 border-l-2 border-l-amber-gold'
-                                : 'hover:bg-vellum-elevated/60'
-                            }`}
+                            className={"yz-match-rank-row min-w-0 min-h-[64px] grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 sm:gap-3 transition-colors " + (isSelected ? "bg-amber-gold/10 border-l-2 border-l-amber-gold" : "hover:bg-vellum-elevated/60")}
                           >
                             <button
                               type="button"
                               aria-pressed={isSelected}
                               onClick={() => onChangeTypeB(code)}
-                              className="min-h-[56px] flex items-center justify-between gap-2.5 sm:gap-3 w-full text-left py-2 px-2 sm:px-3 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
+                              className="min-w-0 min-h-[60px] flex items-center gap-2.5 sm:gap-3 w-full text-left py-2.5 px-2 sm:px-3 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
                             >
-                              <span className="flex items-baseline gap-2 sm:gap-3 min-w-0">
-                                <span className="inline-flex items-center gap-1.5 sm:gap-2 font-serif text-lg font-semibold text-ivory shrink-0">
-                                  <MbtiEmblem
-                                    code={code}
-                                    className="w-4 h-4 text-ivory/80 shrink-0"
-                                  />
-                                  <span>{code}</span>
-                                </span>
-                                <span className="min-w-0 text-sm sm:text-[15px] text-stone leading-snug break-words">
-                                  {TYPES[code].title[lang]}
-                                </span>
-                              </span>
-
-                              <span className="w-28 sm:w-40 shrink-0 min-w-0 flex items-baseline justify-end gap-2 sm:gap-3 text-right">
-                                <span className="text-xs sm:text-[13px] text-ivory/85 truncate">
-                                  {isSelf ? compatCopy.sameType : rowLevel.label[lang]}
-                                </span>
-                                <span className="text-xs sm:text-sm font-semibold text-amber-gold tabular-nums shrink-0 [text-shadow:0_0_14px_color-mix(in_srgb,var(--color-amber-gold)_55%,transparent)]">
-                                  {pct}%
-                                </span>
+                              <MbtiEmblem code={code} className="w-5 h-5 text-ivory/80 shrink-0" />
+                              <span className="min-w-0 flex-1 flex flex-col justify-center">
+                                <span className="font-serif text-base font-medium leading-tight text-ivory">{code}</span>
+                                <span className="min-w-0 text-xs text-stone leading-snug truncate">{TYPES[code].title[lang]}</span>
                               </span>
                             </button>
-
-                            <button
-                              type="button"
-                              onClick={() => onSelectType(code)}
-                              aria-label={`${code} ${compatCopy.openProfile}`}
-                              title={`${code} — ${compatCopy.openProfile}`}
-                              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-stone hover:text-ivory cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
-                            >
+                            <span className="shrink-0 flex items-center justify-end gap-2 text-right whitespace-nowrap">
+                              <span className="text-[10px] sm:text-xs text-ivory/75">{isSelf ? compatCopy.sameType : rowLevel.label[lang]}</span>
+                              <span className="text-xs sm:text-sm font-semibold text-amber-gold tabular-nums">{pct}%</span>
+                            </span>
+                            <button type="button" onClick={() => onSelectType(code)} aria-label={`${code} ${compatCopy.openProfile}`} title={`${code} — ${compatCopy.openProfile}`} className="shrink-0 w-9 min-h-[44px] flex items-center justify-center text-stone hover:text-ivory cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold">
                               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                             </button>
                           </div>
