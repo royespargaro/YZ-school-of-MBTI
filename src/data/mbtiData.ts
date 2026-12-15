@@ -610,7 +610,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Melatih kesabaran terhadap langkah praktis harian dan membuka ruang bagi masukan emosional orang lain.',
       en: 'Practicing patience with day-to-day practical details and leaving room for others’ emotional perspectives.',
     },
-    famous: ['Jane Austen', 'Isaac Newton', 'Nikola Tesla'],
+    famous: ['Isaac Newton', 'Nikola Tesla', 'Friedrich Nietzsche', 'Hannibal Barca', 'Christopher Nolan'],
   },
   INTP: {
     code: 'INTP',
@@ -628,7 +628,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Mengubah gagasan yang matang menjadi langkah nyata dan menuntaskan urusan rutin sebelum beralih topik.',
       en: 'Translating well-formed ideas into concrete follow-through and closing routine tasks before moving on.',
     },
-    famous: ['Albert Einstein', 'Marie Curie', 'Alan Turing'],
+    famous: ['Albert Einstein', 'Charles Darwin', 'Socrates', 'René Descartes', 'Bill Gates'],
   },
   ENTJ: {
     code: 'ENTJ',
@@ -646,7 +646,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Melambat sejenak untuk mendengarkan kekhawatiran personal tim sebelum memutuskan arah.',
       en: 'Slowing down to hear personal concerns and nuance before locking in a direction.',
     },
-    famous: ['Steve Jobs', 'Gordon Ramsay'],
+    famous: ['Alexander the Great', 'Julius Caesar', 'Napoleon Bonaparte', 'Margaret Thatcher', 'Steve Jobs'],
   },
   ENTP: {
     code: 'ENTP',
@@ -664,7 +664,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Menjaga fokus pada satu proyek prioritas hingga tuntas alih-alih terus mengejar percabangan baru.',
       en: 'Sustaining focus on one priority through completion rather than chasing every fresh tangent.',
     },
-    famous: ['Leonardo da Vinci', 'Richard Feynman', 'Thomas Edison'],
+    famous: ['Leonardo da Vinci', 'Benjamin Franklin', 'Thomas Edison', 'Mark Twain', 'Richard Feynman'],
   },
   INFJ: {
     code: 'INFJ',
@@ -682,7 +682,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Menetapkan batas energi yang realistis dan menguji firasat terhadap fakta lapangan yang konkret.',
       en: 'Setting realistic personal boundaries and grounding intuitive impressions in concrete reality.',
     },
-    famous: ['Nelson Mandela', 'Martin Luther King Jr.', 'Eleanor Roosevelt'],
+    famous: ['Nelson Mandela', 'Martin Luther King Jr.', 'Mahatma Gandhi', 'Joan of Arc', 'Carl Jung'],
   },
   INFP: {
     code: 'INFP',
@@ -700,7 +700,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Tidak menghindari keputusan praktis atau umpan balik tegas demi menjaga ketenangan batin semata.',
       en: 'Engaging with practical structure and candid critique rather than retreating when conflict arises.',
     },
-    famous: ['Vincent van Gogh', 'J.R.R. Tolkien', 'Virginia Woolf'],
+    famous: ['William Shakespeare', 'J.R.R. Tolkien', 'Vincent van Gogh', 'Princess Diana', 'Hayao Miyazaki'],
   },
   ENFJ: {
     code: 'ENFJ',
@@ -718,7 +718,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Memastikan kebutuhan diri sendiri tidak terabaikan saat terlalu sibuk merawat harmoni sekitar.',
       en: 'Making space for personal needs and objective critique alongside caring for group harmony.',
     },
-    famous: ['Maya Angelou', 'Oprah Winfrey', 'Abraham Maslow'],
+    famous: ['Barack Obama', 'Oprah Winfrey', 'Maya Angelou', 'Mikhail Gorbachev', 'Pope John Paul II'],
   },
   ENFP: {
     code: 'ENFP',
@@ -736,7 +736,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Membangun rutinitas ringan agar antusiasme awal tetap bertahan sampai tahap penyelesaian.',
       en: 'Building light, steady routines so early enthusiasm carries cleanly into finished work.',
     },
-    famous: ['Robin Williams', 'Mark Twain', 'Dr. Seuss'],
+    famous: ['Robin Williams', 'Walt Disney', 'Oscar Wilde', 'Anne Frank', 'Quentin Tarantino'],
   },
   ISTJ: {
     code: 'ISTJ',
@@ -754,7 +754,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Memberi kelonggaran ketika perubahan tak terduga menuntut metode baru di luar prosedur baku.',
       en: 'Staying open to unfamiliar methods when changing circumstances outgrow established rules.',
     },
-    famous: ['Denzel Washington', 'Natalie Portman', 'Warren Buffett'],
+    famous: ['George Washington', 'Queen Elizabeth II', 'Warren Buffett', 'Angela Merkel', 'George Orwell'],
   },
   ISFJ: {
     code: 'ISFJ',
@@ -772,7 +772,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Berani berkata tidak secara lugas ketika beban tanggung jawab sudah melampaui batas wajar.',
       en: 'Speaking up directly when obligations pile up rather than absorbing every burden silently.',
     },
-    famous: ['Beyoncé', 'Selena Gomez', 'Rosa Parks'],
+    famous: ['Mother Teresa', 'Rosa Parks', 'Queen Victoria', 'Keanu Reeves', 'Audrey Hepburn'],
   },
   ESTJ: {
     code: 'ESTJ',
@@ -790,7 +790,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Mengakomodasi cara kerja yang berbeda selama tujuannya tetap tercapai.',
       en: 'Allowing room for differing work styles when they still lead to sound outcomes.',
     },
-    famous: ['Frank Sinatra', 'Vince Lombardi', 'Judy Sheindlin'],
+    famous: ['Dwight D. Eisenhower', 'Henry Ford', 'John D. Rockefeller', 'Lyndon B. Johnson', 'Michelle Obama'],
   },
   ESFJ: {
     code: 'ESFJ',
@@ -808,7 +808,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Tidak menilai diri semata dari persetujuan orang lain dan tetap tenang saat konflik tak terhindarkan.',
       en: 'Separating self-worth from universal approval and staying grounded when disagreement is necessary.',
     },
-    famous: ['Taylor Swift', 'Jennifer Garner', 'Sally Field'],
+    famous: ['Taylor Swift', 'Bill Clinton', 'Jennifer Lopez', 'Desmond Tutu', 'Sam Walton'],
   },
   ISTP: {
     code: 'ISTP',
@@ -826,7 +826,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Mengomunikasikan niat dan rencana lebih sering agar orang terdekat tidak merasa berjarak.',
       en: 'Sharing intentions and plans aloud more often so collaborators are not left guessing.',
     },
-    famous: ['Bruce Lee', 'Amelia Earhart', 'Steve McQueen'],
+    famous: ['Bruce Lee', 'Miyamoto Musashi', 'Amelia Earhart', 'Clint Eastwood', 'Michael Jordan'],
   },
   ISFP: {
     code: 'ISFP',
@@ -844,7 +844,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Menyiapkan perencanaan jangka menengah agar ruang ekspresi tetap terlindungi.',
       en: 'Building light long-range planning so creative freedom stays supported.',
     },
-    famous: ['David Bowie', 'Frida Kahlo', 'Bob Dylan'],
+    famous: ['Frida Kahlo', 'Michael Jackson', 'Bob Dylan', 'Audrey Hepburn', 'Rihanna'],
   },
   ESTP: {
     code: 'ESTP',
@@ -862,7 +862,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Menimbang dampak jangka panjang sebelum mengambil risiko besar secara spontan.',
       en: 'Pausing to weigh longer-term consequences before leaping into high-stakes action.',
     },
-    famous: ['Madonna', 'Ernest Hemingway', 'Eddie Murphy'],
+    famous: ['Theodore Roosevelt', 'Ernest Hemingway', 'Madonna', 'Winston Churchill', 'Genghis Khan'],
   },
   ESFP: {
     code: 'ESFP',
@@ -880,7 +880,7 @@ export const TYPES: Record<MbtiCode, TypeInfo> = {
       id: 'Menyisihkan waktu untuk refleksi dan komitmen jangka panjang meski terasa kurang seru.',
       en: 'Making time for quiet reflection and long-term commitments even when they feel less immediate.',
     },
-    famous: ['Elvis Presley', 'Adele', 'Jamie Oliver'],
+    famous: ['Elvis Presley', 'Marilyn Monroe', 'Adele', 'Ronald Reagan', 'Jamie Oliver'],
   },
 };
 
@@ -1268,11 +1268,11 @@ export const UI_COPY = {
       strengths: 'Kekuatan utama',
       growthEdge: 'Ruang bertumbuh',
       bestMatches: 'Kecocokan terbaikmu',
-      bestMatchesHint: 'Ketuk untuk membandingkan dinamika kognitif kalian berdua.',
+      bestMatchesHint: 'Peringkat ini bersifat eksploratif, bukan prediksi kualitas hubungan.',
       checkCompatibility: 'Cek kecocokan',
       readFullProfile: 'Baca profil lengkap tipemu',
       famous: 'Tokoh yang sering dikaitkan',
-      pnote: 'Tebakan komunitas dari wawancara dan biografi, bukan hasil tes mereka. Sering diperdebatkan.',
+      pnote: 'Perkiraan komunitas berdasarkan jejak publik, bukan hasil tes terverifikasi. Banyak atribusi diperdebatkan; gunakan sebagai ilustrasi, bukan fakta.',
       near: 'Kecenderungan tipis pada sumbu ini. Bandingkan juga dengan tipe terdekat:',
       shareCard: 'Bagikan kartu',
       cardShared: 'Kartu siap dibagikan',
@@ -1323,8 +1323,8 @@ export const UI_COPY = {
       opposingStackIntro: 'Dalam teori tipe, keempat posisi dalam susunan membentuk dua poros berpasangan antara kutub introvert dan ekstrovert.',
     },
     compatibility: {
-      title: 'Kecocokan Kognitif',
-      subtitle: 'Model kecocokan berbasis fungsi kognitif untuk menimbang kesamaan, komplementaritas, dan potensi gesekan antartipe.',
+      title: 'Eksplorasi Kecocokan',
+      subtitle: 'Indeks eksploratif berbasis teori tipe untuk membandingkan pola antartipe. Bukan ukuran ilmiah kecocokan atau prediksi keberhasilan hubungan.',
       modeAria: 'Mode tampilan kecocokan',
       modeStudio: 'Studio Pasangan',
       modeMatrix: 'Matriks 16×16',
@@ -1438,11 +1438,11 @@ export const UI_COPY = {
       strengths: 'Strengths',
       growthEdge: 'Growth edge',
       bestMatches: 'Your best matches',
-      bestMatchesHint: 'Tap to compare how your cognitive stacks fit together.',
+      bestMatchesHint: 'These rankings are exploratory, not predictions of relationship quality.',
       checkCompatibility: 'Check compatibility',
       readFullProfile: 'Read your full type profile',
       famous: 'People often linked to this type',
-      pnote: 'Community guesses from interviews and biographies, not their test results. Often disputed.',
+      pnote: 'Speculative community attributions from public records, not verified test results. Many are disputed; treat them as illustrations, not facts.',
       near: 'Close call on an axis. Also explore the neighbouring type:',
       shareCard: 'Share card',
       cardShared: 'Card ready',
@@ -1493,8 +1493,8 @@ export const UI_COPY = {
       opposingStackIntro: 'In type theory, the four stack positions form two paired axes balancing introverted and extraverted attitudes.',
     },
     compatibility: {
-      title: 'Cognitive Compatibility',
-      subtitle: 'A cognitive-function-based compatibility model measuring similarity, complementarity, and potential friction between MBTI types.',
+      title: 'Compatibility Explorer',
+      subtitle: 'An exploratory type-theory index for comparing patterns between types. It is not a validated measure of compatibility or a predictor of relationship success.',
       modeAria: 'Compatibility view mode',
       modeStudio: 'Pair Studio',
       modeMatrix: '16×16 Matrix',
