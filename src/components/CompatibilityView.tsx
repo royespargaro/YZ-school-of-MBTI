@@ -857,7 +857,7 @@ export function CompatibilityView({
                               <span className="text-xs sm:text-sm font-semibold text-amber-gold tabular-nums">{pct}%</span>
                             </span>
                             <button type="button" onClick={() => onSelectType(code)} aria-label={`${code} ${compatCopy.openProfile}`} title={`${code} — ${compatCopy.openProfile}`} className="shrink-0 w-9 min-h-[44px] flex items-center justify-center text-stone hover:text-ivory cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold">
-                              <span className="yz-text-arrow" aria-hidden="true">↗</span>
+                              <EditorialIcon name="external" size={16} />
                             </button>
                           </div>
                         );
