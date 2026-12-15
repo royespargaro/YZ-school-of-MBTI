@@ -47,7 +47,7 @@ export function Tabs<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className="grid grid-cols-3 sm:inline-flex items-center w-full sm:w-auto border border-ivory/15 rounded-lg bg-vellum/85 p-1 gap-1"
+      className="grid grid-cols-3 sm:inline-flex items-center w-full sm:w-auto border-b border-ivory/15 p-0 gap-2"
     >
       {tabs.map((tab, idx) => {
         const isSelected = tab.id === activeId;
@@ -65,10 +65,10 @@ export function Tabs<T extends string>({
             tabIndex={isSelected ? 0 : -1}
             onClick={() => onChange(tab.id)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`min-h-[44px] inline-flex items-center justify-center px-4 py-2 text-[13px] sm:text-sm font-medium rounded-md transition-colors duration-150 motion-reduce:transition-none cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-gold ${
+            className={`min-h-[44px] inline-flex items-center justify-center px-4 py-2 text-[13px] sm:text-sm font-medium rounded-none transition-colors duration-150 motion-reduce:transition-none cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-gold ${
               isSelected
-                ? 'bg-amber-gold text-ink font-semibold'
-                : 'text-stone hover:text-ivory'
+                ? 'bg-transparent text-amber-gold font-semibold border-b-2 border-amber-gold'
+                : 'text-stone hover:text-ivory border-b-2 border-transparent'
             }`}
           >
             {tab.label}
