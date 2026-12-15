@@ -113,13 +113,13 @@ export function BrowseTypesView({
         }`}
       >
 
-        <div className="relative grid grid-cols-[80px_minmax(0,1fr)] sm:grid-cols-[98px_minmax(0,1fr)] items-center gap-4 sm:gap-5">
+        <div className="relative grid grid-cols-[104px_minmax(0,1fr)] sm:grid-cols-[132px_minmax(0,1fr)] xl:grid-cols-[148px_minmax(0,1fr)] items-center gap-4 sm:gap-6">
           {/* Free-Floating Emblem */}
           <div className="relative flex items-center justify-center aspect-square w-full">
                 <MbtiEmblem
               code={code}
               strokeWidth={2.3}
-              className="relative w-16 h-16 sm:w-20 sm:h-20 text-[color-mix(in_srgb,var(--type-accent)_85%,var(--color-ivory))] transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-3"
+              className="relative w-24 h-24 sm:w-32 sm:h-32 xl:w-36 xl:h-36 text-[color-mix(in_srgb,var(--type-accent)_78%,var(--color-ivory))] transition-transform duration-700 ease-out group-hover:scale-[1.06] group-hover:-rotate-2"
             />
           </div>
 
@@ -161,10 +161,10 @@ export function BrowseTypesView({
               <span className="text-stone">{temperament.name[lang]}</span>
             </div>
           </div>
-          <div className="yz-type-card__discover relative z-[1] mt-5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[.14em] text-stone/80">
+        </div>
+        <div className="yz-type-card__discover relative z-[1] mt-4 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[.14em] text-stone/80">
             <span>{lang === 'en' ? 'Explore profile' : 'Lihat profil'}</span>
             <span aria-hidden="true" className="yz-type-card__arrow">↗</span>
-          </div>
         </div>
       </a>
     );
