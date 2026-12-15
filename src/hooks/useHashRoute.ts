@@ -9,7 +9,7 @@ import {
   TYPES,
 } from '../data/mbtiData';
 
-export type TypeTab = 'overview' | 'functions' | 'compat';
+export type TypeTab = 'overview' | 'functions';
 
 export type Route =
   | { page: 'home' }
@@ -17,7 +17,7 @@ export type Route =
   | { page: 'me' }
   | { page: 'types'; group: 'ALL' | Temperament }
   | { page: 'matrix'; typeA?: MbtiCode; typeB?: MbtiCode }
-  | { page: 'type'; code: MbtiCode; tab: TypeTab; partner?: MbtiCode }
+  | { page: 'type'; code: MbtiCode; tab: TypeTab }
   | { page: 'learn'; fn?: FunctionCode };
 
 const FUNCTION_LOOKUP: Record<string, FunctionCode> = Object.keys(FUNCTIONS).reduce(
@@ -45,9 +45,6 @@ export function serializeRoute(route: Route): string {
     case 'type': {
       const base = `#type-${route.code.toLowerCase()}`;
       if (route.tab === 'functions') return `${base}-functions`;
-      if (route.tab === 'compat') {
-        return route.partner ? `${base}-compat-${route.partner.toLowerCase()}` : `${base}-compat`;
-      }
       return base;
     }
     case 'learn':
@@ -135,7 +132,7 @@ export function parseHash(rawHash: string): ParsedHashResult {
     return { route: { page: 'home' }, redirectHash: '#home' };
   }
 
-  // Canonical #type-<code>[-functions|-compat[-<partner>]]
+  // Canonical type routes. Legacy compatibility-tab links redirect to the dedicated pair page.
   if (cleaned.startsWith('type-')) {
     const parts = cleaned.slice(5).split('-');
     const codeCandidate = parts[0]?.toUpperCase() as MbtiCode;
@@ -149,22 +146,15 @@ export function parseHash(rawHash: string): ParsedHashResult {
       return { route: { page: 'type', code: codeCandidate, tab: 'functions' }, redirectHash: null };
     }
     if (parts[1] === 'compat') {
+      const partnerCandidate = parts[2]?.toUpperCase() as MbtiCode | undefined;
       if (parts.length === 2) {
-        return { route: { page: 'type', code: codeCandidate, tab: 'compat' }, redirectHash: null };
+        return { route: { page: 'matrix', typeA: codeCandidate }, redirectHash: '#matrix' };
       }
-      if (parts.length === 3) {
-        const partnerCandidate = parts[2]?.toUpperCase() as MbtiCode;
-        if (partnerCandidate in TYPES) {
-          return {
-            route: {
-              page: 'type',
-              code: codeCandidate,
-              tab: 'compat',
-              partner: partnerCandidate,
-            },
-            redirectHash: null,
-          };
-        }
+      if (parts.length === 3 && partnerCandidate && partnerCandidate in TYPES) {
+        return {
+          route: { page: 'matrix', typeA: codeCandidate, typeB: partnerCandidate },
+          redirectHash: `#pair-${codeCandidate.toLowerCase()}-${partnerCandidate.toLowerCase()}`,
+        };
       }
     }
     return { route: { page: 'home' }, redirectHash: '#home' };
