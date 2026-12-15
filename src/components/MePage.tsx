@@ -22,6 +22,7 @@ import {
 } from '../utils/scoring';
 import { shareOrDownloadTypeCard } from '../utils/exportCard';
 import { MbtiEmblem } from './MbtiEmblem';
+import { EditorialIcon } from './shared/EditorialIcon';
 import { LetterStrip } from './shared/LetterStrip';
 import { FunctionStack } from './shared/FunctionStack';
 import { MBTI_ARCANA_NUMERAL } from './shared/TarotFrame';
@@ -243,7 +244,7 @@ export function MePage({
                 <span className="text-[13px] text-stone">
                   ({pair[0]}/{pair[1]} → {flippedLetter})
                 </span>
-                <span className="yz-text-arrow text-stone" aria-hidden="true">↗</span>
+                <EditorialIcon name="external" size={16} className="text-stone" />
               </button>
             ))}
           </div>
@@ -265,7 +266,7 @@ export function MePage({
               className="min-h-[44px] inline-flex items-center gap-1 text-[13px] font-medium text-ivory hover:underline underline-offset-4 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-gold"
             >
               <span>{copy.profile.checkCompatibility}</span>
-              <span className="yz-text-arrow" aria-hidden="true">↗</span>
+              <EditorialIcon name="external" size={16} />
             </a>
           }
         />
@@ -301,7 +302,7 @@ export function MePage({
                       </span>
                     </div>
                   </div>
-                  <span className="yz-text-arrow text-stone shrink-0" aria-hidden="true">↗</span>
+                  <EditorialIcon name="external" size={16} className="text-stone shrink-0" />
                 </div>
 
                 <div className="relative space-y-2">
@@ -329,7 +330,7 @@ export function MePage({
           }}
         >
           <span>{copy.profile.readFullProfile}</span>
-          <span className="yz-text-arrow" aria-hidden="true">→</span>
+          <EditorialIcon name="external" size={16} />
         </Button>
       </div>
 
