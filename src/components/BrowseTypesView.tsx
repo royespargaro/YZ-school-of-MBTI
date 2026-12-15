@@ -160,11 +160,14 @@ export function BrowseTypesView({
               <span className="text-stone/70" aria-hidden="true">·</span>
               <span className="text-stone">{temperament.name[lang]}</span>
             </div>
+            <div className="yz-type-card__population mt-3 pt-3 flex items-baseline gap-2 border-t border-ivory/10">
+              <span className="font-serif text-xl sm:text-2xl leading-none text-ivory tabular-nums">{pop.pct}</span>
+              <span className="text-[10px] sm:text-[11px] uppercase tracking-[.12em] text-stone">{copy.profile.populationLabel}</span>
+            </div>
           </div>
         </div>
-        <div className="yz-type-card__discover relative z-[1] mt-4 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[.14em] text-stone/80">
-            <span>{lang === 'en' ? 'Explore profile' : 'Lihat profil'}</span>
-            <span aria-hidden="true" className="yz-type-card__arrow">↗</span>
+        <div className="yz-type-card__discover relative z-[1] mt-4 flex items-center text-[10px] font-semibold uppercase tracking-[.14em] text-stone/80">
+          <span>{lang === 'en' ? 'Explore profile' : 'Lihat profil'}</span>
         </div>
       </a>
     );
@@ -182,6 +185,11 @@ export function BrowseTypesView({
           </h1>
           <p className="text-[15px] sm:text-base text-stone max-w-2xl leading-relaxed">
             {copy.browse.subtitle}
+          </p>
+          <p className="text-[11px] sm:text-xs text-stone/70 tracking-wide">
+            {lang === 'en'
+              ? 'Population figures are indicative estimates; prevalence varies by sample and region.'
+              : 'Angka populasi merupakan perkiraan indikatif; prevalensi dapat berbeda menurut sampel dan wilayah.'}
           </p>
         </div>
 
