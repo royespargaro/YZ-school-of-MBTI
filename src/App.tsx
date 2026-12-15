@@ -163,7 +163,8 @@ export default function App() {
             initial={{ opacity: 0.35 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            data-editorial-page={effectivePage}\n            className="pt-7 sm:pt-12"
+            data-editorial-page={effectivePage}
+            className="pt-7 sm:pt-12"
           >
             {effectivePage === 'home' && (
               <HomeView
