@@ -1992,7 +1992,6 @@
 
 
 /* Production polish: stronger Jung engraving without competing with content */
-.yz-engraved-plate { opacity: .48; }
 @media (max-width: 767px) {
   .yz-engraved-plate { opacity: .38 !important; }
   .yz-engraved-plate svg { opacity: .9; }
