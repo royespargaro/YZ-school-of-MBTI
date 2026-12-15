@@ -24,7 +24,7 @@ import { shareOrDownloadTypeCard } from '../utils/exportCard';
 import { MbtiEmblem } from './MbtiEmblem';
 import { LetterStrip } from './shared/LetterStrip';
 import { FunctionStack } from './shared/FunctionStack';
-import { MBTI_ARCANA_NUMERAL, TarotFrame } from './shared/TarotFrame';
+import { MBTI_ARCANA_NUMERAL } from './shared/TarotFrame';
 import { Button, Chip, SectionHeader, Tile } from './ui';
 
 interface MePageProps {
@@ -111,26 +111,13 @@ export function MePage({
         data-mbti={code}
         className="relative overflow-hidden border-y border-[color-mix(in_srgb,var(--type-accent)_32%,transparent)] bg-transparent px-2 py-8 sm:py-12 text-center space-y-5 sm:space-y-7"
       >
-        <TarotFrame tone="accent" />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[color-mix(in_srgb,var(--type-accent)_48%,transparent)] to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[380px] h-[220px] rounded-full bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--type-accent)_9%,transparent),transparent_72%)]"
-        />
 
         <div className="relative flex flex-col items-center gap-2.5 sm:gap-3">
           <span className="font-serif text-[13px] tracking-[0.26em] text-[color-mix(in_srgb,var(--type-accent)_75%,var(--color-ivory))] leading-none">
             {MBTI_ARCANA_NUMERAL[code]}
           </span>
           <div className="relative flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-1 rounded-full bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--type-accent)_12%,transparent),transparent_70%)]"
-            />
-            <MbtiEmblem
+                <MbtiEmblem
               code={code}
               strokeWidth={2.35}
               className="relative w-16 h-16 sm:w-20 sm:h-20 text-[color-mix(in_srgb,var(--type-accent)_76%,var(--color-ivory))]"
