@@ -137,7 +137,7 @@ export function BrowseTypesView({
 
               {(isUserType || showTemperamentLabel) && (
                 <div className="flex items-center gap-1.5 min-w-0">
-                  {isUserType && <Chip tone="teal">{copy.browse.youBadge}</Chip>}
+                  {isUserType && <Chip tone="amber">{copy.browse.youBadge}</Chip>}
                   {showTemperamentLabel && (
                     <span className="text-[12px] sm:text-[13px] font-medium text-stone truncate">
                       {temperament.name[lang]}
