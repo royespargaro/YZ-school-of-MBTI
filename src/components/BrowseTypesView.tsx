@@ -106,10 +106,10 @@ export function BrowseTypesView({
           e.preventDefault();
           onSelectType(code);
         }}
-        className={`tarot-card group relative overflow-hidden p-5 sm:p-6 text-left border rounded-md cursor-pointer bg-[#191714] focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:outline-offset-2 ${
+        className={`tarot-card yz-type-card group relative overflow-hidden p-5 sm:p-6 text-left border rounded-[28px] cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:outline-offset-2 ${
           isUserType
-            ? 'border-amber-gold shadow-[0_12px_32px_-16px_color-mix(in_srgb,var(--color-amber-gold)_28%,transparent)]'
-            : 'border-[color-mix(in_srgb,var(--type-accent)_20%,transparent)] hover:border-[color-mix(in_srgb,var(--type-accent)_44%,transparent)] hover:shadow-[0_14px_34px_-18px_color-mix(in_srgb,var(--color-ink)_90%,transparent)]'
+            ? 'yz-type-card--you border-amber-gold/60 shadow-[0_18px_60px_-24px_color-mix(in_srgb,var(--color-amber-gold)_55%,transparent)]'
+            : 'border-[color-mix(in_srgb,var(--type-accent)_25%,transparent)] hover:border-[color-mix(in_srgb,var(--type-accent)_58%,transparent)]'
         }`}
       >
 
@@ -119,7 +119,7 @@ export function BrowseTypesView({
                 <MbtiEmblem
               code={code}
               strokeWidth={2.3}
-              className="relative w-16 h-16 sm:w-20 sm:h-20 text-[color-mix(in_srgb,var(--type-accent)_76%,var(--color-ivory))] transition-transform duration-200 group-hover:scale-[1.04]"
+              className="relative w-16 h-16 sm:w-20 sm:h-20 text-[color-mix(in_srgb,var(--type-accent)_85%,var(--color-ivory))] transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-3"
             />
           </div>
 
@@ -147,7 +147,7 @@ export function BrowseTypesView({
               )}
             </div>
 
-            <div className="font-serif italic text-[17px] sm:text-lg text-[color-mix(in_srgb,var(--type-accent)_40%,var(--color-ivory))] leading-snug">
+            <div className="font-serif italic text-[17px] sm:text-lg text-[color-mix(in_srgb,var(--type-accent)_58%,var(--color-ivory))] leading-snug">
               {info.title[lang]}
             </div>
 
@@ -160,6 +160,10 @@ export function BrowseTypesView({
               <span className="text-stone/70" aria-hidden="true">·</span>
               <span className="text-stone">{temperament.name[lang]}</span>
             </div>
+          </div>
+          <div className="yz-type-card__discover relative z-[1] mt-5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[.14em] text-stone/80">
+            <span>{lang === 'en' ? 'Explore profile' : 'Lihat profil'}</span>
+            <span aria-hidden="true" className="yz-type-card__arrow">↗</span>
           </div>
         </div>
       </a>
@@ -272,7 +276,7 @@ export function BrowseTypesView({
             <p className="text-[13px] font-medium text-stone tabular-nums">
               {copy.browse.searchResultsLabel} · {searchMatches.length}
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
               {searchMatches.map((code) => renderTile(code, true))}
             </div>
           </div>
@@ -311,7 +315,7 @@ export function BrowseTypesView({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                   {codes.map((code) => renderTile(code, false))}
                 </div>
               </section>
