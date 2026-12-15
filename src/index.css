@@ -1989,3 +1989,36 @@
   .yz-editorial .yz-type-card__population { margin-top: .55rem; padding-top: .55rem; }
   .yz-editorial .yz-type-card__population > span:first-child { font-size: 1.25rem; }
 }
+
+
+/* Production polish: stronger Jung engraving without competing with content */
+.yz-engraved-plate { opacity: .48; }
+@media (max-width: 767px) {
+  .yz-engraved-plate { opacity: .38 !important; }
+  .yz-engraved-plate svg { opacity: .9; }
+}
+
+/* Mobile performance: retain translucent surfaces while reducing expensive compositing */
+@media (max-width: 767px) {
+  .yz-editorial .backdrop-blur-sm,
+  .yz-editorial .backdrop-blur-md,
+  .yz-editorial .backdrop-blur-xl {
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+  .yz-editorial [data-editorial-page] {
+    animation: none !important;
+    transform: none !important;
+  }
+  .yz-editorial [role="tabpanel"] > div {
+    animation: none !important;
+  }
+  .yz-editorial .tarot-card,
+  .yz-editorial .yz-type-card {
+    transition-duration: 140ms;
+  }
+}
+
+/* The four result dimensions remain a single row on narrow phones */
+.yz-editorial .yz-result-plate .grid.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.yz-editorial .yz-result-plate .grid.grid-cols-4 > div { min-width: 0; }
