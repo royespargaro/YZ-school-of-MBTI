@@ -27,8 +27,8 @@ export function TopNav({
 
   const navItems = [
     {
-      id: hasResult ? 'me' : 'quiz',
-      label: hasResult ? copy.nav.me : copy.nav.test,
+      id: 'assessment',
+      label: copy.nav.test,
       active: isTestOrMeActive,
       onClick: onOpenTestOrResult,
     },
@@ -76,7 +76,7 @@ export function TopNav({
               className={`min-h-[44px] px-1 text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 motion-reduce:transition-none border-b-2 md:border-b focus-visible:outline-2 focus-visible:outline-amber-gold focus-visible:outline-offset-4 ${
                 item.active
                   ? 'text-amber-gold border-amber-gold'
-                  : 'text-ivory/80 border-transparent hover:text-ivory'
+                  : 'text-stone border-transparent hover:text-ivory'
               }`}
             >
               {item.label}
