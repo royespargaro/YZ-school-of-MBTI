@@ -53,7 +53,7 @@ export function TopNav({
   ];
 
   return (
-    <header className="no-print relative border-b border-ivory/15 pt-2 pb-3 md:py-4">
+    <header className="yz-topbar no-print relative border-b border-ivory/15 pt-2 pb-3 md:py-4">
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 md:flex-nowrap md:gap-10">
         <button
           type="button"
