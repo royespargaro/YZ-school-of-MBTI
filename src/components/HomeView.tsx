@@ -41,8 +41,8 @@ export function HomeView({
     <div className="yz-institute-home">
       <section className="yz-cover">
         <div className="yz-cover__meta">
-          <span>YZ / INSTITUTE FOR HUMAN COGNITION</span>
-          <span>FIELD NOTES · VOL. 01 — 16</span>
+          <span>YZ SCHOOL OF MBTI</span>
+          <span>A STUDY OF HOW WE THINK</span>
         </div>
         <div className="yz-cover__body">
           <div className="yz-cover__copy">
@@ -68,7 +68,7 @@ export function HomeView({
             <div className="yz-specimen__axis yz-specimen__axis--v" />
             <div className="yz-specimen__cross yz-specimen__cross--a" />
             <div className="yz-specimen__cross yz-specimen__cross--b" />
-            <div className="yz-specimen__core"><span>YZ</span><small>COGNITIVE<br/>STUDIES</small></div>
+            <div className="yz-specimen__core"><span>16</span><small>WAYS TO<br/>EXPLORE MIND</small></div>
             <span className="yz-specimen__label yz-specimen__label--top">01 / PERCEPTION</span>
             <span className="yz-specimen__label yz-specimen__label--right">02 / JUDGEMENT</span>
             <span className="yz-specimen__label yz-specimen__label--bottom">03 / ATTITUDE</span>
@@ -76,7 +76,7 @@ export function HomeView({
           </div>
         </div>
         <div className="yz-cover__foot">
-          <span>AN INTRODUCTION TO YOUR COGNITIVE PREFERENCES</span>
+          <span>A PERSONAL EXPLORATION OF COGNITIVE PREFERENCES</span>
           <ArrowDownRight size={18} strokeWidth={1.2} />
         </div>
       </section>
@@ -115,7 +115,7 @@ export function HomeView({
       </section>
 
       <section className="yz-contact">
-        <div className="yz-section-index"><span>ABOUT THE INSTITUTE</span><span>EST. / YZ</span></div>
+        <div className="yz-section-index"><span>ABOUT YZ SCHOOL OF MBTI</span><span>EST. / YZ</span></div>
         <div className="yz-contact__body">
           <div>
             <p className="yz-contact__eyebrow">{copy.about.igPrefix}</p>
