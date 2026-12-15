@@ -41,7 +41,7 @@ export function HomeView({
     <div className="yz-institute-home">
       <section className="yz-cover">
         <div className="yz-cover__meta">
-          <span>YZ SCHOOL OF MBTI</span>
+          <span aria-hidden="true"></span>
           <span>A STUDY OF HOW WE THINK</span>
         </div>
         <div className="yz-cover__body">
