@@ -215,7 +215,7 @@ export function CompatibilityView({
       <div className="yz-match-workspace space-y-3">
         {/* Two large selector cards side by side with Swap button between them */}
         <div className="yz-match-selectors grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-2 items-stretch">
-          <div className="yz-match-selector p-6 rounded-xl border border-ivory/15 bg-gradient-to-b from-vellum-elevated/78 to-vellum/60 backdrop-blur-md flex flex-col justify-between gap-3">
+          <div className="yz-match-selector min-w-0 p-6 rounded-xl border border-ivory/15 bg-gradient-to-b from-vellum-elevated/78 to-vellum/60 backdrop-blur-md flex flex-col justify-between gap-3">
             <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor="compat-type-a"
@@ -234,7 +234,7 @@ export function CompatibilityView({
               )}
             </div>
 
-            <div className="flex items-center gap-3" data-mbti={typeA}>
+            <div className="flex min-w-0 items-center gap-3" data-mbti={typeA}>
               <MbtiEmblem
                 code={typeA}
                 strokeWidth={2.4}
@@ -244,7 +244,7 @@ export function CompatibilityView({
                 id="compat-type-a"
                 value={typeA}
                 onChange={(e) => onChangeTypeA(e.target.value as MbtiCode)}
-                className="w-full min-h-[44px] px-3 py-2 bg-vellum border border-ivory/15 rounded-lg text-ivory font-serif text-xl focus-visible:outline-2 focus-visible:outline-amber-gold"
+                className="w-full min-w-0 min-h-[44px] px-3 py-2 bg-vellum border border-ivory/15 rounded-lg text-ivory font-serif text-lg sm:text-xl focus-visible:outline-2 focus-visible:outline-amber-gold"
               >
                 {ALL_CODES_ALPHA.map((code) => (
                   <option key={code} value={code}>
@@ -276,7 +276,7 @@ export function CompatibilityView({
               {compatCopy.partnerType}
             </label>
 
-            <div className="flex items-center gap-3" data-mbti={typeB}>
+            <div className="flex min-w-0 items-center gap-3" data-mbti={typeB}>
               <MbtiEmblem
                 code={typeB}
                 strokeWidth={2.4}
@@ -310,13 +310,13 @@ export function CompatibilityView({
 
             <div className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_minmax(130px,auto)] items-center gap-4 sm:gap-8">
               <div className="min-w-0 space-y-5">
-                <div className="flex items-center gap-3 sm:gap-5">
+                <div className="flex min-w-0 flex-wrap items-center gap-3 sm:gap-5">
                   <div data-mbti={typeA} className="compatibility-hero__type-mark shrink-0">
                     <MbtiEmblem code={typeA} strokeWidth={1.7} className="w-8 h-8 sm:w-10 sm:h-10" />
                   </div>
                   <div className="min-w-0">
                     <div className="font-serif text-[clamp(1.75rem,6vw,3.25rem)] leading-[0.92] tracking-tight text-ivory">{typeA}</div>
-                    <div className="mt-1 text-xs sm:text-sm text-stone truncate">{infoA.title[lang]}</div>
+                    <div className="mt-1 text-xs sm:text-sm text-stone leading-snug break-words">{infoA.title[lang]}</div>
                   </div>
                   <span className="font-serif italic text-2xl sm:text-3xl text-stone/70 px-1">×</span>
                   <div data-mbti={typeB} className="compatibility-hero__type-mark shrink-0">
@@ -355,7 +355,7 @@ export function CompatibilityView({
             </div>
 
             {/* Aligned 4-row Cognitive Stack Table */}
-            <div className="overflow-x-auto border-t border-ivory/12 pt-4">
+            <div className="yz-match-stack-table border-t border-ivory/12 pt-4">
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-b border-ivory/12 text-[13px] font-medium text-stone">
@@ -425,7 +425,7 @@ export function CompatibilityView({
 
             {/* Four letters in one compact row */}
             <div className="space-y-2 border-t border-ivory/12 pt-4">
-              <div className="grid grid-cols-4 gap-2">
+              <div className="yz-match-dimensions grid grid-cols-4 gap-2">
                 {PAIRS.map((pair, idx) => {
                   const lA = typeA[idx] as DichotomyLetter;
                   const lB = typeB[idx] as DichotomyLetter;
@@ -446,7 +446,7 @@ export function CompatibilityView({
                       <div className="font-serif text-base sm:text-lg text-ivory leading-tight">
                         {lA} ↔ {lB}
                       </div>
-                      <div className="text-xs text-stone mt-0.5 truncate">
+                      <div className="text-xs text-stone mt-0.5 leading-tight break-words">
                         {aligned ? compatCopy.same : compatCopy.different}
                       </div>
                     </button>
@@ -536,7 +536,7 @@ export function CompatibilityView({
             <div
               role="group"
               aria-label={compatCopy.spectrumTitle}
-              className="inline-flex flex-wrap items-center w-full sm:w-auto border border-ivory/15 rounded-lg bg-vellum p-1 gap-1"
+              className="yz-match-filters inline-flex flex-wrap items-center w-full sm:w-auto border border-ivory/15 rounded-lg bg-vellum p-1 gap-1"
             >
               {(
                 [
@@ -553,7 +553,7 @@ export function CompatibilityView({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setRangeFilter(key)}
-                    className={`min-h-[44px] px-3 py-1.5 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-md transition-colors duration-150 ${
+                    className={`min-h-[44px] px-3 py-1.5 text-[13px] font-medium cursor-pointer rounded-md transition-colors duration-150 ${
                       active
                         ? 'bg-amber-gold text-ink font-semibold'
                         : 'text-stone hover:text-ivory'
@@ -607,12 +607,12 @@ export function CompatibilityView({
                                   />
                                   <span>{code}</span>
                                 </span>
-                                <span className="text-sm sm:text-[15px] text-stone truncate">
+                                <span className="min-w-0 text-sm sm:text-[15px] text-stone leading-snug break-words">
                                   {TYPES[code].title[lang]}
                                 </span>
                               </span>
 
-                              <span className="w-28 sm:w-40 shrink-0 flex items-baseline justify-end gap-2 sm:gap-3 text-right">
+                              <span className="w-28 sm:w-40 shrink-0 min-w-0 flex items-baseline justify-end gap-2 sm:gap-3 text-right">
                                 <span className="text-xs sm:text-[13px] text-ivory/85 truncate">
                                   {isSelf ? compatCopy.sameType : rowLevel.label[lang]}
                                 </span>
