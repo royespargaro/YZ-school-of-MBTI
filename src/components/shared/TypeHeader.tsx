@@ -42,11 +42,11 @@ export function TypeHeader({ lang, code, onSelectTemperamentGroup }: TypeHeaderP
           <span className="font-sans text-[13px] sm:text-sm tracking-[0.26em] text-[color-mix(in_srgb,var(--type-accent)_75%,var(--color-ivory))] leading-none">
             {numeral}
           </span>
-          <div className="relative flex items-center justify-center w-full aspect-square">
+          <div className="yz-type-emblem-stage relative flex items-center justify-center w-full aspect-square rounded-full">
                   <MbtiEmblem
               code={code}
               strokeWidth={2.25}
-              className="relative w-20 h-20 sm:w-32 sm:h-32 md:w-40 md:h-40 text-[color-mix(in_srgb,var(--type-accent)_76%,var(--color-ivory))]"
+              className="yz-type-emblem relative w-20 h-20 sm:w-32 sm:h-32 md:w-40 md:h-40"
             />
           </div>
         </div>

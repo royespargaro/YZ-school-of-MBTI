@@ -30,6 +30,7 @@ export function ArchetypeCardArt({
 
   return (
     <div
+      data-mbti={code}
       className={`yz-card-art relative aspect-[276/334] w-full overflow-hidden rounded-[6px] border border-silver/25 bg-[#000000] shadow-[0_14px_34px_#000000] select-none ${className}`}
     >
       {!imgFailed ? (
@@ -49,7 +50,7 @@ export function ArchetypeCardArt({
           <MbtiEmblem
             code={code}
             strokeWidth={2}
-            className="w-2/3 h-2/3 text-silver/80"
+            className="yz-type-emblem w-2/3 h-2/3 text-silver/80"
           />
         </div>
       )}

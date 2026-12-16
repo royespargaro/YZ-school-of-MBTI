@@ -3609,3 +3609,53 @@
 .yz-editorial [aria-current="page"] {
   color: #D8E0DF !important;
 }
+
+
+/* Temperament identity — chromatic light is reserved for emblem atmosphere, not text. */
+[data-mbti='INTJ'], [data-mbti='INTP'], [data-mbti='ENTJ'], [data-mbti='ENTP'] {
+  --type-glow: #78BCEB;
+  --type-glow-rgb: 120 188 235;
+}
+[data-mbti='INFJ'], [data-mbti='INFP'], [data-mbti='ENFJ'], [data-mbti='ENFP'] {
+  --type-glow: #C39AF0;
+  --type-glow-rgb: 195 154 240;
+}
+[data-mbti='ISTJ'], [data-mbti='ISFJ'], [data-mbti='ESTJ'], [data-mbti='ESFJ'] {
+  --type-glow: #83C7A4;
+  --type-glow-rgb: 131 199 164;
+}
+[data-mbti='ISTP'], [data-mbti='ISFP'], [data-mbti='ESTP'], [data-mbti='ESFP'] {
+  --type-glow: #E6AD72;
+  --type-glow-rgb: 230 173 114;
+}
+.yz-type-emblem-stage {
+  isolation: isolate;
+  background: radial-gradient(ellipse 58% 52% at 50% 54%, rgb(var(--type-glow-rgb) / .15), transparent 76%);
+}
+.yz-type-emblem {
+  color: var(--color-silver);
+  filter: drop-shadow(0 0 5px rgb(var(--type-glow-rgb) / .38))
+          drop-shadow(0 0 17px rgb(var(--type-glow-rgb) / .22));
+  transition: filter 260ms ease, transform 260ms ease;
+}
+.yz-type-plate:hover .yz-type-emblem,
+.yz-type-plate:focus-within .yz-type-emblem {
+  filter: drop-shadow(0 0 7px rgb(var(--type-glow-rgb) / .52))
+          drop-shadow(0 0 24px rgb(var(--type-glow-rgb) / .3));
+  transform: scale(1.025);
+}
+@media (prefers-reduced-motion: reduce) {
+  .yz-type-emblem { transition: none; }
+  .yz-type-plate:hover .yz-type-emblem,
+  .yz-type-plate:focus-within .yz-type-emblem { transform: none; }
+}
+
+.yz-card-art {
+  border-color: color-mix(in srgb, var(--type-glow) 42%, transparent) !important;
+  box-shadow: 0 14px 34px #000000, 0 0 24px rgb(var(--type-glow-rgb) / .13),
+              inset 0 0 28px rgb(var(--type-glow-rgb) / .08);
+}
+.yz-card-art:hover {
+  box-shadow: 0 18px 40px #000000, 0 0 32px rgb(var(--type-glow-rgb) / .2),
+              inset 0 0 34px rgb(var(--type-glow-rgb) / .1);
+}
