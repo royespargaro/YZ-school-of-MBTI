@@ -3649,3 +3649,13 @@
   .yz-type-plate:hover .yz-type-emblem,
   .yz-type-plate:focus-within .yz-type-emblem { transform: none; }
 }
+
+.yz-card-art {
+  border-color: color-mix(in srgb, var(--type-glow) 42%, transparent) !important;
+  box-shadow: 0 14px 34px #000000, 0 0 24px rgb(var(--type-glow-rgb) / .13),
+              inset 0 0 28px rgb(var(--type-glow-rgb) / .08);
+}
+.yz-card-art:hover {
+  box-shadow: 0 18px 40px #000000, 0 0 32px rgb(var(--type-glow-rgb) / .2),
+              inset 0 0 34px rgb(var(--type-glow-rgb) / .1);
+}
