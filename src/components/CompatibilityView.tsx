@@ -296,7 +296,6 @@ export function CompatibilityView({
             data-mbti={typeA}
             className="yz-match-selector relative overflow-hidden min-w-0 p-4 sm:p-6 rounded-xl border border-ivory/15 backdrop-blur-md flex flex-col justify-between gap-3"
           >
-            <div aria-hidden="true" className="yz-tarot-grain pointer-events-none absolute inset-0" />
             <div className="relative flex items-center justify-between gap-2">
               <label
                 htmlFor="compat-type-a"
@@ -353,7 +352,6 @@ export function CompatibilityView({
             data-mbti={typeB}
             className="yz-match-selector relative overflow-hidden min-w-0 p-4 sm:p-6 rounded-xl border border-ivory/15 backdrop-blur-md flex flex-col justify-between gap-3"
           >
-            <div aria-hidden="true" className="yz-tarot-grain pointer-events-none absolute inset-0" />
             <label
               htmlFor="compat-type-b"
               className="relative text-[12px] sm:text-[13px] font-medium text-stone uppercase tracking-[0.06em]"
@@ -385,7 +383,6 @@ export function CompatibilityView({
 
         {mode === 'studio' && (
           <div className="yz-match-result compatibility-hero relative isolate min-w-0 overflow-hidden rounded-xl border border-ivory/15 px-4 py-5 sm:px-8 sm:py-8 space-y-6 sm:space-y-7 backdrop-blur-md">
-            <div aria-hidden="true" className="compatibility-hero__grain absolute inset-0 -z-10" />
             <div aria-hidden="true" className="compatibility-hero__glow pointer-events-none absolute inset-0 -z-10" />
 
             <div className="flex items-center justify-between gap-3 border-b border-ivory/12 pb-3.5">
@@ -869,7 +866,6 @@ export function CompatibilityView({
                     }}
                     className="yz-golden-pair group relative overflow-hidden p-4 sm:p-5 text-left flex flex-col justify-between gap-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text active:scale-[0.985]"
                   >
-                    <div aria-hidden="true" className="yz-tarot-grain pointer-events-none absolute inset-0" />
                     <div className="relative flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.12em] uppercase text-[var(--color-mirror)]">
                         <EditorialIcon name="mirror" size={14} />
