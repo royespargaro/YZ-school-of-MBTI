@@ -110,7 +110,7 @@ export function MePage({
       {/* Hero Result Strip */}
       <header
         data-mbti={code}
-        className="yz-result-plate relative overflow-hidden border border-ivory/15 px-4 py-8 sm:px-8 sm:py-12 text-center space-y-5 sm:space-y-7"
+        className="yz-result-plate relative overflow-hidden border border-silver/15 px-4 py-8 sm:px-8 sm:py-12 text-center space-y-5 sm:space-y-7"
       >
         <div className="yz-result-plate__index">
           <span>YZ / PERSONAL PROFILE</span>
@@ -120,7 +120,7 @@ export function MePage({
           <MbtiEmblem
             code={code}
             strokeWidth={2.35}
-            className="w-24 h-24 sm:w-28 sm:h-28 text-[color-mix(in_srgb,var(--type-accent)_76%,var(--color-ivory))]"
+            className="w-24 h-24 sm:w-28 sm:h-28 text-[color-mix(in_srgb,var(--type-accent)_76%,var(--color-silver))]"
           />
           <p className="text-[13px] font-medium text-stone">
             {copy.profile.res}
@@ -129,25 +129,25 @@ export function MePage({
 
         <LetterStrip lang={lang} code={code} scores={scores} />
 
-        <div className="relative pt-5 space-y-3 border-t border-ivory/12">
+        <div className="relative pt-5 space-y-3 border-t border-silver/12">
           <h1
             tabIndex={-1}
-            className="font-sans italic text-[clamp(1.625rem,4.5vw,2.625rem)] font-medium text-ivory leading-tight focus:outline-none"
+            className="font-sans italic text-[clamp(1.625rem,4.5vw,2.625rem)] font-medium text-silver leading-tight focus:outline-none"
           >
             {info.title[lang]}
           </h1>
           <p className="max-w-xl mx-auto text-[15px] sm:text-base text-stone leading-relaxed">
             {info.summary[lang]}
           </p>
-          <p className="text-[13px] sm:text-sm text-ivory/85 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+          <p className="text-[13px] sm:text-sm text-silver/85 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
             <span>
               <span className="text-stone">{copy.profile.dominantLabel}: </span>
-              <span className="text-ivory/90">{domFn.name[lang]} ({pop.dominant})</span>
+              <span className="text-silver/90">{domFn.name[lang]} ({pop.dominant})</span>
             </span>
             <span className="text-stone" aria-hidden="true">·</span>
             <span className="text-stone">{fnStack.join(' → ')}</span>
             <span className="text-stone" aria-hidden="true">·</span>
-            <span className="text-ivory/90 tabular-nums">
+            <span className="text-silver/90 tabular-nums">
               {pop.pct} <span className="text-stone">{copy.profile.populationLabel}</span>
             </span>
           </p>
@@ -157,14 +157,14 @@ export function MePage({
       {/* 1. Strengths & Growth edge cards */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Tile className="space-y-2">
-          <h2 className="font-sans text-2xl sm:text-[28px] font-medium text-ivory">
+          <h2 className="font-sans text-2xl sm:text-[28px] font-medium text-silver">
             {copy.profile.strengths}
           </h2>
           <p className="text-[15px] sm:text-base text-stone leading-relaxed">{info.strengths[lang]}</p>
         </Tile>
 
         <Tile className="space-y-2">
-          <h2 className="font-sans text-2xl sm:text-[28px] font-medium text-ivory">
+          <h2 className="font-sans text-2xl sm:text-[28px] font-medium text-silver">
             {copy.profile.growthEdge}
           </h2>
           <p className="text-[15px] sm:text-base text-stone leading-relaxed">{info.growthEdge[lang]}</p>
@@ -175,7 +175,7 @@ export function MePage({
       <section className="space-y-4">
         <SectionHeader title={copy.profile.letters} />
 
-        <ul className="divide-y divide-ivory/12 border-b border-ivory/12">
+        <ul className="divide-y divide-silver/12 border-b border-silver/12">
           {code.split('').map((rawLetter, idx) => {
             const letter = rawLetter as DichotomyLetter;
             const pairScore = scores[idx];
@@ -188,11 +188,11 @@ export function MePage({
                 className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4"
               >
                 <div className="flex items-baseline gap-3 min-w-0">
-                  <span className="font-sans text-3xl font-medium text-ivory leading-none w-7 shrink-0">
+                  <span className="font-sans text-3xl font-medium text-silver leading-none w-7 shrink-0">
                     {letter}
                   </span>
                   <div className="min-w-0">
-                    <span className="font-semibold text-[15px] text-ivory">
+                    <span className="font-semibold text-[15px] text-silver">
                       {letterInfo.name[lang]}
                     </span>
                     <span className="text-stone mx-2" aria-hidden="true">
@@ -228,21 +228,21 @@ export function MePage({
 
       {/* 4. Close call neighbours (only if any axis is Close call) */}
       {closeCallAxes.length > 0 && (
-        <section className="rounded-md border border-ivory/12 bg-vellum p-6 space-y-4">
-          <p className="text-[15px] sm:text-base text-ivory/90">{copy.profile.near}</p>
+        <section className="rounded-md border border-silver/12 bg-vellum p-6 space-y-4">
+          <p className="text-[15px] sm:text-base text-silver/90">{copy.profile.near}</p>
           <div className="flex flex-wrap gap-2">
             {closeCallAxes.map(({ pair, flippedLetter, neighbourCode }) => (
               <button
                 key={neighbourCode}
                 type="button"
                 onClick={() => onSelectType(neighbourCode)}
-                className="min-h-[44px] max-w-full inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 px-3.5 sm:px-4 py-2 rounded-[4px] border border-ivory/15 bg-ink hover:border-teal-text/55 hover:bg-vellum-elevated transition-colors duration-150 cursor-pointer text-left text-sm focus-visible:outline-2 focus-visible:outline-teal-text"
+                className="min-h-[44px] max-w-full inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 px-3.5 sm:px-4 py-2 rounded-[4px] border border-silver/15 bg-ink hover:border-teal-text/55 hover:bg-vellum-elevated transition-colors duration-150 cursor-pointer text-left text-sm focus-visible:outline-2 focus-visible:outline-teal-text"
               >
-                <span className="font-sans text-base font-semibold text-ivory">
+                <span className="font-sans text-base font-semibold text-silver">
                   {neighbourCode}
                 </span>
                 <span className="text-stone">·</span>
-                <span className="font-sans italic text-ivory/90">
+                <span className="font-sans italic text-silver/90">
                   {TYPES[neighbourCode].title[lang]}
                 </span>
                 <span className="text-[13px] text-stone">
@@ -267,7 +267,7 @@ export function MePage({
                 e.preventDefault();
                 onCheckCompatibility(code);
               }}
-              className="min-h-[44px] inline-flex items-center gap-1 text-[13px] font-medium text-teal-text hover:text-ivory hover:underline underline-offset-4 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-text"
+              className="min-h-[44px] inline-flex items-center gap-1 text-[13px] font-medium text-teal-text hover:text-silver hover:underline underline-offset-4 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-text"
             >
               <span>{copy.profile.checkCompatibility}</span>
               <EditorialIcon name="external" size={16} />
@@ -288,7 +288,7 @@ export function MePage({
                   e.preventDefault();
                   onOpenMatchPair(code, matchCode);
                 }}
-                className="relative overflow-hidden min-h-[44px] rounded-md border border-ivory/12 bg-vellum p-4 sm:p-6 flex flex-col justify-between gap-4 transition-colors duration-150 hover:border-teal-text/55 hover:bg-vellum-elevated focus-visible:outline-2 focus-visible:outline-teal-text"
+                className="relative overflow-hidden min-h-[44px] rounded-md border border-silver/12 bg-vellum p-4 sm:p-6 flex flex-col justify-between gap-4 transition-colors duration-150 hover:border-teal-text/55 hover:bg-vellum-elevated focus-visible:outline-2 focus-visible:outline-teal-text"
               >
                 <div className="relative flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
@@ -297,20 +297,15 @@ export function MePage({
                       strokeWidth={2.2}
                       className="w-8 h-8 text-teal-text shrink-0"
                     />
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="font-mono text-[11px] tracking-[0.14em] text-muted">
-                        {MBTI_ARCANA_NUMERAL[matchCode]}
-                      </span>
-                      <span className="font-sans text-2xl font-medium text-ivory leading-none">
-                        {matchCode}
-                      </span>
-                    </div>
+                    <span className="font-sans text-2xl font-medium text-silver leading-none">
+                      {matchCode}
+                    </span>
                   </div>
                   <EditorialIcon name="external" size={16} className="text-stone shrink-0" />
                 </div>
 
                 <div className="relative space-y-1.5">
-                  <p className="font-sans italic text-lg text-ivory leading-snug">
+                  <p className="font-sans italic text-lg text-silver leading-snug">
                     {matchInfo.title[lang]}
                   </p>
                   <p className="text-xs font-medium text-teal-text tabular-nums">
@@ -341,14 +336,14 @@ export function MePage({
       </div>
 
       {/* 7. Two-step quiet Retake text button & assessment disclaimer */}
-      <section className="pt-6 border-t border-ivory/12 flex flex-col items-center text-center gap-3">
+      <section className="pt-6 border-t border-silver/12 flex flex-col items-center text-center gap-3">
         <button
           type="button"
           onClick={handleRetakeClick}
           className={`min-h-[44px] inline-flex items-center justify-center gap-2 px-4 rounded-[4px] text-sm font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text ${
             confirmingRetake
-              ? 'text-ivory border border-teal-text bg-teal font-semibold'
-              : 'text-stone hover:text-ivory underline underline-offset-4'
+              ? 'text-silver border border-teal-text bg-teal font-semibold'
+              : 'text-stone hover:text-silver underline underline-offset-4'
           }`}
         >
           <RotateCcw className="w-4 h-4" aria-hidden="true" />
@@ -362,7 +357,7 @@ export function MePage({
 
       {/* 8. Sticky action bar: Share card + Copy link */}
       <div className="no-print sticky bottom-[calc(12px+env(safe-area-inset-bottom))] md:bottom-4 z-30">
-        <div className="rounded-md border border-ivory/15 bg-vellum-elevated p-2 sm:p-2.5 shadow-[0_-8px_24px_rgba(17,19,20,0.85)] space-y-1.5">
+        <div className="rounded-md border border-silver/15 bg-vellum-elevated p-2 sm:p-2.5 shadow-[0_-8px_24px_#000000] space-y-1.5">
           <div className="flex items-center gap-2">
             <Button variant="primary" className="flex-1 min-w-0 px-3 text-[13px] sm:text-sm" onClick={handleShareCard}>
               <Share2 className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -378,7 +373,7 @@ export function MePage({
           {statusMsg && (
             <p
               aria-live="polite"
-              className="text-[13px] text-ivory/90 text-center flex items-center justify-center gap-1.5 pt-0.5"
+              className="text-[13px] text-silver/90 text-center flex items-center justify-center gap-1.5 pt-0.5"
             >
               <Check className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{statusMsg}</span>

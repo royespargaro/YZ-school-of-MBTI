@@ -22,7 +22,7 @@ export function EditorialIcon({ name, size, className, ...props }: EditorialIcon
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={['inline-flex shrink-0 align-middle', className].filter(Boolean).join(' ')}
+      className={['editorial-icon inline-flex shrink-0 align-middle', className].filter(Boolean).join(' ')}
       {...props}
     >
       {name === 'mirror' && (
