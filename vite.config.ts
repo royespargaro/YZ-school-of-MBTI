@@ -18,8 +18,8 @@ export default defineConfig(() => {
           short_name: 'YZ MBTI',
           description:
             'Bilingual (English & Indonesian) personality-type assessment with letter breakdowns, cognitive function stacks, and interactive compatibility.',
-          theme_color: '#12110F',
-          background_color: '#12110F',
+          theme_color: '#000000',
+          background_color: '#000000',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: '/',
