@@ -11,7 +11,7 @@
   --color-muted: #D8E0DF;
   --color-teal: #064F6E;
   --color-teal-text: #D8E0DF;
-  --color-silver-silver: #064F6E;
+  --color-teal: #064F6E;
   --color-mirror: #D8E0DF;
 }
 
@@ -34,7 +34,7 @@
     --color-type-isfp: #D8E0DF;
     --color-type-estp: #D8E0DF;
     --color-type-esfp: #D8E0DF;
-    --type-accent: var(--color-silver-silver);
+    --type-accent: var(--color-teal);
   }
 
   [data-mbti='INTJ'] { --type-accent: var(--color-type-intj); }
@@ -64,7 +64,7 @@
     background-image:
       radial-gradient(
         ellipse 75% 50% at 82% 8%,
-        color-mix(in srgb, var(--color-silver-silver) 13%, transparent),
+        color-mix(in srgb, var(--color-teal) 13%, transparent),
         transparent 68%
       ),
       radial-gradient(
@@ -74,7 +74,7 @@
       ),
       radial-gradient(
         ellipse 75% 45% at 50% 100%,
-        color-mix(in srgb, var(--color-silver-silver) 6%, transparent),
+        color-mix(in srgb, var(--color-teal) 6%, transparent),
         transparent 75%
       ),
       linear-gradient(
@@ -130,7 +130,7 @@
     115deg,
     transparent 26%,
     color-mix(in srgb, var(--color-silver) 5%, transparent) 45%,
-    color-mix(in srgb, var(--type-accent, var(--color-silver-silver)) 9%, transparent) 50%,
+    color-mix(in srgb, var(--type-accent, var(--color-teal)) 9%, transparent) 50%,
     color-mix(in srgb, var(--color-silver) 4%, transparent) 55%,
     transparent 74%
   );
@@ -196,7 +196,7 @@
     background-image: linear-gradient(180deg, #000000 0%, #000000 54%, #000000 100%);
     background-attachment: scroll;
   }
-  ::selection { background: color-mix(in srgb, var(--color-silver-silver) 34%, transparent); color: var(--color-silver); }
+  ::selection { background: color-mix(in srgb, var(--color-teal) 34%, transparent); color: var(--color-silver); }
   :focus-visible { outline-offset: 3px; }
 }
 .yz-editorial { isolation: isolate; }
@@ -233,7 +233,7 @@
 /* Compatibility study — a distinct editorial focal surface, not a decorative card frame */
 .yz-editorial .compatibility-hero {
   background:
-    radial-gradient(ellipse 68% 120% at 8% 0%, color-mix(in srgb, var(--color-silver-silver) 9%, transparent), transparent 72%),
+    radial-gradient(ellipse 68% 120% at 8% 0%, color-mix(in srgb, var(--color-teal) 9%, transparent), transparent 72%),
     linear-gradient(135deg, #000000 0%, #000000 58%, #000000 100%);
   box-shadow: 0 20px 54px #000000, inset 0 1px 0 rgba(216, 224, 223, 0.035);
 }
@@ -283,7 +283,7 @@
   border-color: var(--yz-border-strong);
 }
 .yz-editorial nav[aria-label] button[aria-current="page"] {
-  text-shadow: 0 0 22px color-mix(in srgb, var(--color-silver-silver) 22%, transparent);
+  text-shadow: 0 0 22px color-mix(in srgb, var(--color-teal) 22%, transparent);
 }
 .yz-editorial button:not(:disabled),
 .yz-editorial a {
@@ -292,8 +292,8 @@
 .yz-editorial button:disabled { cursor: not-allowed; }
 .yz-editorial input:focus-visible,
 .yz-editorial select:focus-visible {
-  border-color: color-mix(in srgb, var(--color-silver-silver) 60%, transparent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-silver-silver) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-teal) 60%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-teal) 12%, transparent);
 }
 
 /* Landing — a deliberate opening spread with a quiet illuminated field */
@@ -321,9 +321,9 @@
   box-shadow: inset 0 1px 0 rgba(216, 224, 223, 0.035), 0 8px 24px #000000;
 }
 .yz-editorial [data-editorial-page="quiz"] button.rounded-xl.border:hover:not(:disabled) {
-  border-color: color-mix(in srgb, var(--color-silver-silver) 52%, transparent);
+  border-color: color-mix(in srgb, var(--color-teal) 52%, transparent);
   background:
-    linear-gradient(145deg, color-mix(in srgb, var(--color-silver-silver) 8%, transparent), transparent 64%),
+    linear-gradient(145deg, color-mix(in srgb, var(--color-teal) 8%, transparent), transparent 64%),
     var(--yz-surface-high);
   box-shadow: 0 12px 30px #000000, inset 0 1px 0 rgba(216, 224, 223, 0.055);
   transform: translateY(-2px);
@@ -2039,10 +2039,10 @@
   padding-left: .65rem;
 }
 .yz-editorial .yz-match-result tr.yz-stack-row--shared td {
-  background: color-mix(in srgb, var(--color-silver-silver) 5%, transparent);
+  background: color-mix(in srgb, var(--color-teal) 5%, transparent);
 }
 .yz-editorial .yz-match-result tr.yz-stack-row--shared td:first-child {
-  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--color-silver-silver) 65%, transparent);
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--color-teal) 65%, transparent);
   padding-left: .65rem;
 }
 .yz-editorial .yz-relation-badge {
@@ -2061,40 +2061,40 @@
   border: 1px solid color-mix(in srgb, var(--color-mirror) 48%, transparent);
 }
 .yz-editorial .yz-relation-badge--shared {
-  color: var(--color-silver-silver);
-  background: color-mix(in srgb, var(--color-silver-silver) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-silver-silver) 38%, transparent);
+  color: var(--color-teal);
+  background: color-mix(in srgb, var(--color-teal) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-teal) 38%, transparent);
 }
 
-/* 8 Golden Mirror Pair hero cards */
+/* Mirror Pair hero cards */
 .yz-editorial .yz-golden-pair {
   position: relative;
   overflow: hidden;
   border-radius: 18px !important;
-  border: 1px solid color-mix(in srgb, var(--color-silver-silver) 30%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--color-teal) 30%, transparent) !important;
   background:
-    radial-gradient(ellipse 90% 85% at 50% 0%, color-mix(in srgb, var(--color-silver-silver) 13%, transparent), transparent 72%),
+    radial-gradient(ellipse 90% 85% at 50% 0%, color-mix(in srgb, var(--color-teal) 13%, transparent), transparent 72%),
     linear-gradient(155deg, rgba(216, 224, 223, 0.035), rgba(216, 224, 223, 0.01) 60%),
     #000000 !important;
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-silver-silver) 16%, transparent), 0 10px 28px #000000 !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-teal) 16%, transparent), 0 10px 28px #000000 !important;
   transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
 }
 .yz-editorial .yz-golden-pair:hover,
 .yz-editorial .yz-golden-pair:focus-visible {
   transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--color-silver-silver) 65%, transparent) !important;
+  border-color: color-mix(in srgb, var(--color-teal) 65%, transparent) !important;
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--color-silver-silver) 28%, transparent),
-    0 18px 42px -18px color-mix(in srgb, var(--color-silver-silver) 36%, #000000) !important;
+    inset 0 1px 0 color-mix(in srgb, var(--color-teal) 28%, transparent),
+    0 18px 42px -18px color-mix(in srgb, var(--color-teal) 36%, #000000) !important;
 }
 .yz-editorial .yz-golden-pair[aria-pressed="true"] {
-  border-color: var(--color-silver-silver) !important;
+  border-color: var(--color-teal) !important;
   background:
-    radial-gradient(ellipse 95% 95% at 50% 0%, color-mix(in srgb, var(--color-silver-silver) 22%, transparent), transparent 74%),
-    linear-gradient(155deg, color-mix(in srgb, var(--color-silver-silver) 9%, transparent), #000000) !important;
+    radial-gradient(ellipse 95% 95% at 50% 0%, color-mix(in srgb, var(--color-teal) 22%, transparent), transparent 74%),
+    linear-gradient(155deg, color-mix(in srgb, var(--color-teal) 9%, transparent), #000000) !important;
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--color-silver-silver) 42%, transparent),
-    0 20px 46px -18px color-mix(in srgb, var(--color-silver-silver) 45%, #000000) !important;
+    inset 0 1px 0 color-mix(in srgb, var(--color-teal) 42%, transparent),
+    0 20px 46px -18px color-mix(in srgb, var(--color-teal) 45%, #000000) !important;
 }
 
 
@@ -2109,7 +2109,7 @@
     --color-vellum-elevated: #000000;
     --color-silver: #D8E0DF;
     --color-stone: #D8E0DF;
-    --color-silver-silver: #064F6E;
+    --color-teal: #064F6E;
     --color-mirror: #D8E0DF;
     --yz-muted: #D8E0DF;
     --yz-silver-soft: #064F6E;
@@ -2218,7 +2218,7 @@
     --color-muted: #D8E0DF;
     --color-teal: var(--yz-teal);
     --color-teal-text: var(--yz-teal-bright);
-    --color-silver-silver: var(--yz-teal);
+    --color-teal: var(--yz-teal);
     --color-mirror: #D8E0DF;
     --color-shared: #D8E0DF;
   }
@@ -2968,7 +2968,7 @@
     --color-muted: #D8E0DF;
     --color-teal: #064F6E;
     --color-teal-text: #D8E0DF;
-    --color-silver-silver: #D8E0DF;
+    --color-teal: #D8E0DF;
     --color-mirror: #D8E0DF;
     --yz-black: #000000;
     --yz-charcoal: #000000;
@@ -3083,7 +3083,7 @@
     --color-muted: #D8E0DF;
     --color-teal: #064F6E;
     --color-teal-text: #D8E0DF;
-    --color-silver-silver: #064F6E;
+    --color-teal: #064F6E;
     --color-mirror: #D8E0DF;
 
     --yz-black: #000000;
