@@ -844,7 +844,7 @@ export function CompatibilityView({
 
       {mode === 'studio' ? (
         <>
-          {/* 8 Golden Mirror Pairs: tactile tarot collector cards with distinct mirror cyan glow */}
+          {/* Mirror Pairs: tactile editorial cards with restrained Deep Teal accents */}
           <section className="space-y-4">
             <SectionHeader
               title={compatCopy.mirrorPairsHeading}
