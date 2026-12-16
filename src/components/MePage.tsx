@@ -297,14 +297,9 @@ export function MePage({
                       strokeWidth={2.2}
                       className="w-8 h-8 text-teal-text shrink-0"
                     />
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="font-mono text-[11px] tracking-[0.14em] text-muted">
-                        {MBTI_ARCANA_NUMERAL[matchCode]}
-                      </span>
-                      <span className="font-sans text-2xl font-medium text-ivory leading-none">
-                        {matchCode}
-                      </span>
-                    </div>
+                    <span className="font-sans text-2xl font-medium text-ivory leading-none">
+                      {matchCode}
+                    </span>
                   </div>
                   <EditorialIcon name="external" size={16} className="text-stone shrink-0" />
                 </div>
