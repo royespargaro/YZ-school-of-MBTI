@@ -33,8 +33,8 @@ function buildTypeCardCanvas(
   ctx.fillRect(40, 40, width - 80, height - 80);
 
   const glowGrad = ctx.createRadialGradient(width - 140, 80, 20, width - 140, 80, 520);
-  glowGrad.addColorStop(0, 'rgba(6, 79, 110, 0.28)');
-  glowGrad.addColorStop(1, 'rgba(6, 79, 110, 0)');
+  glowGrad.addColorStop(0, 'rgb(11, 106, 137, 0.28)');
+  glowGrad.addColorStop(1, 'rgb(11, 106, 137, 0)');
   ctx.fillStyle = glowGrad;
   ctx.fillRect(40, 40, width - 80, height - 80);
 
@@ -44,7 +44,7 @@ function buildTypeCardCanvas(
 
   // Top deep-teal to silver rule
   const ruleGrad = ctx.createLinearGradient(40, 0, width - 40, 0);
-  ruleGrad.addColorStop(0, '#064F6E');
+  ruleGrad.addColorStop(0, '#0B6A89');
   ruleGrad.addColorStop(0.5, '#D8E0DF');
   ruleGrad.addColorStop(1, '#D8E0DF');
   ctx.fillStyle = ruleGrad;
