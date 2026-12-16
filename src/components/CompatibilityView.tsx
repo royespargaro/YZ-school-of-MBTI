@@ -60,7 +60,7 @@ function mirrorOf(fn: FunctionCode): FunctionCode {
 function getMatrixCellStyle(pct: number, isSelected: boolean, isCrosshair: boolean) {
   if (isSelected) {
     return {
-      backgroundColor: '#064F6E',
+      backgroundColor: '#0B6A89',
       color: '#D8E0DF',
       boxShadow: 'inset 0 0 0 1.5px #D8E0DF',
     };
@@ -266,7 +266,7 @@ export function CompatibilityView({
             onClick={() => setMode('studio')}
             className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-md transition-all duration-150 ${
               mode === 'studio'
-                ? 'bg-teal text-silver font-semibold shadow-[0_0_20px_rgba(6, 79, 110, 0.45)] border border-teal-text/40'
+                ? 'bg-teal text-silver font-semibold shadow-[0_0_20px_rgb(11, 106, 137, 0.45)] border border-teal-text/40'
                 : 'text-stone hover:text-silver hover:bg-silver/[0.04]'
             }`}
           >
@@ -279,7 +279,7 @@ export function CompatibilityView({
             onClick={() => setMode('matrix')}
             className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-md transition-all duration-150 ${
               mode === 'matrix'
-                ? 'bg-teal text-silver font-semibold shadow-[0_0_20px_rgba(6, 79, 110, 0.45)] border border-teal-text/40'
+                ? 'bg-teal text-silver font-semibold shadow-[0_0_20px_rgb(11, 106, 137, 0.45)] border border-teal-text/40'
                 : 'text-stone hover:text-silver hover:bg-silver/[0.04]'
             }`}
           >
@@ -795,7 +795,7 @@ export function CompatibilityView({
                       onClick={() => setActiveAxisIdx(isFocused ? null : idx)}
                       className={`min-h-[44px] px-2.5 py-2 text-center border rounded-lg transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text ${
                         isFocused
-                          ? 'border-teal-text bg-teal/30 shadow-[0_0_20px_rgba(6, 79, 110, 0.35)]'
+                          ? 'border-teal-text bg-teal/30 shadow-[0_0_20px_rgb(11, 106, 137, 0.35)]'
                           : 'border-silver/14 bg-ink/45 hover:border-teal-text/45 hover:bg-vellum-elevated/70'
                       }`}
                     >
