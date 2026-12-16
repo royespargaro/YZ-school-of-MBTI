@@ -40,7 +40,7 @@ export function EngravedPlate({ lang, prominent = true }: EngravedPlateProps) {
   return (
     <div
       aria-hidden="true"
-      className={`yz-engraved-plate no-print pointer-events-none select-none absolute top-0 right-0 z-0 w-[320px] sm:w-[480px] md:w-[600px] h-[270px] sm:h-[360px] md:h-[420px] overflow-hidden transition-opacity duration-300 [mask-image:radial-gradient(ellipse_92%_90%_at_76%_30%,#000_46%,rgba(0,0,0,0.45)_74%,transparent_98%)] ${
+      className={`yz-engraved-plate no-print pointer-events-none select-none absolute top-0 right-0 z-0 w-[320px] sm:w-[480px] md:w-[600px] h-[270px] sm:h-[360px] md:h-[420px] overflow-hidden transition-opacity duration-300 [mask-image:radial-gradient(ellipse_92%_90%_at_76%_30%,#000_46%,#000000_74%,transparent_98%)] ${
         prominent ? 'opacity-75 sm:opacity-100' : 'opacity-40 sm:opacity-48'
       }`}
     >
@@ -88,7 +88,7 @@ export function EngravedPlate({ lang, prominent = true }: EngravedPlateProps) {
             ))}
           </g>
 
-          <g fill="none" stroke="var(--color-ivory)" strokeWidth="0.7">
+          <g fill="none" stroke="var(--color-silver)" strokeWidth="0.7">
             {OFFSETS.map((dy, idx) => (
               <path
                 key={`low-${dy}`}
@@ -102,7 +102,7 @@ export function EngravedPlate({ lang, prominent = true }: EngravedPlateProps) {
           <g transform="translate(360 12)">
             <path d={JUNG_SILHOUETTE} fill="var(--color-ink)" fillOpacity="0.88" />
             <g clipPath={`url(#${clipId})`}>
-              <g fill="none" stroke="var(--color-ivory)" strokeWidth="0.7">
+              <g fill="none" stroke="var(--color-silver)" strokeWidth="0.7">
                 {HATCH_LINES.map((y) => (
                   <path key={y} d={`M50 ${y.toFixed(1)}q100 33.6 200 -21.6`} opacity="0.42" />
                 ))}
@@ -118,7 +118,7 @@ export function EngravedPlate({ lang, prominent = true }: EngravedPlateProps) {
               </g>
             </g>
 
-            <g fill="none" stroke="var(--color-ivory)" strokeLinecap="round" strokeWidth="1.45">
+            <g fill="none" stroke="var(--color-silver)" strokeLinecap="round" strokeWidth="1.45">
               <path d="M96 132q12-7 28-2M103 141q7-3 13 0" />
               <circle cx="110" cy="145" r="13" stroke="var(--color-teal-text)" strokeWidth="1.4" />
               <path d="M123 142q22-8 55 4M97 143l-6-2" stroke="var(--color-teal-text)" strokeWidth="1.35" />
@@ -135,7 +135,7 @@ export function EngravedPlate({ lang, prominent = true }: EngravedPlateProps) {
 
             <path
               fill="none"
-              stroke="var(--color-ivory)"
+              stroke="var(--color-silver)"
               strokeWidth="1.15"
               opacity="0.52"
               d="M56 208c-14-14 8-22-4-38s4-26 0-40"
