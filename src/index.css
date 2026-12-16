@@ -3296,3 +3296,119 @@
   .yz-editorial .yz-match-selector,
   .yz-editorial .yz-golden-pair { transition: none !important; }
 }
+
+
+/* Final direction: true black canvas; each type keeps its own identity colour. */
+@layer base {
+  :root {
+    --color-ink: #000000;
+    --yz-black: #000000;
+    --yz-ink: #000000;
+  }
+  html, body {
+    background: #000000 !important;
+    background-color: #000000 !important;
+  }
+  body {
+    background-image:
+      radial-gradient(ellipse 78% 52% at 82% 0%, rgba(6,79,110,.16), transparent 72%),
+      linear-gradient(180deg, #000000 0%, #030506 58%, #000000 100%) !important;
+  }
+}
+.yz-editorial {
+  --yz-ink: #000000;
+  --yz-surface: #080B0C;
+  --yz-surface-raised: #0D1214;
+  --yz-surface-high: #131B1E;
+  --yz-paper: #F5ECC2;
+  --yz-muted: #C9C4AA;
+  background-color: #000000;
+  color: #F5ECC2;
+}
+.yz-editorial .yz-home-hero,
+.yz-editorial .yz-result-plate,
+.yz-editorial .yz-type-plate,
+.yz-editorial .compatibility-hero,
+.yz-editorial .yz-match-result,
+.yz-editorial .yz-golden-pair {
+  background:
+    radial-gradient(ellipse 82% 105% at 8% 0%, rgba(6,79,110,.19), transparent 72%),
+    linear-gradient(145deg, #11191C 0%, #080B0C 58%, #000000 100%) !important;
+  border-color: rgba(245,236,194,.15) !important;
+}
+
+/* Restore the established individual palette for all 16 types. */
+.yz-editorial {
+  --color-type-intj: #8A9BB8;
+  --color-type-intp: #7FA2A3;
+  --color-type-entj: #C79348;
+  --color-type-entp: #9E89AD;
+  --color-type-infj: #9A8BA8;
+  --color-type-infp: #7E9E8E;
+  --color-type-enfj: #B88173;
+  --color-type-enfp: #C79763;
+  --color-type-istj: #7D8EA3;
+  --color-type-isfj: #899C82;
+  --color-type-estj: #B38D59;
+  --color-type-esfj: #B08389;
+  --color-type-istp: #779994;
+  --color-type-isfp: #B58669;
+  --color-type-estp: #B57263;
+  --color-type-esfp: #C7A258;
+}
+.yz-editorial [data-mbti='INTJ'] { --type-accent: #8A9BB8 !important; }
+.yz-editorial [data-mbti='INTP'] { --type-accent: #7FA2A3 !important; }
+.yz-editorial [data-mbti='ENTJ'] { --type-accent: #C79348 !important; }
+.yz-editorial [data-mbti='ENTP'] { --type-accent: #9E89AD !important; }
+.yz-editorial [data-mbti='INFJ'] { --type-accent: #9A8BA8 !important; }
+.yz-editorial [data-mbti='INFP'] { --type-accent: #7E9E8E !important; }
+.yz-editorial [data-mbti='ENFJ'] { --type-accent: #B88173 !important; }
+.yz-editorial [data-mbti='ENFP'] { --type-accent: #C79763 !important; }
+.yz-editorial [data-mbti='ISTJ'] { --type-accent: #7D8EA3 !important; }
+.yz-editorial [data-mbti='ISFJ'] { --type-accent: #899C82 !important; }
+.yz-editorial [data-mbti='ESTJ'] { --type-accent: #B38D59 !important; }
+.yz-editorial [data-mbti='ESFJ'] { --type-accent: #B08389 !important; }
+.yz-editorial [data-mbti='ISTP'] { --type-accent: #779994 !important; }
+.yz-editorial [data-mbti='ISFP'] { --type-accent: #B58669 !important; }
+.yz-editorial [data-mbti='ESTP'] { --type-accent: #B57263 !important; }
+.yz-editorial [data-mbti='ESFP'] { --type-accent: #C7A258 !important; }
+
+/* Restrained type glow: a soft halo at the edge, never a neon flood. */
+.yz-editorial [data-mbti] {
+  --component-accent: var(--type-accent);
+}
+.yz-editorial .yz-type-card[data-mbti],
+.yz-editorial [data-editorial-page="types"] .tarot-card[data-mbti],
+.yz-editorial [data-editorial-page="me"] article > header[data-mbti],
+.yz-editorial .yz-match-selector [data-mbti],
+.yz-editorial .yz-match-result [data-mbti] {
+  border-color: color-mix(in srgb, var(--type-accent) 30%, rgba(245,236,194,.08)) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--type-accent) 8%, transparent),
+    0 0 22px color-mix(in srgb, var(--type-accent) 9%, transparent),
+    inset 0 1px 0 rgba(245,236,194,.035) !important;
+}
+.yz-editorial .yz-type-card[data-mbti]:hover,
+.yz-editorial [data-editorial-page="types"] .tarot-card[data-mbti]:hover,
+.yz-editorial [data-editorial-page="me"] article > header[data-mbti]:hover {
+  border-color: color-mix(in srgb, var(--type-accent) 58%, transparent) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--type-accent) 12%, transparent),
+    0 0 30px color-mix(in srgb, var(--type-accent) 15%, transparent),
+    0 14px 34px rgba(0,0,0,.48),
+    inset 0 1px 0 rgba(245,236,194,.05) !important;
+}
+.yz-editorial [data-mbti] svg {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--type-accent) 24%, transparent));
+}
+.yz-editorial [data-mbti] [class*="text-amber"],
+.yz-editorial [data-mbti] [class*="text-gold"],
+.yz-editorial [data-mbti] [class*="text-yellow"] {
+  color: var(--type-accent) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .yz-editorial .yz-type-card[data-mbti],
+  .yz-editorial [data-editorial-page="types"] .tarot-card[data-mbti] {
+    transition: none !important;
+  }
+}
