@@ -3573,16 +3573,30 @@
 }
 
 /* Final semantic surface fixes: silver utilities stay silver, teal utilities stay teal. */
-.yz-editorial [class*="bg-silver"] {
+.yz-editorial .bg-silver,
+.yz-editorial [class~="bg-silver"] {
   background-color: #D8E0DF !important;
   color: #000000 !important;
 }
-.yz-editorial [class*="bg-silver"] * { color: #000000 !important; }
-.yz-editorial [class*="bg-teal"] {
+.yz-editorial .bg-silver *,
+.yz-editorial [class~="bg-silver"] * { color: #000000 !important; }
+.yz-editorial .bg-teal,
+.yz-editorial [class~="bg-teal"] {
   background-color: #0B6A89 !important;
   color: #D8E0DF !important;
 }
-.yz-editorial [class*="bg-teal"] * { color: #D8E0DF !important; }
+.yz-editorial .bg-teal *,
+.yz-editorial [class~="bg-teal"] * { color: #D8E0DF !important; }
+.yz-editorial [class*="bg-teal/"] {
+  background-color: rgba(11, 106, 137, 0.2) !important;
+  color: #D8E0DF !important;
+}
+.yz-editorial [class*="bg-teal/"] * { color: #D8E0DF !important; }
+.yz-editorial [class*="bg-silver/"] {
+  background-color: rgba(216, 224, 223, 0.12) !important;
+  color: #D8E0DF !important;
+}
+.yz-editorial [class*="bg-silver/"] * { color: #D8E0DF !important; }
 .yz-editorial .yz-relation-badge--shared {
   color: #D8E0DF !important;
 }
