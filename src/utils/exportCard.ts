@@ -33,8 +33,8 @@ function buildTypeCardCanvas(
   ctx.fillRect(40, 40, width - 80, height - 80);
 
   const glowGrad = ctx.createRadialGradient(width - 140, 80, 20, width - 140, 80, 520);
-  glowGrad.addColorStop(0, 'rgb(11, 106, 137, 0.28)');
-  glowGrad.addColorStop(1, 'rgb(11, 106, 137, 0)');
+  glowGrad.addColorStop(0, 'rgba(11, 106, 137, 0.28)');
+  glowGrad.addColorStop(1, 'rgba(11, 106, 137, 0)');
   ctx.fillStyle = glowGrad;
   ctx.fillRect(40, 40, width - 80, height - 80);
 
