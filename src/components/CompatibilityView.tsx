@@ -61,8 +61,8 @@ function getMatrixCellStyle(pct: number, isSelected: boolean, isCrosshair: boole
   if (isSelected) {
     return {
       backgroundColor: '#064F6E',
-      color: '#F5ECC2',
-      boxShadow: 'inset 0 0 0 1.5px #66C4CF',
+      color: '#D8E0DF',
+      boxShadow: 'inset 0 0 0 1.5px #D8E0DF',
     };
   }
   if (pct >= 90) {
@@ -77,10 +77,10 @@ function getMatrixCellStyle(pct: number, isSelected: boolean, isCrosshair: boole
   const shadeMix = Math.round(normalized * 26);
   const crosshairBump = isCrosshair ? 10 : 0;
   return {
-    backgroundColor: `color-mix(in srgb, var(--color-ivory) ${
+    backgroundColor: `color-mix(in srgb, var(--color-silver) ${
       shadeMix + crosshairBump
     }%, var(--color-vellum))`,
-    color: pct >= 84 ? 'var(--color-ivory)' : 'var(--color-stone)',
+    color: pct >= 84 ? 'var(--color-silver)' : 'var(--color-stone)',
   };
 }
 
@@ -230,13 +230,13 @@ export function CompatibilityView({
       <header className="relative pb-6 space-y-4">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-teal-text/50 via-ivory/15 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-teal-text/50 via-silver/15 to-transparent"
         />
         <div className="space-y-2">
           <div className="flex items-center gap-2">
             <h1
               tabIndex={-1}
-              className="font-serif text-[clamp(1.75rem,4.5vw,2.5rem)] font-medium text-ivory leading-tight focus:outline-none"
+              className="font-serif text-[clamp(1.75rem,4.5vw,2.5rem)] font-medium text-silver leading-tight focus:outline-none"
             >
               {compatCopy.title}
             </h1>
@@ -245,7 +245,7 @@ export function CompatibilityView({
               onClick={() => setMethodologyOpen(true)}
               aria-label={compatCopy.modelDetailsToggle}
               title={compatCopy.modelDetailsToggle}
-              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-md text-stone hover:text-ivory hover:bg-vellum-elevated/80 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-md text-stone hover:text-silver hover:bg-vellum-elevated/80 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
             >
               <Info className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -258,7 +258,7 @@ export function CompatibilityView({
         <div
           role="group"
           aria-label={compatCopy.modeAria}
-          className="grid grid-cols-2 sm:inline-flex items-center w-full sm:w-auto border border-ivory/15 rounded-lg bg-vellum/75 backdrop-blur-md p-1 gap-1"
+          className="grid grid-cols-2 sm:inline-flex items-center w-full sm:w-auto border border-silver/15 rounded-lg bg-vellum/75 backdrop-blur-md p-1 gap-1"
         >
           <button
             type="button"
@@ -266,8 +266,8 @@ export function CompatibilityView({
             onClick={() => setMode('studio')}
             className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-md transition-all duration-150 ${
               mode === 'studio'
-                ? 'bg-teal text-ivory font-semibold shadow-[0_0_20px_rgba(6,79,110,0.45)] border border-teal-text/40'
-                : 'text-stone hover:text-ivory hover:bg-ivory/[0.04]'
+                ? 'bg-teal text-silver font-semibold shadow-[0_0_20px_rgba(6, 79, 110, 0.45)] border border-teal-text/40'
+                : 'text-stone hover:text-silver hover:bg-silver/[0.04]'
             }`}
           >
             <Sparkles className="w-4 h-4" aria-hidden="true" />
@@ -279,8 +279,8 @@ export function CompatibilityView({
             onClick={() => setMode('matrix')}
             className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-md transition-all duration-150 ${
               mode === 'matrix'
-                ? 'bg-teal text-ivory font-semibold shadow-[0_0_20px_rgba(6,79,110,0.45)] border border-teal-text/40'
-                : 'text-stone hover:text-ivory hover:bg-ivory/[0.04]'
+                ? 'bg-teal text-silver font-semibold shadow-[0_0_20px_rgba(6, 79, 110, 0.45)] border border-teal-text/40'
+                : 'text-stone hover:text-silver hover:bg-silver/[0.04]'
             }`}
           >
             <Grid3X3 className="w-4 h-4" aria-hidden="true" />
@@ -294,7 +294,7 @@ export function CompatibilityView({
         <div className="yz-match-selectors grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-2.5 items-stretch">
           <div
             data-mbti={typeA}
-            className="yz-match-selector relative overflow-hidden min-w-0 p-4 sm:p-6 rounded-xl border border-ivory/15 backdrop-blur-md flex flex-col justify-between gap-3"
+            className="yz-match-selector relative overflow-hidden min-w-0 p-4 sm:p-6 rounded-xl border border-silver/15 backdrop-blur-md flex flex-col justify-between gap-3"
           >
             <div className="relative flex items-center justify-between gap-2">
               <label
@@ -307,7 +307,7 @@ export function CompatibilityView({
                 <button
                   type="button"
                   onClick={() => onChangeTypeA(userResultCode)}
-                  className="min-h-[44px] -my-2 inline-flex items-center text-[12px] sm:text-[13px] font-medium text-teal-text hover:text-ivory hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
+                  className="min-h-[44px] -my-2 inline-flex items-center text-[12px] sm:text-[13px] font-medium text-teal-text hover:text-silver hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
                 >
                   {compatCopy.useMyResult} ({userResultCode})
                 </button>
@@ -318,13 +318,13 @@ export function CompatibilityView({
               <MbtiEmblem
                 code={typeA}
                 strokeWidth={2.2}
-                className="w-9 h-9 text-[color-mix(in_srgb,var(--type-accent)_78%,var(--color-ivory))] shrink-0"
+                className="w-9 h-9 text-[color-mix(in_srgb,var(--type-accent)_78%,var(--color-silver))] shrink-0"
               />
               <select
                 id="compat-type-a"
                 value={typeA}
                 onChange={(e) => onChangeTypeA(e.target.value as MbtiCode)}
-                className="w-full min-w-0 min-h-[44px] px-3 py-2 bg-vellum/90 border border-ivory/15 rounded-lg text-ivory font-serif text-lg sm:text-xl focus-visible:outline-2 focus-visible:outline-teal-text"
+                className="w-full min-w-0 min-h-[44px] px-3 py-2 bg-vellum/90 border border-silver/15 rounded-lg text-silver font-serif text-lg sm:text-xl focus-visible:outline-2 focus-visible:outline-teal-text"
               >
                 {ALL_CODES_ALPHA.map((code) => (
                   <option key={code} value={code}>
@@ -341,7 +341,7 @@ export function CompatibilityView({
               onClick={handleSwap}
               aria-label={compatCopy.swap}
               title={compatCopy.swap}
-              className="yz-match-swap min-w-[44px] min-h-[44px] w-full sm:w-11 sm:h-11 inline-flex items-center justify-center gap-2 px-3 border border-ivory/18 rounded-xl bg-vellum-elevated/70 backdrop-blur-md text-stone hover:text-ivory hover:border-teal-text/60 hover:bg-teal/25 active:scale-95 transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
+              className="yz-match-swap min-w-[44px] min-h-[44px] w-full sm:w-11 sm:h-11 inline-flex items-center justify-center gap-2 px-3 border border-silver/18 rounded-xl bg-vellum-elevated/70 backdrop-blur-md text-stone hover:text-silver hover:border-teal-text/60 hover:bg-teal/25 active:scale-95 transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
             >
               <EditorialIcon name="mirror" size={16} className="shrink-0" />
               <span className="sm:hidden text-[13px] font-medium">{compatCopy.swap}</span>
@@ -350,7 +350,7 @@ export function CompatibilityView({
 
           <div
             data-mbti={typeB}
-            className="yz-match-selector relative overflow-hidden min-w-0 p-4 sm:p-6 rounded-xl border border-ivory/15 backdrop-blur-md flex flex-col justify-between gap-3"
+            className="yz-match-selector relative overflow-hidden min-w-0 p-4 sm:p-6 rounded-xl border border-silver/15 backdrop-blur-md flex flex-col justify-between gap-3"
           >
             <label
               htmlFor="compat-type-b"
@@ -363,13 +363,13 @@ export function CompatibilityView({
               <MbtiEmblem
                 code={typeB}
                 strokeWidth={2.2}
-                className="w-9 h-9 text-[color-mix(in_srgb,var(--type-accent)_78%,var(--color-ivory))] shrink-0"
+                className="w-9 h-9 text-[color-mix(in_srgb,var(--type-accent)_78%,var(--color-silver))] shrink-0"
               />
               <select
                 id="compat-type-b"
                 value={typeB}
                 onChange={(e) => onChangeTypeB(e.target.value as MbtiCode)}
-                className="w-full min-w-0 min-h-[44px] px-3 py-2 bg-vellum/90 border border-ivory/15 rounded-lg text-ivory font-serif text-lg sm:text-xl focus-visible:outline-2 focus-visible:outline-teal-text"
+                className="w-full min-w-0 min-h-[44px] px-3 py-2 bg-vellum/90 border border-silver/15 rounded-lg text-silver font-serif text-lg sm:text-xl focus-visible:outline-2 focus-visible:outline-teal-text"
               >
                 {ALL_CODES_ALPHA.map((code) => (
                   <option key={code} value={code}>
@@ -382,10 +382,10 @@ export function CompatibilityView({
         </div>
 
         {mode === 'studio' && (
-          <div className="yz-match-result compatibility-hero relative isolate min-w-0 overflow-hidden rounded-xl border border-ivory/15 px-4 py-5 sm:px-8 sm:py-8 space-y-6 sm:space-y-7 backdrop-blur-md">
+          <div className="yz-match-result compatibility-hero relative isolate min-w-0 overflow-hidden rounded-xl border border-silver/15 px-4 py-5 sm:px-8 sm:py-8 space-y-6 sm:space-y-7 backdrop-blur-md">
             <div aria-hidden="true" className="compatibility-hero__glow pointer-events-none absolute inset-0 -z-10" />
 
-            <div className="flex items-center justify-between gap-3 border-b border-ivory/12 pb-3.5">
+            <div className="flex items-center justify-between gap-3 border-b border-silver/12 pb-3.5">
               <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] uppercase text-teal-text">
                 Compatibility study
               </span>
@@ -407,7 +407,7 @@ export function CompatibilityView({
                     <MbtiEmblem code={typeA} strokeWidth={1.85} className="w-7 h-7 sm:w-9 sm:h-9" />
                   </button>
                   <div className="min-w-0">
-                    <div className="font-serif text-[clamp(1.65rem,6vw,3.15rem)] leading-[0.94] tracking-tight text-ivory">
+                    <div className="font-serif text-[clamp(1.65rem,6vw,3.15rem)] leading-[0.94] tracking-tight text-silver">
                       {typeA}
                     </div>
                     <div className="mt-1 text-xs sm:text-sm text-stone leading-snug break-words">
@@ -427,7 +427,7 @@ export function CompatibilityView({
                     <MbtiEmblem code={typeB} strokeWidth={1.85} className="w-7 h-7 sm:w-9 sm:h-9" />
                   </button>
                   <div className="min-w-0">
-                    <div className="font-serif text-[clamp(1.65rem,6vw,3.15rem)] leading-[0.94] tracking-tight text-ivory">
+                    <div className="font-serif text-[clamp(1.65rem,6vw,3.15rem)] leading-[0.94] tracking-tight text-silver">
                       {typeB}
                     </div>
                     <div className="mt-1 text-xs sm:text-sm text-stone leading-snug break-words">
@@ -452,7 +452,7 @@ export function CompatibilityView({
                 </div>
               </div>
 
-              <div className="compatibility-hero__score yz-match-result__score self-stretch flex flex-col justify-center md:text-right md:pl-7 md:border-l border-ivory/12">
+              <div className="compatibility-hero__score yz-match-result__score self-stretch flex flex-col justify-center md:text-right md:pl-7 md:border-l border-silver/12">
                 <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-stone">
                   Match index
                 </span>
@@ -462,16 +462,16 @@ export function CompatibilityView({
                   }`}
                 >
                   {scorePct}
-                  <span className="text-[0.5em] text-ivory/85">%</span>
+                  <span className="text-[0.5em] text-silver/85">%</span>
                 </span>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-ivory/12 pt-3">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-silver/12 pt-3">
               <button
                 type="button"
                 onClick={() => onSelectType(typeA)}
-                className="min-h-[44px] inline-flex items-center gap-1 text-[12px] font-medium text-stone hover:text-ivory underline underline-offset-4 cursor-pointer whitespace-nowrap"
+                className="min-h-[44px] inline-flex items-center gap-1 text-[12px] font-medium text-stone hover:text-silver underline underline-offset-4 cursor-pointer whitespace-nowrap"
               >
                 {typeA} · {compatCopy.openProfile}
                 <EditorialIcon name="external" size={16} />
@@ -480,7 +480,7 @@ export function CompatibilityView({
                 <button
                   type="button"
                   onClick={() => onSelectType(typeB)}
-                  className="min-h-[44px] inline-flex items-center gap-1 text-[12px] font-medium text-stone hover:text-ivory underline underline-offset-4 cursor-pointer whitespace-nowrap"
+                  className="min-h-[44px] inline-flex items-center gap-1 text-[12px] font-medium text-stone hover:text-silver underline underline-offset-4 cursor-pointer whitespace-nowrap"
                 >
                   {typeB} · {compatCopy.openProfile}
                   <EditorialIcon name="external" size={16} />
@@ -489,19 +489,19 @@ export function CompatibilityView({
             </div>
 
             {/* 3 Key Pair Metrics: Clean, layered translucent metric plates on desktop & mobile */}
-            <div className="yz-match-metrics grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5 border-t border-ivory/12 pt-5 min-w-0">
+            <div className="yz-match-metrics grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5 border-t border-silver/12 pt-5 min-w-0">
               {/* Shared Letters */}
-              <div className="yz-match-metric yz-match-metric--letters relative overflow-hidden rounded-lg border border-ivory/14 p-3.5 sm:p-4 flex flex-col justify-between gap-2">
+              <div className="yz-match-metric yz-match-metric--letters relative overflow-hidden rounded-lg border border-silver/14 p-3.5 sm:p-4 flex flex-col justify-between gap-2">
                 <div className="flex items-baseline justify-between gap-3 min-w-0">
                   <span className="text-[12px] sm:text-[13px] font-medium text-stone truncate">
                     {compatCopy.sharedLetters}
                   </span>
-                  <span className="font-serif text-xl sm:text-2xl font-semibold text-ivory tabular-nums leading-none shrink-0">
+                  <span className="font-serif text-xl sm:text-2xl font-semibold text-silver tabular-nums leading-none shrink-0">
                     {sharedLetters.length} / 4
                   </span>
                 </div>
                 <div className="space-y-1">
-                  <p className="font-mono text-[13px] tracking-[0.06em] font-medium text-ivory/95">
+                  <p className="font-mono text-[13px] tracking-[0.06em] font-medium text-silver/95">
                     {sharedLetters.length > 0 ? sharedLetters.join(' · ') : compatCopy.noneLabel}
                   </p>
                   <p className="text-[12px] sm:text-[13px] text-stone/90 leading-snug">
@@ -511,24 +511,24 @@ export function CompatibilityView({
               </div>
 
               {/* Shared Functions */}
-              <div className="yz-match-metric yz-match-metric--shared relative overflow-hidden rounded-lg border border-ivory/16 p-3.5 sm:p-4 flex flex-col justify-between gap-2">
+              <div className="yz-match-metric yz-match-metric--shared relative overflow-hidden rounded-lg border border-silver/16 p-3.5 sm:p-4 flex flex-col justify-between gap-2">
                 <div className="flex items-baseline justify-between gap-3 min-w-0">
                   <span className="text-[12px] sm:text-[13px] font-medium text-stone truncate">
                     {compatCopy.sharedFuncs}
                   </span>
-                  <span className="font-serif text-xl sm:text-2xl font-semibold text-ivory tabular-nums leading-none shrink-0">
+                  <span className="font-serif text-xl sm:text-2xl font-semibold text-silver tabular-nums leading-none shrink-0">
                     {stackMetrics.sharedFunctions.length} / 4
                   </span>
                 </div>
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[13px]">
-                    <span className="font-mono tracking-[0.04em] font-medium text-ivory/95">
+                    <span className="font-mono tracking-[0.04em] font-medium text-silver/95">
                       {stackMetrics.sharedFunctions.length > 0
                         ? stackMetrics.sharedFunctions.join(' · ')
                         : compatCopy.noneLabel}
                     </span>
                     {stackMetrics.sameSlotShared.length > 0 && (
-                      <span className="text-[12px] text-ivory/80">
+                      <span className="text-[12px] text-silver/80">
                         · {stackMetrics.sameSlotShared.length}/4 {compatCopy.sameSlotNote}
                       </span>
                     )}
@@ -539,7 +539,7 @@ export function CompatibilityView({
                 </div>
               </div>
 
-              {/* Mirror Functions — Distinct Luminous Sea-Glass Cyan (#66C4CF) */}
+              {/* Mirror Functions — Distinct Luminous Sea-Glass Cyan (#D8E0DF) */}
               <div className="yz-match-metric yz-match-metric--mirror relative overflow-hidden rounded-lg border p-3.5 sm:p-4 flex flex-col justify-between gap-2">
                 <div className="flex items-baseline justify-between gap-3 min-w-0">
                   <span className="inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] font-semibold text-[var(--color-mirror)] truncate">
@@ -574,7 +574,7 @@ export function CompatibilityView({
             </div>
 
             {/* Aligned 4-row Cognitive Stack Comparison: Dedicated Mobile Card Rows + Desktop Table */}
-            <div className="yz-match-stack-table border-t border-ivory/12 pt-5">
+            <div className="yz-match-stack-table border-t border-silver/12 pt-5">
               {/* Mobile-first touch stack comparison (< 640px) */}
               <div className="sm:hidden space-y-2.5">
                 {stackA.map((fnA, idx) => {
@@ -595,7 +595,7 @@ export function CompatibilityView({
                           ? 'yz-stack-mobile-row--mirror'
                           : identical
                           ? 'yz-stack-mobile-row--shared'
-                          : 'border-ivory/12 bg-ink/40'
+                          : 'border-silver/12 bg-ink/40'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -623,10 +623,10 @@ export function CompatibilityView({
                           <button
                             type="button"
                             onClick={() => onOpenFunction(fnA)}
-                            className="min-h-[44px] min-w-0 flex flex-col justify-center rounded-md px-2 py-1 text-left hover:bg-ivory/[0.05] active:scale-[0.98] transition-all cursor-pointer"
+                            className="min-h-[44px] min-w-0 flex flex-col justify-center rounded-md px-2 py-1 text-left hover:bg-silver/[0.05] active:scale-[0.98] transition-all cursor-pointer"
                           >
                             <span className="font-mono text-[10px] text-muted">{typeA}</span>
-                            <span className="font-serif text-base font-semibold text-ivory leading-tight">
+                            <span className="font-serif text-base font-semibold text-silver leading-tight">
                               {fnA}{' '}
                               <span className="font-sans text-[11px] font-normal text-stone">
                                 · {FUNCTIONS[fnA].name[lang]}
@@ -636,7 +636,7 @@ export function CompatibilityView({
                         ) : (
                           <div className="min-w-0 px-2 py-1">
                             <span className="font-mono text-[10px] text-muted block">{typeA}</span>
-                            <span className="font-serif text-base font-semibold text-ivory">
+                            <span className="font-serif text-base font-semibold text-silver">
                               {fnA}
                             </span>
                           </div>
@@ -647,7 +647,7 @@ export function CompatibilityView({
                             mirrored
                               ? 'text-[var(--color-mirror)]'
                               : identical
-                              ? 'text-ivory'
+                              ? 'text-silver'
                               : 'text-muted'
                           }`}
                           aria-hidden="true"
@@ -659,10 +659,10 @@ export function CompatibilityView({
                           <button
                             type="button"
                             onClick={() => onOpenFunction(fnB)}
-                            className="min-h-[44px] min-w-0 flex flex-col justify-center items-end rounded-md px-2 py-1 text-right hover:bg-ivory/[0.05] active:scale-[0.98] transition-all cursor-pointer"
+                            className="min-h-[44px] min-w-0 flex flex-col justify-center items-end rounded-md px-2 py-1 text-right hover:bg-silver/[0.05] active:scale-[0.98] transition-all cursor-pointer"
                           >
                             <span className="font-mono text-[10px] text-muted">{typeB}</span>
-                            <span className="font-serif text-base font-semibold text-ivory leading-tight">
+                            <span className="font-serif text-base font-semibold text-silver leading-tight">
                               <span className="font-sans text-[11px] font-normal text-stone">
                                 {FUNCTIONS[fnB].name[lang]} ·{' '}
                               </span>
@@ -672,7 +672,7 @@ export function CompatibilityView({
                         ) : (
                           <div className="min-w-0 px-2 py-1 text-right">
                             <span className="font-mono text-[10px] text-muted block">{typeB}</span>
-                            <span className="font-serif text-base font-semibold text-ivory">
+                            <span className="font-serif text-base font-semibold text-silver">
                               {fnB}
                             </span>
                           </div>
@@ -686,14 +686,14 @@ export function CompatibilityView({
               {/* Desktop / Tablet 4-column comparison table */}
               <table className="hidden sm:table w-full border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-ivory/12 text-[13px] font-medium text-stone">
+                  <tr className="border-b border-silver/12 text-[13px] font-medium text-stone">
                     <th className="py-2 pr-3 font-medium">{compatCopy.tableRole}</th>
                     <th className="py-2 px-3 font-medium">{typeA}</th>
                     <th className="py-2 px-3 font-medium">{compatCopy.tableRelation}</th>
                     <th className="py-2 pl-3 font-medium text-right">{typeB}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-ivory/10 text-[15px]">
+                <tbody className="divide-y divide-silver/10 text-[15px]">
                   {stackA.map((fnA, idx) => {
                     const fnB = stackB[idx];
                     const identical = fnA === fnB;
@@ -719,7 +719,7 @@ export function CompatibilityView({
                             <button
                               type="button"
                               onClick={() => onOpenFunction(fnA)}
-                              className="yz-stack-fn-code min-h-[44px] inline-flex items-baseline gap-2 text-left text-ivory hover:text-teal-text hover:underline underline-offset-4 cursor-pointer"
+                              className="yz-stack-fn-code min-h-[44px] inline-flex items-baseline gap-2 text-left text-silver hover:text-teal-text hover:underline underline-offset-4 cursor-pointer"
                             >
                               <span className="font-serif text-lg font-medium">{fnA}</span>
                               <span className="text-[13px] text-stone">
@@ -727,7 +727,7 @@ export function CompatibilityView({
                               </span>
                             </button>
                           ) : (
-                            <span className="yz-stack-fn-code font-serif text-lg font-medium text-ivory">{fnA}</span>
+                            <span className="yz-stack-fn-code font-serif text-lg font-medium text-silver">{fnA}</span>
                           )}
                         </td>
                         <td className="yz-stack-relation py-2.5 px-3 text-[13px] font-medium whitespace-nowrap">
@@ -751,7 +751,7 @@ export function CompatibilityView({
                             <button
                               type="button"
                               onClick={() => onOpenFunction(fnB)}
-                              className="yz-stack-fn-code min-h-[44px] inline-flex items-baseline justify-end gap-2 text-right text-ivory hover:text-teal-text hover:underline underline-offset-4 cursor-pointer"
+                              className="yz-stack-fn-code min-h-[44px] inline-flex items-baseline justify-end gap-2 text-right text-silver hover:text-teal-text hover:underline underline-offset-4 cursor-pointer"
                             >
                               <span className="text-[13px] text-stone">
                                 {FUNCTIONS[fnB].name[lang]}
@@ -759,7 +759,7 @@ export function CompatibilityView({
                               <span className="font-serif text-lg font-medium">{fnB}</span>
                             </button>
                           ) : (
-                            <span className="yz-stack-fn-code font-serif text-lg font-medium text-ivory">{fnB}</span>
+                            <span className="yz-stack-fn-code font-serif text-lg font-medium text-silver">{fnB}</span>
                           )}
                         </td>
                       </tr>
@@ -770,7 +770,7 @@ export function CompatibilityView({
             </div>
 
             {/* Dynamic per-pair reasoning behind this score */}
-            <div className="border-t border-ivory/12 pt-4 space-y-1.5">
+            <div className="border-t border-silver/12 pt-4 space-y-1.5">
               <p className="font-mono text-[12px] tracking-[0.06em] uppercase text-teal-text">
                 {compatCopy.pairDynamicHeading} {scorePct}%
               </p>
@@ -780,7 +780,7 @@ export function CompatibilityView({
             </div>
 
             {/* Four letters interactive dichotomy bar */}
-            <div className="space-y-2 border-t border-ivory/12 pt-4">
+            <div className="space-y-2 border-t border-silver/12 pt-4">
               <div className="yz-match-dimensions grid grid-cols-2 sm:grid-cols-4 gap-2 min-w-0">
                 {PAIRS.map((pair, idx) => {
                   const lA = typeA[idx] as DichotomyLetter;
@@ -795,12 +795,12 @@ export function CompatibilityView({
                       onClick={() => setActiveAxisIdx(isFocused ? null : idx)}
                       className={`min-h-[44px] px-2.5 py-2 text-center border rounded-lg transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text ${
                         isFocused
-                          ? 'border-teal-text bg-teal/30 shadow-[0_0_20px_rgba(6,79,110,0.35)]'
-                          : 'border-ivory/14 bg-ink/45 hover:border-teal-text/45 hover:bg-vellum-elevated/70'
+                          ? 'border-teal-text bg-teal/30 shadow-[0_0_20px_rgba(6, 79, 110, 0.35)]'
+                          : 'border-silver/14 bg-ink/45 hover:border-teal-text/45 hover:bg-vellum-elevated/70'
                       }`}
                     >
                       <div className="flex flex-col items-center justify-center gap-1.5 min-h-[72px]">
-                        <div className="font-serif text-base sm:text-lg text-ivory leading-tight whitespace-nowrap">
+                        <div className="font-serif text-base sm:text-lg text-silver leading-tight whitespace-nowrap">
                           {lA} / {lB}
                         </div>
                         <EditorialIcon name="axis" size={14} className={isFocused ? 'text-teal-text' : 'text-stone'} />
@@ -814,20 +814,20 @@ export function CompatibilityView({
               </div>
 
               {activeAxisIdx !== null && (
-                <div className="p-4 border border-ivory/15 bg-vellum-elevated/85 backdrop-blur-md rounded-lg text-[14px] sm:text-[15px] text-stone space-y-1.5">
+                <div className="p-4 border border-silver/15 bg-vellum-elevated/85 backdrop-blur-md rounded-lg text-[14px] sm:text-[15px] text-stone space-y-1.5">
                   {(() => {
                     const lA = typeA[activeAxisIdx] as DichotomyLetter;
                     const lB = typeB[activeAxisIdx] as DichotomyLetter;
                     return (
                       <>
                         <p>
-                          <strong className="text-ivory font-medium">
+                          <strong className="text-silver font-medium">
                             {typeA} ({lA} · {LETTER_INFO[lA].name[lang]}):
                           </strong>{' '}
                           {LETTER_INFO[lA].desc[lang]}
                         </p>
                         <p>
-                          <strong className="text-ivory font-medium">
+                          <strong className="text-silver font-medium">
                             {typeB} ({lB} · {LETTER_INFO[lB].name[lang]}):
                           </strong>{' '}
                           {LETTER_INFO[lB].desc[lang]}
@@ -871,7 +871,7 @@ export function CompatibilityView({
                         <EditorialIcon name="mirror" size={14} />
                         <span>{compatCopy.goldenBadge}</span>
                       </span>
-                      <span className="font-serif text-xl font-semibold text-ivory tabular-nums leading-none">
+                      <span className="font-serif text-xl font-semibold text-silver tabular-nums leading-none">
                         {score}%
                       </span>
                     </div>
@@ -882,9 +882,9 @@ export function CompatibilityView({
                           <MbtiEmblem
                             code={pair[0]}
                             strokeWidth={1.9}
-                            className="w-7 h-7 text-ivory/90 shrink-0 transition-transform duration-300 group-hover:scale-105"
+                            className="w-7 h-7 text-silver/90 shrink-0 transition-transform duration-300 group-hover:scale-105"
                           />
-                          <span className="font-serif text-2xl font-medium text-ivory leading-none">
+                          <span className="font-serif text-2xl font-medium text-silver leading-none">
                             {pair[0]}
                           </span>
                         </div>
@@ -894,13 +894,13 @@ export function CompatibilityView({
                         </span>
 
                         <div className="flex items-center gap-2 min-w-0 justify-end">
-                          <span className="font-serif text-2xl font-medium text-ivory leading-none">
+                          <span className="font-serif text-2xl font-medium text-silver leading-none">
                             {pair[1]}
                           </span>
                           <MbtiEmblem
                             code={pair[1]}
                             strokeWidth={1.9}
-                            className="w-7 h-7 text-ivory/90 shrink-0 transition-transform duration-300 group-hover:scale-105"
+                            className="w-7 h-7 text-silver/90 shrink-0 transition-transform duration-300 group-hover:scale-105"
                           />
                         </div>
                       </div>
@@ -910,7 +910,7 @@ export function CompatibilityView({
                       </p>
                     </div>
 
-                    <div className="relative pt-2.5 border-t border-ivory/12 flex items-center justify-between gap-2 text-[12px] text-[var(--color-mirror)]/90 font-mono">
+                    <div className="relative pt-2.5 border-t border-silver/12 flex items-center justify-between gap-2 text-[12px] text-[var(--color-mirror)]/90 font-mono">
                       <span className="line-clamp-2 sm:truncate">{reason.replace(/\.$/, '')}</span>
                       <EditorialIcon
                         name="external"
@@ -930,7 +930,7 @@ export function CompatibilityView({
               title={compatCopy.whyScoresHeading}
               subtitle={compatCopy.whyScoresSubtitle}
             />
-            <div className="border-y border-ivory/12 divide-y divide-ivory/10">
+            <div className="border-y border-silver/12 divide-y divide-silver/10">
               {COMPATIBILITY_INSIGHT_CARDS.map((card) => (
                 <div
                   key={card.id}
@@ -940,7 +940,7 @@ export function CompatibilityView({
                     <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-teal-text">
                       {card.tag[lang]}
                     </span>
-                    <h3 className="font-serif text-lg sm:text-xl font-medium text-ivory leading-snug">
+                    <h3 className="font-serif text-lg sm:text-xl font-medium text-silver leading-snug">
                       {card.title[lang]}
                     </h3>
                   </div>
@@ -962,7 +962,7 @@ export function CompatibilityView({
                   aria-label={compatCopy.sortHigh}
                   value={sortOrder}
                   onChange={(e) => setSortOrder(e.target.value as SortOrder)}
-                  className="min-h-[44px] px-3 py-1.5 bg-vellum-elevated border border-ivory/15 rounded-lg text-[13px] text-ivory focus-visible:outline-2 focus-visible:outline-teal-text"
+                  className="min-h-[44px] px-3 py-1.5 bg-vellum-elevated border border-silver/15 rounded-lg text-[13px] text-silver focus-visible:outline-2 focus-visible:outline-teal-text"
                 >
                   <option value="high">{compatCopy.sortHigh}</option>
                   <option value="low">{compatCopy.sortLow}</option>
@@ -993,8 +993,8 @@ export function CompatibilityView({
                     onClick={() => setRangeFilter(key)}
                     className={`min-h-[44px] px-3.5 py-1.5 text-[13px] font-medium cursor-pointer rounded-md border transition-colors duration-150 ${
                       active
-                        ? 'bg-teal text-ivory border-teal-text/50 font-semibold'
-                        : 'border-ivory/12 bg-vellum/60 text-stone hover:text-ivory hover:border-ivory/25'
+                        ? 'bg-teal text-silver border-teal-text/50 font-semibold'
+                        : 'border-silver/12 bg-vellum/60 text-stone hover:text-silver hover:border-silver/25'
                     }`}
                   >
                     {label}
@@ -1004,7 +1004,7 @@ export function CompatibilityView({
             </div>
 
             {rankedItems.length === 0 ? (
-              <p className="py-8 text-[15px] text-stone border-y border-ivory/12 text-center">
+              <p className="py-8 text-[15px] text-stone border-y border-silver/12 text-center">
                 {compatCopy.noMatches}
               </p>
             ) : (
@@ -1016,7 +1016,7 @@ export function CompatibilityView({
                         {group.label}
                       </h3>
                     )}
-                    <div className="border-t border-ivory/12 divide-y divide-ivory/10">
+                    <div className="border-t border-silver/12 divide-y divide-silver/10">
                       {group.items.map(({ code, pct }) => {
                         const isSelected = code === typeB;
                         const isSelf = code === typeA;
@@ -1038,14 +1038,14 @@ export function CompatibilityView({
                               onClick={() => onChangeTypeB(code)}
                               className="min-w-0 min-h-[60px] flex items-center gap-2.5 sm:gap-3 w-full text-left py-2.5 px-2.5 sm:px-3 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
                             >
-                              <MbtiEmblem code={code} className="w-5 h-5 text-ivory/80 shrink-0" />
+                              <MbtiEmblem code={code} className="w-5 h-5 text-silver/80 shrink-0" />
                               <span className="min-w-0 flex-1 flex flex-col justify-center">
-                                <span className="font-serif text-base font-medium leading-tight text-ivory">{code}</span>
+                                <span className="font-serif text-base font-medium leading-tight text-silver">{code}</span>
                                 <span className="min-w-0 text-xs text-stone leading-snug truncate">{TYPES[code].title[lang]}</span>
                               </span>
                             </button>
                             <span className="shrink-0 flex items-center justify-end gap-2 text-right whitespace-nowrap">
-                              <span className="text-[11px] sm:text-xs text-ivory/75">
+                              <span className="text-[11px] sm:text-xs text-silver/75">
                                 {isSelf ? compatCopy.sameType : rowLevel.label[lang]}
                               </span>
                               <span
@@ -1061,7 +1061,7 @@ export function CompatibilityView({
                               onClick={() => onSelectType(code)}
                               aria-label={`${code} ${compatCopy.openProfile}`}
                               title={`${code} — ${compatCopy.openProfile}`}
-                              className="shrink-0 w-11 min-h-[44px] flex items-center justify-center text-stone hover:text-ivory cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
+                              className="shrink-0 w-11 min-h-[44px] flex items-center justify-center text-stone hover:text-silver cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
                             >
                               <EditorialIcon name="external" size={16} />
                             </button>
@@ -1078,11 +1078,11 @@ export function CompatibilityView({
       ) : (
         /* Interactive 16x16 Matrix Mode */
         <section className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 py-3 px-4 border border-ivory/15 rounded-xl bg-vellum-elevated/80 backdrop-blur-md">
+          <div className="flex flex-wrap items-center justify-between gap-3 py-3 px-4 border border-silver/15 rounded-xl bg-vellum-elevated/80 backdrop-blur-md">
             <div className="text-[15px]">
-              <span className="font-serif text-lg text-ivory">{activePreview.a}</span>
+              <span className="font-serif text-lg text-silver">{activePreview.a}</span>
               <span className="mx-2 text-stone">×</span>
-              <span className="font-serif text-lg text-ivory">{activePreview.b}</span>
+              <span className="font-serif text-lg text-silver">{activePreview.b}</span>
               <span
                 className={`mx-2.5 font-semibold tabular-nums ${
                   activePreview.pct >= 90 ? 'text-[var(--color-mirror)]' : 'text-teal-text'
@@ -1095,11 +1095,11 @@ export function CompatibilityView({
             <p className="text-[13px] text-stone">{compatCopy.matrixHint}</p>
           </div>
 
-          <div className="yz-match-matrix overflow-x-auto border border-ivory/12 rounded-xl bg-vellum/85">
+          <div className="yz-match-matrix overflow-x-auto border border-silver/12 rounded-xl bg-vellum/85">
             <table className="w-full border-collapse text-xs tabular-nums">
               <thead>
                 <tr>
-                  <th className="sticky left-0 z-10 bg-vellum p-1.5 text-left text-xs text-stone border-b border-r border-ivory/12">
+                  <th className="sticky left-0 z-10 bg-vellum p-1.5 text-left text-xs text-stone border-b border-r border-silver/12">
                     ×
                   </th>
                   {COMPAT_ORDER.map((colCode) => {
@@ -1107,8 +1107,8 @@ export function CompatibilityView({
                     return (
                       <th
                         key={colCode}
-                        className={`p-1.5 font-serif text-xs font-semibold border-b border-ivory/12 min-w-[44px] sm:min-w-[38px] ${
-                          isColActive ? 'text-teal-text' : 'text-ivory/85'
+                        className={`p-1.5 font-serif text-xs font-semibold border-b border-silver/12 min-w-[44px] sm:min-w-[38px] ${
+                          isColActive ? 'text-teal-text' : 'text-silver/85'
                         }`}
                       >
                         {colCode}
@@ -1123,8 +1123,8 @@ export function CompatibilityView({
                   return (
                     <tr key={rowCode}>
                       <th
-                        className={`sticky left-0 z-10 bg-vellum p-1.5 font-serif text-xs font-semibold text-left border-r border-b border-ivory/12 ${
-                          isRowActive ? 'text-teal-text' : 'text-ivory/85'
+                        className={`sticky left-0 z-10 bg-vellum p-1.5 font-serif text-xs font-semibold text-left border-r border-b border-silver/12 ${
+                          isRowActive ? 'text-teal-text' : 'text-silver/85'
                         }`}
                       >
                         {rowCode}
@@ -1136,7 +1136,7 @@ export function CompatibilityView({
                         return (
                           <td
                             key={`${rowCode}-${colCode}`}
-                            className="p-0 border-b border-r border-ivory/10"
+                            className="p-0 border-b border-r border-silver/10"
                           >
                             <button
                               type="button"
@@ -1151,7 +1151,7 @@ export function CompatibilityView({
                               }}
                               aria-label={`${rowCode} with ${colCode}: ${pct}%`}
                               style={getMatrixCellStyle(pct, isSelected, isCrosshair)}
-                              className="w-full h-11 sm:h-9 flex items-center justify-center font-medium cursor-pointer hover:ring-1 hover:ring-ivory/60 focus-visible:outline-2 focus-visible:outline-teal-text"
+                              className="w-full h-11 sm:h-9 flex items-center justify-center font-medium cursor-pointer hover:ring-1 hover:ring-silver/60 focus-visible:outline-2 focus-visible:outline-teal-text"
                             >
                               {pct}
                             </button>
@@ -1176,17 +1176,17 @@ export function CompatibilityView({
       >
         <div className="space-y-6">
           <div className="space-y-3">
-            <h3 className="font-serif text-xl font-medium text-ivory">
+            <h3 className="font-serif text-xl font-medium text-silver">
               {compatCopy.dimensionsHeading}
             </h3>
             <div className="space-y-2">
               {COMPATIBILITY_DIMENSIONS.map((dim) => (
                 <div
                   key={dim.key}
-                  className="p-4 border border-ivory/12 bg-vellum rounded-lg space-y-1"
+                  className="p-4 border border-silver/12 bg-vellum rounded-lg space-y-1"
                 >
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-serif text-lg font-medium text-ivory">
+                    <span className="font-serif text-lg font-medium text-silver">
                       {dim.name[lang]}
                     </span>
                     <span className="text-[13px] font-medium text-stone tabular-nums">
@@ -1194,14 +1194,14 @@ export function CompatibilityView({
                     </span>
                   </div>
                   <p className="text-sm text-stone leading-relaxed">{dim.description[lang]}</p>
-                  <p className="text-[13px] text-ivory/80 leading-relaxed">
+                  <p className="text-[13px] text-silver/80 leading-relaxed">
                     {dim.interpretation[lang]}
                   </p>
                 </div>
               ))}
             </div>
-            <div className="p-4 border border-ivory/12 bg-vellum rounded-lg space-y-1.5">
-              <p className="text-xs font-mono text-ivory/90 break-words leading-relaxed">
+            <div className="p-4 border border-silver/12 bg-vellum rounded-lg space-y-1.5">
+              <p className="text-xs font-mono text-silver/90 break-words leading-relaxed">
                 {SCORING_MODEL.formula}
               </p>
               <p className="text-[13px] text-stone leading-relaxed">
@@ -1211,17 +1211,17 @@ export function CompatibilityView({
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="font-serif text-xl font-medium text-ivory">
+            <h3 className="font-serif text-xl font-medium text-silver">
               {compatCopy.levelsHeading}
             </h3>
-            <div className="border-t border-ivory/12 divide-y divide-ivory/10">
+            <div className="border-t border-silver/12 divide-y divide-silver/10">
               {COMPATIBILITY_LEVELS.map((lvl) => (
                 <div
                   key={lvl.label.en}
                   className="py-2.5 flex items-baseline justify-between gap-4"
                 >
                   <div className="min-w-0">
-                    <span className="text-sm font-medium text-ivory">{lvl.label[lang]}</span>
+                    <span className="text-sm font-medium text-silver">{lvl.label[lang]}</span>
                     <p className="text-[13px] text-stone">{lvl.description[lang]}</p>
                   </div>
                   <span className="text-[13px] text-stone tabular-nums shrink-0">
@@ -1233,10 +1233,10 @@ export function CompatibilityView({
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="font-serif text-xl font-medium text-ivory">
+            <h3 className="font-serif text-xl font-medium text-silver">
               {compatCopy.principlesHeading}
             </h3>
-            <ul className="border-t border-ivory/12 divide-y divide-ivory/10">
+            <ul className="border-t border-silver/12 divide-y divide-silver/10">
               {DESIGN_PRINCIPLES.map((principle, idx) => (
                 <li key={idx} className="py-2.5 text-sm text-stone leading-relaxed">
                   {principle[lang]}
