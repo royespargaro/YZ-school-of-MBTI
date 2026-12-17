@@ -63,7 +63,7 @@ function mirrorOf(fn: FunctionCode): FunctionCode {
 function getMatrixCellStyle(pct: number, isSelected: boolean, isCrosshair: boolean) {
   if (isSelected) {
     return {
-      backgroundColor: '#0B6A89',
+      backgroundColor: '#064F6E',
       color: '#D8E0DF',
       boxShadow: 'inset 0 0 0 1.5px #D8E0DF',
     };
