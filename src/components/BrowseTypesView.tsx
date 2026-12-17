@@ -108,8 +108,8 @@ export function BrowseTypesView({
         }}
         className={`yz-type-card group relative overflow-hidden p-4 sm:p-6 text-left border rounded-xl cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text focus-visible:outline-offset-2 ${
           isUserType
-            ? 'yz-type-card--you border-teal-text/60 shadow-[0_18px_60px_-24px_color-mix(in_srgb,var(--color-teal-text)_55%,transparent)]'
-            : 'border-[color-mix(in_srgb,var(--type-accent)_25%,transparent)] hover:border-[color-mix(in_srgb,var(--type-accent)_58%,transparent)]'
+            ? 'yz-type-card--you border-silver/45'
+            : 'border-silver/15'
         }`}
       >
 
@@ -119,7 +119,7 @@ export function BrowseTypesView({
                 <MbtiEmblem
               code={code}
               strokeWidth={2.3}
-              className="relative w-20 h-20 min-[440px]:w-24 min-[440px]:h-24 sm:w-32 sm:h-32 xl:w-36 xl:h-36 text-[color-mix(in_srgb,var(--type-accent)_78%,var(--color-ivory))] transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+              className="yz-type-emblem relative w-20 h-20 min-[440px]:w-24 min-[440px]:h-24 sm:w-32 sm:h-32 xl:w-36 xl:h-36 text-silver transition-transform duration-500 ease-out"
             />
           </div>
 
@@ -127,7 +127,7 @@ export function BrowseTypesView({
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
               <div className="flex items-baseline gap-2">
-                <span className="font-sans text-[13px] tracking-[0.2em] text-[color-mix(in_srgb,var(--type-accent)_75%,var(--color-ivory))] leading-none">
+                <span className="font-sans text-[13px] tracking-[0.2em] text-silver/90 leading-none">
                   {numeral}
                 </span>
                 <span className="font-sans text-2xl sm:text-[28px] font-semibold text-ivory leading-none">
@@ -147,7 +147,7 @@ export function BrowseTypesView({
               )}
             </div>
 
-            <div className="font-sans italic text-[17px] sm:text-lg text-[color-mix(in_srgb,var(--type-accent)_58%,var(--color-ivory))] leading-snug">
+            <div className="font-sans italic text-[17px] sm:text-lg text-silver leading-snug">
               {info.title[lang]}
             </div>
 
@@ -156,7 +156,7 @@ export function BrowseTypesView({
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] sm:text-[13px]">
-              <span className="text-[color-mix(in_srgb,var(--type-accent)_82%,var(--color-ivory))] font-medium">{domFn.name[lang]}</span>
+              <span className="text-silver/90 font-medium">{domFn.name[lang]}</span>
               <span className="text-stone/70" aria-hidden="true">·</span>
               <span className="text-stone">{temperament.name[lang]}</span>
             </div>
