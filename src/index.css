@@ -10,7 +10,7 @@
   --color-ivory: #D8E0DF;
   --color-stone: #A7B8BC;
   --color-muted: #8B9FA4;
-  --color-teal: #0B6A89;
+  --color-teal: #064F6E;
   --color-teal-hover: #0E7EA2;
   --color-teal-text: #D8E0DF;
   --color-mirror: #94D9ED;
@@ -190,7 +190,7 @@
     --yz-reading-width: 68ch;
     --yz-rule: color-mix(in srgb, var(--color-silver) 13%, transparent);
     --yz-muted: #D8E0DF;
-    --yz-silver-soft: #0B6A89;
+    --yz-silver-soft: #064F6E;
   }
   body {
     background-color: #000000;
@@ -422,7 +422,7 @@
   --yz-ink: #000000;
   --yz-paper: #D8E0DF;
   --yz-muted: #D8E0DF;
-  --yz-silver: #0B6A89;
+  --yz-silver: #064F6E;
 }
 .yz-editorial .yz-topbar {
   border-color: var(--yz-border-strong);
@@ -938,8 +938,8 @@
   min-height: min(760px,calc(100svh - 100px));
   border: 0;
   background:
-    radial-gradient(ellipse 55% 70% at 78% 46%, rgba(11, 106, 137, 0.13), transparent 72%),
-    radial-gradient(ellipse 48% 60% at 15% 12%, rgba(11, 106, 137, 0.12), transparent 70%);
+    radial-gradient(ellipse 55% 70% at 78% 46%, rgba(6, 79, 110, 0.13), transparent 72%),
+    radial-gradient(ellipse 48% 60% at 15% 12%, rgba(6, 79, 110, 0.12), transparent 70%);
   isolation: isolate;
 }
 .yz-cover::before {
@@ -1066,7 +1066,7 @@
 }
 .yz-editorial body {
   background-image:
-    radial-gradient(ellipse 76% 48% at 80% 0%, rgba(11, 106, 137, 0.18), transparent 72%),
+    radial-gradient(ellipse 76% 48% at 80% 0%, rgba(6, 79, 110, 0.18), transparent 72%),
     radial-gradient(ellipse 68% 44% at 15% 18%, rgba(216, 224, 223, 0.06), transparent 68%),
     linear-gradient(180deg, #000000 0%, #000000 52%, #000000 100%);
 }
@@ -1137,7 +1137,7 @@
   border-color: rgba(216, 224, 223, 0.09);
 }
 .yz-editorial .yz-cover {
-  background: radial-gradient(ellipse 52% 66% at 78% 45%,rgba(11, 106, 137, 0.055),transparent 76%);
+  background: radial-gradient(ellipse 52% 66% at 78% 45%,rgba(6, 79, 110, 0.055),transparent 76%);
 }
 .yz-editorial .yz-cover::before {
   background: radial-gradient(ellipse at 72% 50%,rgba(216, 224, 223, 0.055),transparent 48%);
@@ -1463,7 +1463,7 @@
 .yz-editorial body {
   background-image:
     radial-gradient(ellipse 76% 48% at 82% 0%, rgba(216, 224, 223, 0.065), transparent 72%),
-    radial-gradient(ellipse 64% 38% at 0% 42%, rgba(11, 106, 137, 0.035), transparent 72%),
+    radial-gradient(ellipse 64% 38% at 0% 42%, rgba(6, 79, 110, 0.035), transparent 72%),
     linear-gradient(180deg,#000000 0%,#000000 52%,#000000 100%);
   background-attachment: scroll;
 }
@@ -2110,12 +2110,12 @@
     --color-vellum-elevated: #000000;
     --color-silver: #D8E0DF;
     --color-stone: #D8E0DF;
-    --color-teal: #0B6A89;
+    --color-teal: #064F6E;
     --color-mirror: #D8E0DF;
     --yz-muted: #D8E0DF;
-    --yz-silver-soft: #0B6A89;
-    --yz-silver: #0B6A89;
-    --yz-brass: #0B6A89;
+    --yz-silver-soft: #064F6E;
+    --yz-silver: #064F6E;
+    --yz-brass: #064F6E;
     --yz-paper: #D8E0DF;
     --yz-ink: #000000;
     --yz-surface: #000000;
@@ -2127,12 +2127,12 @@
   body {
     background-color: #000000 !important;
     background-image:
-      radial-gradient(ellipse 78% 52% at 84% 4%, rgba(11, 106, 137, 0.2), transparent 72%),
+      radial-gradient(ellipse 78% 52% at 84% 4%, rgba(6, 79, 110, 0.2), transparent 72%),
       radial-gradient(ellipse 64% 46% at 14% 20%, rgba(216, 224, 223, 0.06), transparent 70%),
       linear-gradient(180deg, #000000 0%, #000000 56%, #000000 100%) !important;
     color: #D8E0DF;
   }
-  ::selection { background: color-mix(in srgb, #0B6A89 65%, transparent); color: #D8E0DF; }
+  ::selection { background: color-mix(in srgb, #064F6E 65%, transparent); color: #D8E0DF; }
 }
 .yz-editorial {
   --yz-surface: #000000;
@@ -2141,8 +2141,8 @@
   --yz-ink: #000000;
   --yz-paper: #D8E0DF;
   --yz-muted: #D8E0DF;
-  --yz-silver: #0B6A89;
-  --yz-brass: #0B6A89;
+  --yz-silver: #064F6E;
+  --yz-brass: #064F6E;
   --yz-border-soft: color-mix(in srgb, #D8E0DF 12%, transparent);
   --yz-border-strong: color-mix(in srgb, #D8E0DF 20%, transparent);
 }
@@ -2153,11 +2153,11 @@
 .yz-editorial .yz-type-plate__index { color: #D8E0DF; }
 .yz-editorial .yz-home-art__orbit,
 .yz-editorial .yz-result-plate::before,
-.yz-editorial .yz-type-plate::before { border-color: color-mix(in srgb, #0B6A89 52%, transparent); }
+.yz-editorial .yz-type-plate::before { border-color: color-mix(in srgb, #064F6E 52%, transparent); }
 .yz-editorial button:focus-visible,
 .yz-editorial a:focus-visible,
 .yz-editorial input:focus-visible,
-.yz-editorial select:focus-visible { outline-color: #0B6A89; }
+.yz-editorial select:focus-visible { outline-color: #064F6E; }
 
 
 /* Typography refactor — one confident sans-serif voice across YZ */
@@ -2204,9 +2204,9 @@
     --yz-charcoal: #000000;
     --yz-panel: #000000;
     --yz-panel-raised: #000000;
-    --yz-teal: #0B6A89;
+    --yz-teal: #064F6E;
     --yz-teal-bright: #D8E0DF;
-    --yz-teal-soft: rgba(11, 106, 137, 0.18);
+    --yz-teal-soft: rgba(6, 79, 110, 0.18);
     --yz-silver: #D8E0DF;
     --yz-silver-muted: #D8E0DF;
     --yz-line: rgba(216, 224, 223, 0.14);
@@ -2226,7 +2226,7 @@
   body {
     background-color: var(--yz-black) !important;
     background-image:
-      radial-gradient(ellipse 78% 52% at 84% 4%, rgba(11, 106, 137, 0.2), transparent 72%),
+      radial-gradient(ellipse 78% 52% at 84% 4%, rgba(6, 79, 110, 0.2), transparent 72%),
       radial-gradient(ellipse 64% 46% at 14% 20%, rgba(216, 224, 223, 0.065), transparent 70%),
       linear-gradient(180deg, #000000 0%, #000000 56%, #000000 100%) !important;
     color: var(--yz-silver);
@@ -2262,20 +2262,20 @@
 .yz-editorial .yz-result-plate,
 .yz-editorial .yz-type-plate {
   background:
-    radial-gradient(ellipse 72% 90% at 50% 0%, rgba(11, 106, 137, 0.25), transparent 72%),
+    radial-gradient(ellipse 72% 90% at 50% 0%, rgba(6, 79, 110, 0.25), transparent 72%),
     linear-gradient(145deg, var(--yz-panel) 0%, var(--yz-charcoal) 72%) !important;
   border-color: var(--yz-line-strong);
 }
 .yz-editorial .compatibility-hero {
   background:
-    radial-gradient(ellipse 75% 115% at 8% 0%, rgba(11, 106, 137, 0.3), transparent 72%),
+    radial-gradient(ellipse 75% 115% at 8% 0%, rgba(6, 79, 110, 0.3), transparent 72%),
     linear-gradient(135deg, var(--yz-panel) 0%, var(--yz-charcoal) 72%, var(--yz-black) 100%) !important;
   border-color: var(--yz-line-strong);
 }
 .yz-editorial .yz-golden-pair,
 .yz-editorial .yz-type-card {
   background:
-    radial-gradient(ellipse 85% 100% at 0% 0%, rgba(11, 106, 137, 0.2), transparent 72%),
+    radial-gradient(ellipse 85% 100% at 0% 0%, rgba(6, 79, 110, 0.2), transparent 72%),
     linear-gradient(145deg, rgba(216, 224, 223, 0.035), rgba(216, 224, 223, 0.008) 60%),
     var(--yz-charcoal) !important;
   border-color: rgba(216, 224, 223, 0.28) !important;
@@ -2286,7 +2286,7 @@
 .yz-editorial .yz-type-card:focus-visible {
   border-color: rgba(216, 224, 223, 0.62) !important;
   background:
-    radial-gradient(ellipse 85% 100% at 0% 0%, rgba(11, 106, 137, 0.3), transparent 72%),
+    radial-gradient(ellipse 85% 100% at 0% 0%, rgba(6, 79, 110, 0.3), transparent 72%),
     var(--yz-panel) !important;
 }
 
@@ -2324,7 +2324,7 @@
 .yz-editorial a[class*="bg-silver"]:hover,
 .yz-editorial button[class*="bg-silver"]:hover,
 .yz-editorial a[class*="bg-silver"]:hover {
-  background: #0B6A89 !important;
+  background: #064F6E !important;
 }
 
 /* Inputs, selected controls, progress and focus share the same teal signal. */
@@ -2345,7 +2345,7 @@
 .yz-editorial select:focus-visible,
 .yz-editorial textarea:focus-visible {
   border-color: var(--yz-teal-bright) !important;
-  box-shadow: 0 0 0 3px rgba(11, 106, 137, 0.28) !important;
+  box-shadow: 0 0 0 3px rgba(6, 79, 110, 0.28) !important;
 }
 .yz-editorial [aria-selected="true"],
 .yz-editorial [aria-pressed="true"] {
@@ -2354,7 +2354,7 @@
 .yz-editorial progress,
 .yz-editorial [role="progressbar"] { accent-color: var(--yz-teal); }
 .yz-editorial ::selection {
-  background: rgba(11, 106, 137, 0.78);
+  background: rgba(6, 79, 110, 0.78);
   color: var(--yz-silver);
 }
 
@@ -2371,9 +2371,9 @@
   border-color: rgba(216, 224, 223, 0.38) !important;
 }
 .yz-editorial .yz-home-art__core {
-  background: radial-gradient(circle at 35% 25%, #0B6A89, var(--yz-black) 74%);
+  background: radial-gradient(circle at 35% 25%, #064F6E, var(--yz-black) 74%);
   border-color: rgba(216, 224, 223, 0.5);
-  box-shadow: 0 0 70px rgba(11, 106, 137, 0.2), inset 0 1px 0 rgba(216, 224, 223, 0.1);
+  box-shadow: 0 0 70px rgba(6, 79, 110, 0.2), inset 0 1px 0 rgba(216, 224, 223, 0.1);
 }
 .yz-editorial .yz-topbar,
 .yz-editorial section > header,
@@ -2392,7 +2392,7 @@
     --yz-charcoal: #000000;
     --yz-panel: #000000;
     --yz-panel-raised: #000000;
-    --yz-teal: #0B6A89;
+    --yz-teal: #064F6E;
     --yz-teal-bright: #D8E0DF;
     --yz-silver: #D8E0DF;
     --yz-silver-muted: #D8E0DF;
@@ -2438,7 +2438,7 @@
 .yz-editorial .yz-primary-action:hover,
 .yz-editorial button[data-primary="true"]:hover,
 .yz-editorial a[data-primary="true"]:hover {
-  background: #0B6A89 !important;
+  background: #064F6E !important;
 }
 .yz-editorial :focus-visible {
   outline-color: var(--yz-teal-bright);
@@ -2447,7 +2447,7 @@
 .yz-editorial select:focus-visible,
 .yz-editorial textarea:focus-visible {
   border-color: var(--yz-teal-bright) !important;
-  box-shadow: 0 0 0 3px rgba(11, 106, 137, 0.24) !important;
+  box-shadow: 0 0 0 3px rgba(6, 79, 110, 0.24) !important;
 }
 
 /* Use subtle surface contrast instead of drawing a border around every block. */
@@ -2470,7 +2470,7 @@
 
 /* Keep teal illumination localized to the brand artwork and active controls. */
 .yz-editorial .yz-home-art__core {
-  background: radial-gradient(circle at 35% 25%, #0B6A89, var(--yz-black) 74%);
+  background: radial-gradient(circle at 35% 25%, #064F6E, var(--yz-black) 74%);
 }
 .yz-editorial .yz-home-art__orbit,
 .yz-editorial .yz-result-plate::before,
@@ -2806,7 +2806,7 @@
 }
 .yz-editorial .yz-match-selector {
   background:
-    radial-gradient(ellipse 95% 90% at 0% 0%, color-mix(in srgb, var(--type-accent, #0B6A89) 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 95% 90% at 0% 0%, color-mix(in srgb, var(--type-accent, #064F6E) 14%, transparent), transparent 70%),
     linear-gradient(155deg, #000000, #000000) !important;
   border-color: rgba(216, 224, 223, 0.16) !important;
   box-shadow: inset 0 1px 0 rgba(216, 224, 223, 0.06), 0 14px 32px #000000 !important;
@@ -2819,11 +2819,11 @@
 }
 .yz-editorial .compatibility-hero {
   background:
-    radial-gradient(ellipse 75% 110% at 6% 0%, rgba(11, 106, 137, 0.34), transparent 72%),
+    radial-gradient(ellipse 75% 110% at 6% 0%, rgba(6, 79, 110, 0.34), transparent 72%),
     radial-gradient(ellipse 55% 75% at 96% 18%, rgba(216, 224, 223, 0.12), transparent 70%),
     linear-gradient(148deg, #000000 0%, #000000 56%, #000000 100%) !important;
   border-color: rgba(216, 224, 223, 0.2) !important;
-  box-shadow: inset 0 1px 0 rgba(216, 224, 223, 0.08), inset 0 0 0 1px rgba(11, 106, 137, 0.24), 0 28px 68px #000000 !important;
+  box-shadow: inset 0 1px 0 rgba(216, 224, 223, 0.08), inset 0 0 0 1px rgba(6, 79, 110, 0.24), 0 28px 68px #000000 !important;
 }
 .yz-editorial .compatibility-hero__grain {
   opacity: .075;
@@ -2898,7 +2898,7 @@
   border: 1px solid color-mix(in srgb, var(--color-mirror) 30%, rgba(216, 224, 223, 0.14)) !important;
   background:
     radial-gradient(ellipse 90% 85% at 0% 0%, rgba(216, 224, 223, 0.12), transparent 70%),
-    radial-gradient(ellipse 80% 80% at 100% 100%, rgba(11, 106, 137, 0.24), transparent 72%),
+    radial-gradient(ellipse 80% 80% at 100% 100%, rgba(6, 79, 110, 0.24), transparent 72%),
     linear-gradient(155deg, #000000, #000000) !important;
   box-shadow: inset 0 1px 0 rgba(216, 224, 223, 0.07), 0 12px 30px #000000 !important;
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
@@ -2907,13 +2907,13 @@
 .yz-editorial .yz-golden-pair:focus-visible {
   transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--color-mirror) 64%, transparent) !important;
-  box-shadow: inset 0 1px 0 rgba(216, 224, 223, 0.24), 0 18px 42px -12px rgba(11, 106, 137, 0.48) !important;
+  box-shadow: inset 0 1px 0 rgba(216, 224, 223, 0.24), 0 18px 42px -12px rgba(6, 79, 110, 0.48) !important;
 }
 .yz-editorial .yz-golden-pair[aria-pressed="true"] {
   border-color: var(--color-mirror) !important;
   background:
     radial-gradient(ellipse 95% 95% at 0% 0%, rgba(216, 224, 223, 0.22), transparent 72%),
-    radial-gradient(ellipse 90% 90% at 100% 100%, rgba(11, 106, 137, 0.38), transparent 74%),
+    radial-gradient(ellipse 90% 90% at 100% 100%, rgba(6, 79, 110, 0.38), transparent 74%),
     #000000 !important;
   box-shadow: inset 0 1px 0 rgba(216, 224, 223, 0.35), 0 20px 44px -14px rgba(216, 224, 223, 0.28) !important;
 }
@@ -2921,21 +2921,21 @@
 .yz-editorial .yz-type-plate {
   backdrop-filter: blur(10px);
   background:
-    radial-gradient(ellipse 74% 88% at 50% 0%, rgba(11, 106, 137, 0.28), transparent 72%),
+    radial-gradient(ellipse 74% 88% at 50% 0%, rgba(6, 79, 110, 0.28), transparent 72%),
     radial-gradient(ellipse 55% 55% at 88% 12%, rgba(216, 224, 223, 0.07), transparent 68%),
     linear-gradient(155deg, #000000 0%, #000000 65%, #000000 100%) !important;
 }
 .yz-editorial .yz-type-card {
   backdrop-filter: blur(8px);
   background:
-    radial-gradient(ellipse 85% 95% at 0% 0%, rgba(11, 106, 137, 0.24), transparent 72%),
+    radial-gradient(ellipse 85% 95% at 0% 0%, rgba(6, 79, 110, 0.24), transparent 72%),
     linear-gradient(155deg, #000000, #000000) !important;
   box-shadow: inset 0 1px 0 rgba(216, 224, 223, 0.06), 0 14px 30px #000000 !important;
 }
 .yz-editorial .yz-type-card:hover,
 .yz-editorial .yz-type-card:focus-visible {
   border-color: color-mix(in srgb, var(--color-mirror) 58%, transparent) !important;
-  box-shadow: inset 0 1px 0 rgba(216, 224, 223, 0.2), 0 20px 44px -12px rgba(11, 106, 137, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(216, 224, 223, 0.2), 0 20px 44px -12px rgba(6, 79, 110, 0.42) !important;
 }
 @media (max-width: 767px) {
   .yz-editorial .yz-match-result {
@@ -2967,7 +2967,7 @@
     --color-silver: #D8E0DF;
     --color-stone: #D8E0DF;
     --color-muted: #D8E0DF;
-    --color-teal: #0B6A89;
+    --color-teal: #064F6E;
     --color-teal-text: #D8E0DF;
     --color-teal: #D8E0DF;
     --color-mirror: #D8E0DF;
@@ -2975,7 +2975,7 @@
     --yz-charcoal: #000000;
     --yz-panel: #000000;
     --yz-panel-raised: #000000;
-    --yz-teal: #0B6A89;
+    --yz-teal: #064F6E;
     --yz-teal-bright: #D8E0DF;
     --yz-silver: #D8E0DF;
     --yz-silver-muted: #D8E0DF;
@@ -3023,7 +3023,7 @@
 .yz-editorial .yz-home-art__core {
   background: radial-gradient(circle at 35% 25%, #000000, #000000 74%);
   border-color: rgba(216, 224, 223, 0.42);
-  box-shadow: 0 0 56px rgba(11, 106, 137, 0.14), inset 0 1px 0 rgba(216, 224, 223, 0.08);
+  box-shadow: 0 0 56px rgba(6, 79, 110, 0.14), inset 0 1px 0 rgba(216, 224, 223, 0.08);
 }
 .yz-editorial .yz-home-art__orbit,
 .yz-editorial .yz-result-plate::before,
@@ -3049,7 +3049,7 @@
 .yz-editorial [class*="bg-silver"],
 .yz-editorial [class*="bg-silver"],
 .yz-editorial [class*="bg-silver"] {
-  background-color: #0B6A89 !important;
+  background-color: #064F6E !important;
 }
 .yz-editorial [class*="border-silver"],
 .yz-editorial [class*="border-silver"],
@@ -3082,24 +3082,24 @@
     --color-silver: #D8E0DF;
     --color-stone: #D8E0DF;
     --color-muted: #D8E0DF;
-    --color-teal: #0B6A89;
+    --color-teal: #064F6E;
     --color-teal-text: #D8E0DF;
-    --color-teal: #0B6A89;
+    --color-teal: #064F6E;
     --color-mirror: #D8E0DF;
 
     --yz-black: #000000;
     --yz-charcoal: #000000;
     --yz-panel: #000000;
     --yz-panel-raised: #000000;
-    --yz-teal: #0B6A89;
+    --yz-teal: #064F6E;
     --yz-teal-bright: #D8E0DF;
     --yz-silver: #D8E0DF;
     --yz-silver-muted: #D8E0DF;
     --yz-line: rgba(216, 224, 223, 0.12);
     --yz-line-strong: rgba(216, 224, 223, 0.21);
-    --yz-silver: #0B6A89;
-    --yz-brass: #0B6A89;
-    --yz-silver-soft: #0B6A89;
+    --yz-silver: #064F6E;
+    --yz-brass: #064F6E;
+    --yz-silver-soft: #064F6E;
 
     --yz-surface: #000000;
     --yz-surface-raised: #000000;
@@ -3125,7 +3125,7 @@
     --color-type-isfp: #D8E0DF;
     --color-type-estp: #D8E0DF;
     --color-type-esfp: #D8E0DF;
-    --type-accent: #0B6A89;
+    --type-accent: #064F6E;
   }
   html, body {
     background: #000000 !important;
@@ -3135,8 +3135,8 @@
   body {
     background-color: #000000 !important;
     background-image:
-      radial-gradient(ellipse 78% 58% at 84% 0%, rgba(11, 106, 137, 0.25), transparent 70%),
-      radial-gradient(ellipse 82% 55% at 12% 100%, rgba(11, 106, 137, 0.13), transparent 74%),
+      radial-gradient(ellipse 78% 58% at 84% 0%, rgba(6, 79, 110, 0.25), transparent 70%),
+      radial-gradient(ellipse 82% 55% at 12% 100%, rgba(6, 79, 110, 0.13), transparent 74%),
       linear-gradient(180deg, #000000 0%, #000000 52%, #000000 100%) !important;
     background-attachment: scroll !important;
   }
@@ -3149,7 +3149,7 @@
     font-weight: 700;
     letter-spacing: -.035em;
   }
-  ::selection { background: rgba(11, 106, 137, 0.62); color: #D8E0DF; }
+  ::selection { background: rgba(6, 79, 110, 0.62); color: #D8E0DF; }
 }
 .yz-editorial {
   --yz-display-serif: "Manrope", system-ui, -apple-system, sans-serif;
@@ -3161,12 +3161,12 @@
   --yz-surface: #000000;
   --yz-surface-raised: #000000;
   --yz-surface-high: #000000;
-  --yz-silver: #0B6A89;
-  --yz-silver-soft: #0B6A89;
-  --yz-brass: #0B6A89;
+  --yz-silver: #064F6E;
+  --yz-silver-soft: #064F6E;
+  --yz-brass: #064F6E;
   color: #D8E0DF;
 }
-.yz-editorial [data-mbti] { --type-accent: #0B6A89 !important; }
+.yz-editorial [data-mbti] { --type-accent: #064F6E !important; }
 .yz-editorial .yz-home-hero,
 .yz-editorial .yz-result-plate,
 .yz-editorial .yz-type-plate,
@@ -3174,7 +3174,7 @@
 .yz-editorial .yz-match-result,
 .yz-editorial .yz-golden-pair {
   background:
-    radial-gradient(ellipse 88% 115% at 8% 0%, rgba(11, 106, 137, 0.25), transparent 70%),
+    radial-gradient(ellipse 88% 115% at 8% 0%, rgba(6, 79, 110, 0.25), transparent 70%),
     linear-gradient(145deg, #000000 0%, #000000 58%, #000000 100%) !important;
   border-color: rgba(216, 224, 223, 0.17) !important;
   box-shadow: 0 24px 68px #000000, inset 0 1px 0 rgba(216, 224, 223, 0.07) !important;
@@ -3194,14 +3194,14 @@
 .yz-editorial [data-editorial-page="quiz"] button.rounded-xl.border:hover:not(:disabled) {
   border-color: rgba(216, 224, 223, 0.58) !important;
   background:
-    linear-gradient(145deg, rgba(11, 106, 137, 0.24), transparent 62%),
+    linear-gradient(145deg, rgba(6, 79, 110, 0.24), transparent 62%),
     #000000 !important;
   box-shadow: 0 20px 46px #000000, inset 0 1px 0 rgba(216, 224, 223, 0.075) !important;
 }
 .yz-editorial .yz-home-art__core {
-  background: radial-gradient(circle at 35% 25%, #0B6A89, #000000 74%) !important;
+  background: radial-gradient(circle at 35% 25%, #064F6E, #000000 74%) !important;
   border-color: rgba(216, 224, 223, 0.48) !important;
-  box-shadow: 0 0 76px rgba(11, 106, 137, 0.22), inset 0 1px 0 rgba(216, 224, 223, 0.12) !important;
+  box-shadow: 0 0 76px rgba(6, 79, 110, 0.22), inset 0 1px 0 rgba(216, 224, 223, 0.12) !important;
 }
 .yz-editorial .yz-home-art__orbit { border-color: rgba(216, 224, 223, 0.28) !important; }
 .yz-editorial .yz-home-art__orbit--outer::before,
@@ -3226,7 +3226,7 @@
 .yz-editorial select:focus-visible {
   outline-color: #D8E0DF !important;
   border-color: rgba(216, 224, 223, 0.62) !important;
-  box-shadow: 0 0 0 3px rgba(11, 106, 137, 0.24) !important;
+  box-shadow: 0 0 0 3px rgba(6, 79, 110, 0.24) !important;
 }
 
 /* Restrained motion: colour and light ease in rather than flash. */
@@ -3246,7 +3246,7 @@
 }
 .yz-editorial .yz-match-selector {
   background:
-    radial-gradient(ellipse 90% 90% at 0% 0%, rgba(11, 106, 137, 0.2), transparent 72%),
+    radial-gradient(ellipse 90% 90% at 0% 0%, rgba(6, 79, 110, 0.2), transparent 72%),
     linear-gradient(155deg, #000000, #000000) !important;
   border-color: rgba(216, 224, 223, 0.16) !important;
   box-shadow: inset 0 1px 0 rgba(216, 224, 223, 0.06), 0 14px 32px #000000 !important;
@@ -3258,19 +3258,19 @@
 }
 .yz-editorial .compatibility-hero {
   background:
-    radial-gradient(ellipse 75% 110% at 6% 0%, rgba(11, 106, 137, 0.3), transparent 72%),
+    radial-gradient(ellipse 75% 110% at 6% 0%, rgba(6, 79, 110, 0.3), transparent 72%),
     radial-gradient(ellipse 55% 75% at 96% 18%, rgba(216, 224, 223, 0.09), transparent 70%),
     linear-gradient(148deg, #000000 0%, #000000 56%, #000000 100%) !important;
 }
 .yz-editorial .yz-match-metric--mirror,
 .yz-editorial .yz-stack-mobile-row--mirror {
   border-color: rgba(216, 224, 223, 0.42) !important;
-  background: linear-gradient(145deg, rgba(11, 106, 137, 0.25), #000000) !important;
+  background: linear-gradient(145deg, rgba(6, 79, 110, 0.25), #000000) !important;
 }
 .yz-editorial .yz-match-metric__value--mirror,
 .yz-editorial .yz-relation-badge--mirror { color: #D8E0DF !important; }
 .yz-editorial .yz-relation-badge--mirror {
-  background: rgba(11, 106, 137, 0.28);
+  background: rgba(6, 79, 110, 0.28);
   border-color: rgba(216, 224, 223, 0.44) !important;
 }
 .yz-editorial .yz-relation-badge--shared,
@@ -3303,7 +3303,7 @@
   }
   body {
     background-image:
-      radial-gradient(ellipse 78% 52% at 82% 0%, rgba(11, 106, 137, 0.16), transparent 72%),
+      radial-gradient(ellipse 78% 52% at 82% 0%, rgba(6, 79, 110, 0.16), transparent 72%),
       linear-gradient(180deg, #000000 0%, #000000 58%, #000000 100%) !important;
   }
 }
@@ -3324,7 +3324,7 @@
 .yz-editorial .yz-match-result,
 .yz-editorial .yz-golden-pair {
   background:
-    radial-gradient(ellipse 82% 105% at 8% 0%, rgba(11, 106, 137, 0.19), transparent 72%),
+    radial-gradient(ellipse 82% 105% at 8% 0%, rgba(6, 79, 110, 0.19), transparent 72%),
     linear-gradient(145deg, #000000 0%, #000000 58%, #000000 100%) !important;
   border-color: rgba(216, 224, 223, 0.15) !important;
 }
@@ -3343,7 +3343,7 @@
   --color-type-isfj: #D8E0DF;
   --color-type-estj: #D8E0DF;
   --color-type-esfj: #D8E0DF;
-  --color-type-istp: #0B6A89;
+  --color-type-istp: #064F6E;
   --color-type-isfp: #D8E0DF;
   --color-type-estp: #D8E0DF;
   --color-type-esfp: #D8E0DF;
@@ -3360,7 +3360,7 @@
 .yz-editorial [data-mbti='ISFJ'] { --type-accent: #D8E0DF !important; }
 .yz-editorial [data-mbti='ESTJ'] { --type-accent: #D8E0DF !important; }
 .yz-editorial [data-mbti='ESFJ'] { --type-accent: #D8E0DF !important; }
-.yz-editorial [data-mbti='ISTP'] { --type-accent: #0B6A89 !important; }
+.yz-editorial [data-mbti='ISTP'] { --type-accent: #064F6E !important; }
 .yz-editorial [data-mbti='ISFP'] { --type-accent: #D8E0DF !important; }
 .yz-editorial [data-mbti='ESTP'] { --type-accent: #D8E0DF !important; }
 .yz-editorial [data-mbti='ESFP'] { --type-accent: #D8E0DF !important; }
@@ -3420,7 +3420,7 @@
     --yz-line-strong: rgba(216, 224, 223, 0.21);
   }
   body, .yz-editorial { color: #D8E0DF; }
-  ::selection { background: rgba(11, 106, 137, 0.72); color: #D8E0DF; }
+  ::selection { background: rgba(6, 79, 110, 0.72); color: #D8E0DF; }
 }
 
 /* One icon language across Lucide and bespoke editorial marks. */
@@ -3457,31 +3457,31 @@
 /* Strict contrast contract — final overrides for every editorial route and overlay. */
 @layer base {
   :root {
-    --color-teal: #0B6A89;
+    --color-teal: #064F6E;
     --color-teal-text: #D8E0DF;
-    --color-type-intj: #0B6A89;
-    --color-type-intp: #0B6A89;
-    --color-type-entj: #0B6A89;
-    --color-type-entp: #0B6A89;
-    --color-type-infj: #0B6A89;
-    --color-type-infp: #0B6A89;
-    --color-type-enfj: #0B6A89;
-    --color-type-enfp: #0B6A89;
-    --color-type-istj: #0B6A89;
-    --color-type-isfj: #0B6A89;
-    --color-type-estj: #0B6A89;
-    --color-type-esfj: #0B6A89;
-    --color-type-istp: #0B6A89;
-    --color-type-isfp: #0B6A89;
-    --color-type-estp: #0B6A89;
-    --color-type-esfp: #0B6A89;
-    --type-accent: #0B6A89;
-    --yz-teal: #0B6A89;
+    --color-type-intj: #064F6E;
+    --color-type-intp: #064F6E;
+    --color-type-entj: #064F6E;
+    --color-type-entp: #064F6E;
+    --color-type-infj: #064F6E;
+    --color-type-infp: #064F6E;
+    --color-type-enfj: #064F6E;
+    --color-type-enfp: #064F6E;
+    --color-type-istj: #064F6E;
+    --color-type-isfj: #064F6E;
+    --color-type-estj: #064F6E;
+    --color-type-esfj: #064F6E;
+    --color-type-istp: #064F6E;
+    --color-type-isfp: #064F6E;
+    --color-type-estp: #064F6E;
+    --color-type-esfp: #064F6E;
+    --type-accent: #064F6E;
+    --yz-teal: #064F6E;
     --yz-teal-bright: #D8E0DF;
     --yz-silver: #D8E0DF;
     --yz-silver-muted: rgba(216, 224, 223, 0.75);
     --yz-silver-soft: rgba(216, 224, 223, 0.75);
-    --yz-brass: #0B6A89;
+    --yz-brass: #064F6E;
     --yz-paper: #D8E0DF;
     --yz-muted: rgba(216, 224, 223, 0.75);
   }
@@ -3493,14 +3493,14 @@
   --color-silver: #D8E0DF;
   --color-stone: rgba(216, 224, 223, 0.75);
   --color-muted: rgba(216, 224, 223, 0.75);
-  --color-teal: #0B6A89;
+  --color-teal: #064F6E;
   --color-teal-text: #D8E0DF;
   --yz-ink: #000000;
   --yz-black: #000000;
   --yz-silver: #D8E0DF;
   --yz-silver-muted: rgba(216, 224, 223, 0.75);
   --yz-silver-soft: rgba(216, 224, 223, 0.75);
-  --yz-teal: #0B6A89;
+  --yz-teal: #064F6E;
   --yz-teal-bright: #D8E0DF;
   --yz-paper: #D8E0DF;
   --yz-muted: rgba(216, 224, 223, 0.75);
@@ -3526,13 +3526,13 @@
 .yz-editorial .bg-teal,
 .yz-editorial [class~="bg-teal"],
 .yz-editorial [style*="background-color: rgb(11, 106, 137)"],
-.yz-editorial [style*="background-color: #0B6A89"] {
+.yz-editorial [style*="background-color: #064F6E"] {
   color: #D8E0DF !important;
 }
 .yz-editorial .bg-teal *,
 .yz-editorial [class~="bg-teal"] *,
 .yz-editorial [style*="background-color: rgb(11, 106, 137)"] *,
-.yz-editorial [style*="background-color: #0B6A89"] * {
+.yz-editorial [style*="background-color: #064F6E"] * {
   color: #D8E0DF !important;
 }
 .yz-editorial .bg-teal svg,
@@ -3574,13 +3574,13 @@
 .yz-editorial [class~="bg-silver"] * { color: #000000 !important; }
 .yz-editorial .bg-teal,
 .yz-editorial [class~="bg-teal"] {
-  background-color: #0B6A89 !important;
+  background-color: #064F6E !important;
   color: #D8E0DF !important;
 }
 .yz-editorial .bg-teal *,
 .yz-editorial [class~="bg-teal"] * { color: #D8E0DF !important; }
 .yz-editorial [class*="bg-teal/"] {
-  background-color: rgba(11, 106, 137, 0.2) !important;
+  background-color: rgba(6, 79, 110, 0.2) !important;
   color: #D8E0DF !important;
 }
 .yz-editorial .yz-relation-badge--shared {
@@ -3648,7 +3648,7 @@
 
 /* =========================================================
    HERO DEPTH, SEAMLESS HEADER & REFINED COMPATIBILITY STUDY
-   Obsidian (#000000) ground with restrained marine teal (#0B6A89)
+   Obsidian (#000000) ground with restrained marine teal (#064F6E)
    atmospheric light and Mist Silver (#D8E0DF) hairlines.
    ========================================================= */
 .yz-editorial {
@@ -3657,10 +3657,10 @@
   --color-teal-hover: #0E7EA2;
   --yz-hero-base: linear-gradient(148deg, #000000 0%, #010406 64%, #031016 100%);
   --yz-hero-glow-soft:
-    radial-gradient(ellipse 80% 82% at 92% 100%, rgba(11, 106, 137, 0.15) 0%, rgba(11, 106, 137, 0.04) 54%, transparent 78%),
+    radial-gradient(ellipse 80% 82% at 92% 100%, rgba(6, 79, 110, 0.15) 0%, rgba(6, 79, 110, 0.04) 54%, transparent 78%),
     linear-gradient(148deg, #000000 0%, #010406 66%, #031016 100%);
   --yz-hero-glow-active:
-    radial-gradient(ellipse 84% 82% at 90% 100%, rgba(11, 106, 137, 0.24) 0%, rgba(11, 106, 137, 0.08) 52%, transparent 78%),
+    radial-gradient(ellipse 84% 82% at 90% 100%, rgba(6, 79, 110, 0.24) 0%, rgba(6, 79, 110, 0.08) 52%, transparent 78%),
     linear-gradient(148deg, #000000 0%, #020608 62%, #041821 100%);
 }
 
@@ -3668,8 +3668,8 @@
 body {
   background-color: #000000 !important;
   background-image:
-    radial-gradient(ellipse 70% 44% at 88% 6%, rgba(11, 106, 137, 0.09), transparent 70%),
-    radial-gradient(ellipse 68% 42% at 12% 96%, rgba(11, 106, 137, 0.07), transparent 74%) !important;
+    radial-gradient(ellipse 70% 44% at 88% 6%, rgba(6, 79, 110, 0.09), transparent 70%),
+    radial-gradient(ellipse 68% 42% at 12% 96%, rgba(6, 79, 110, 0.07), transparent 74%) !important;
 }
 
 /* Seamless Top Header — floats cleanly over Carl Jung engraving and obsidian ground */
@@ -3732,7 +3732,7 @@ body {
 }
 .yz-engraved-plate--prominent {
   opacity: 1 !important;
-  filter: drop-shadow(0 0 24px rgba(11, 106, 137, 0.24));
+  filter: drop-shadow(0 0 24px rgba(6, 79, 110, 0.24));
 }
 .yz-editorial .yz-institute-cta {
   border: 1px solid rgba(216, 224, 223, 0.16) !important;
@@ -3757,7 +3757,7 @@ body {
 .yz-editorial .compatibility-hero,
 .yz-editorial .yz-match-result {
   background:
-    radial-gradient(ellipse 60% 42% at 94% 0%, rgba(11, 106, 137, 0.08), transparent 72%),
+    radial-gradient(ellipse 60% 42% at 94% 0%, rgba(6, 79, 110, 0.08), transparent 72%),
     transparent !important;
   border-top: 1px solid rgba(216, 224, 223, 0.12) !important;
   border-bottom: 1px solid rgba(216, 224, 223, 0.12) !important;
@@ -3786,10 +3786,10 @@ body {
   justify-content: center;
   border: 1px solid rgba(216, 224, 223, 0.36);
   background:
-    radial-gradient(circle at 72% 78%, rgba(11, 106, 137, 0.32), rgba(4, 22, 30, 0.88) 65%, #000000 100%);
+    radial-gradient(circle at 72% 78%, rgba(6, 79, 110, 0.32), rgba(4, 22, 30, 0.88) 65%, #000000 100%);
   box-shadow:
     inset 0 1px 0 rgba(216, 224, 223, 0.16),
-    0 0 42px rgba(11, 106, 137, 0.18);
+    0 0 42px rgba(6, 79, 110, 0.18);
 }
 
 /* Secondary / Interactive Cards: Mirror Pairs, Type Archive Cards, Match Selectors, Quiz & Functions */
@@ -3803,7 +3803,7 @@ body {
 .yz-editorial .yz-golden-pair:focus-visible {
   border-color: rgba(216, 224, 223, 0.36) !important;
   background:
-    radial-gradient(ellipse 84% 82% at 90% 100%, rgba(11, 106, 137, 0.16), transparent 76%),
+    radial-gradient(ellipse 84% 82% at 90% 100%, rgba(6, 79, 110, 0.16), transparent 76%),
     rgba(216, 224, 223, 0.036) !important;
   box-shadow:
     inset 0 1px 0 rgba(216, 224, 223, 0.1),
@@ -3812,7 +3812,7 @@ body {
 .yz-editorial .yz-golden-pair[aria-pressed="true"] {
   border: 1px solid rgba(148, 217, 237, 0.56) !important;
   background:
-    radial-gradient(ellipse 88% 86% at 90% 98%, rgba(11, 106, 137, 0.22), transparent 76%),
+    radial-gradient(ellipse 88% 86% at 90% 98%, rgba(6, 79, 110, 0.22), transparent 76%),
     rgba(216, 224, 223, 0.04) !important;
   box-shadow:
     inset 0 1px 0 rgba(148, 217, 237, 0.16),
@@ -3864,7 +3864,7 @@ body {
 .yz-editorial [data-editorial-page="me"] section.space-y-4 a[data-mbti] {
   border-color: rgba(216, 224, 223, 0.14) !important;
   background:
-    radial-gradient(ellipse 85% 90% at 92% 100%, rgba(11, 106, 137, 0.12), transparent 74%),
+    radial-gradient(ellipse 85% 90% at 92% 100%, rgba(6, 79, 110, 0.12), transparent 74%),
     linear-gradient(148deg, #000000 0%, #020507 64%, #031117 100%) !important;
   box-shadow: inset 0 1px 0 rgba(216, 224, 223, 0.05), 0 12px 30px #000000 !important;
 }
@@ -3934,7 +3934,7 @@ body {
   border-color: rgba(148, 217, 237, 0.32) !important;
   background:
     radial-gradient(ellipse 88% 92% at 94% 100%, rgba(148, 217, 237, 0.1), transparent 74%),
-    rgba(11, 106, 137, 0.08) !important;
+    rgba(6, 79, 110, 0.08) !important;
   box-shadow: inset 0 1px 0 rgba(148, 217, 237, 0.12) !important;
 }
 .yz-editorial .yz-match-metric__value--mirror,
@@ -3942,7 +3942,7 @@ body {
   color: #94D9ED !important;
 }
 .yz-editorial .yz-relation-badge--mirror {
-  background: linear-gradient(135deg, rgba(11, 106, 137, 0.26) 0%, rgba(4, 23, 31, 0.9) 100%) !important;
+  background: linear-gradient(135deg, rgba(6, 79, 110, 0.26) 0%, rgba(4, 23, 31, 0.9) 100%) !important;
   border-color: rgba(148, 217, 237, 0.36) !important;
 }
 
@@ -3960,13 +3960,13 @@ body {
   border-radius: 0 !important;
 }
 .yz-editorial .yz-mode-tab--active {
-  background: linear-gradient(180deg, transparent 30%, rgba(11, 106, 137, 0.16) 100%) !important;
+  background: linear-gradient(180deg, transparent 30%, rgba(6, 79, 110, 0.16) 100%) !important;
   border-bottom-color: #94D9ED !important;
   color: #D8E0DF !important;
 }
 .yz-editorial .yz-compat-chip--active {
   background:
-    radial-gradient(ellipse 90% 90% at 90% 100%, rgba(11, 106, 137, 0.34), transparent 76%),
+    radial-gradient(ellipse 90% 90% at 90% 100%, rgba(6, 79, 110, 0.34), transparent 76%),
     linear-gradient(145deg, #000000 0%, #03151D 100%) !important;
   border-color: rgba(148, 217, 237, 0.42) !important;
 }
@@ -3979,33 +3979,33 @@ body {
 .yz-editorial .yz-stack-mobile-row--mirror {
   border-color: rgba(148, 217, 237, 0.34) !important;
   background:
-    radial-gradient(ellipse 90% 90% at 92% 100%, rgba(11, 106, 137, 0.24), transparent 74%),
+    radial-gradient(ellipse 90% 90% at 92% 100%, rgba(6, 79, 110, 0.24), transparent 74%),
     linear-gradient(142deg, #000000 0%, #02080B 56%, #051E28 100%) !important;
   box-shadow: inset 3px 0 0 #94D9ED, inset 0 1px 0 rgba(148, 217, 237, 0.12) !important;
 }
 .yz-editorial .yz-stack-mobile-row--shared {
   border-color: rgba(216, 224, 223, 0.26) !important;
   background:
-    radial-gradient(ellipse 88% 90% at 92% 100%, rgba(11, 106, 137, 0.14), transparent 74%),
+    radial-gradient(ellipse 88% 90% at 92% 100%, rgba(6, 79, 110, 0.14), transparent 74%),
     linear-gradient(142deg, #000000 0%, #03090C 60%, #071921 100%) !important;
   box-shadow: inset 3px 0 0 rgba(216, 224, 223, 0.65), inset 0 1px 0 rgba(216, 224, 223, 0.08) !important;
 }
 .yz-editorial .yz-stack-mobile-row--contrast {
   border-color: rgba(216, 224, 223, 0.14) !important;
   background:
-    radial-gradient(ellipse 88% 90% at 92% 100%, rgba(11, 106, 137, 0.1), transparent 74%),
+    radial-gradient(ellipse 88% 90% at 92% 100%, rgba(6, 79, 110, 0.1), transparent 74%),
     linear-gradient(142deg, #000000 0%, #020608 64%, #041319 100%) !important;
 }
 
 /* Desktop table rows matching the same gradient hierarchy */
 .yz-editorial .yz-match-result tr.yz-stack-row--mirror td {
-  background: linear-gradient(90deg, rgba(11, 106, 137, 0.14) 0%, rgba(148, 217, 237, 0.05) 55%, rgba(11, 106, 137, 0.1) 100%) !important;
+  background: linear-gradient(90deg, rgba(6, 79, 110, 0.14) 0%, rgba(148, 217, 237, 0.05) 55%, rgba(6, 79, 110, 0.1) 100%) !important;
 }
 .yz-editorial .yz-match-result tr.yz-stack-row--shared td {
-  background: linear-gradient(90deg, rgba(216, 224, 223, 0.06) 0%, rgba(11, 106, 137, 0.08) 100%) !important;
+  background: linear-gradient(90deg, rgba(216, 224, 223, 0.06) 0%, rgba(6, 79, 110, 0.08) 100%) !important;
 }
 .yz-editorial .yz-match-result tr.yz-stack-row--contrast td {
-  background: linear-gradient(90deg, transparent 0%, rgba(11, 106, 137, 0.04) 100%) !important;
+  background: linear-gradient(90deg, transparent 0%, rgba(6, 79, 110, 0.04) 100%) !important;
 }
 .yz-editorial .yz-match-result tr.yz-stack-row--mirror td:first-child {
   box-shadow: inset 3px 0 0 #94D9ED !important;
@@ -4301,7 +4301,7 @@ body {
 }
 .yz-editorial .yz-topbar .yz-lang-switch__btn--active,
 .yz-editorial .yz-topbar .yz-lang-switch__btn[aria-pressed="true"] {
-  background: linear-gradient(180deg, transparent 34%, rgba(11, 106, 137, 0.18) 100%) !important;
+  background: linear-gradient(180deg, transparent 34%, rgba(6, 79, 110, 0.18) 100%) !important;
   border-bottom: 2px solid #94D9ED !important;
   color: #D8E0DF !important;
 }
@@ -4310,7 +4310,7 @@ body {
   border-radius: 16px !important;
   border: 1px solid rgba(216, 224, 223, 0.12) !important;
   background:
-    radial-gradient(ellipse 85% 110% at 86% 100%, rgba(11, 106, 137, 0.16), transparent 72%),
+    radial-gradient(ellipse 85% 110% at 86% 100%, rgba(6, 79, 110, 0.16), transparent 72%),
     linear-gradient(180deg, rgba(3, 12, 17, 0.74) 0%, rgba(0, 0, 0, 0.88) 100%) !important;
   backdrop-filter: blur(14px) saturate(120%);
   -webkit-backdrop-filter: blur(14px) saturate(120%);
