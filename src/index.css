@@ -31,7 +31,7 @@
     --color-type-isfj: #D8E0DF;
     --color-type-estj: #D8E0DF;
     --color-type-esfj: #D8E0DF;
-    --color-type-istp: #0B6A89;
+    --color-type-istp: #D8E0DF;
     --color-type-isfp: #D8E0DF;
     --color-type-estp: #D8E0DF;
     --color-type-esfp: #D8E0DF;
@@ -4387,4 +4387,109 @@ body {
 .yz-editorial .yz-method .yz-inline-link:hover::after,
 .yz-editorial .yz-method .yz-inline-link:focus-visible::after {
   background: rgba(148, 217, 237, 0.8);
+}
+
+
+/* Focused refinements: matrix ergonomics, natural archive glow, and shared emblem light */
+.yz-editorial .yz-type-card {
+  border: 1px solid rgba(216, 224, 223, 0.12) !important;
+  background:
+    radial-gradient(circle at 85% 90%, rgba(6, 79, 110, 0.35) 0%, rgba(6, 79, 110, 0.1) 40%, transparent 75%),
+    #000000 !important;
+  box-shadow: none !important;
+}
+.yz-editorial .yz-type-card::before,
+.yz-editorial .yz-type-card::after {
+  display: none !important;
+}
+.yz-editorial .yz-type-card--you {
+  border-color: rgba(216, 224, 223, 0.4) !important;
+  box-shadow: inset 0 0 0 1px rgba(216, 224, 223, 0.12) !important;
+}
+.yz-editorial .yz-type-card__arrow {
+  color: #D8E0DF !important;
+}
+.yz-editorial .yz-mbti-emblem {
+  color: #D8E0DF;
+  filter:
+    drop-shadow(0 0 5px rgba(6, 79, 110, 0.72))
+    drop-shadow(0 0 14px rgba(6, 79, 110, 0.38));
+  transition: filter 240ms ease, transform 240ms ease;
+}
+.yz-editorial .compatibility-hero__type-mark {
+  color: #D8E0DF !important;
+  border-color: rgba(6, 79, 110, 0.65) !important;
+  background: rgba(6, 79, 110, 0.12) !important;
+}
+.yz-editorial .yz-match-score-glow {
+  color: #D8E0DF !important;
+  text-shadow:
+    0 0 24px rgba(6, 79, 110, 0.9),
+    0 0 48px rgba(56, 189, 248, 0.25);
+}
+.yz-editorial .yz-match-matrix {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.yz-editorial .yz-match-matrix table {
+  width: max-content !important;
+  min-width: 780px;
+  border-collapse: separate !important;
+  border-spacing: 0;
+}
+.yz-editorial .yz-match-matrix thead th {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #000000 !important;
+}
+.yz-editorial .yz-match-matrix thead th:first-child {
+  left: 0;
+  z-index: 30;
+  background: #000000 !important;
+}
+.yz-editorial .yz-match-matrix tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  background: #000000 !important;
+  border-right: 1px solid rgba(216, 224, 223, 0.2) !important;
+}
+.yz-editorial .yz-match-matrix td button {
+  min-width: 44px;
+  width: 44px;
+  min-height: 44px;
+  height: 44px;
+}
+.yz-editorial .yz-match-pair-head > div:last-child {
+  justify-self: end;
+  text-align: right;
+  align-items: flex-end;
+}
+.yz-editorial .yz-match-pair-head > div:last-child > div:last-child {
+  text-align: right;
+}
+@media (max-width: 767px) {
+  .yz-editorial .yz-topbar {
+    padding-top: calc(.55rem + env(safe-area-inset-top)) !important;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .yz-editorial .yz-type-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(216, 224, 223, 0.3) !important;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.7) !important;
+  }
+  .yz-editorial .yz-type-card:hover .yz-mbti-emblem {
+    filter:
+      drop-shadow(0 0 7px rgba(6, 79, 110, 0.9))
+      drop-shadow(0 0 20px rgba(6, 79, 110, 0.48));
+    transform: scale(1.045);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yz-editorial .yz-mbti-emblem { transition: none; }
 }
