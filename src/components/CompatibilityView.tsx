@@ -63,7 +63,7 @@ function mirrorOf(fn: FunctionCode): FunctionCode {
 function getMatrixCellStyle(pct: number, isSelected: boolean, isCrosshair: boolean) {
   if (isSelected) {
     return {
-      backgroundColor: '#0B6A89',
+      backgroundColor: '#064F6E',
       color: '#D8E0DF',
       boxShadow: 'inset 0 0 0 1.5px #D8E0DF',
     };
@@ -398,8 +398,8 @@ export function CompatibilityView({
 
             <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(140px,auto)] items-center gap-5 sm:gap-8">
               <div className="min-w-0 space-y-4 sm:space-y-5">
-                <div className="yz-match-pair-head grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-5 min-w-0">
-                  <div className="min-w-0 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
+                <div className="yz-match-pair-head grid grid-cols-[1fr_auto_1fr] items-center gap-3 w-full min-w-0">
+                  <div className="min-w-0 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 justify-self-start text-left">
                     <div className="flex items-center gap-2.5 sm:contents">
                       <button
                         type="button"
@@ -424,11 +424,11 @@ export function CompatibilityView({
                     </div>
                   </div>
 
-                  <span className="font-serif italic text-xl sm:text-3xl text-teal-text/75 px-0.5 sm:px-1 self-center" aria-hidden="true">
+                  <span className="font-serif italic text-xl sm:text-3xl text-silver/75 px-0.5 sm:px-1 self-center justify-self-center" aria-hidden="true">
                     ×
                   </span>
 
-                  <div className="min-w-0 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
+                  <div className="min-w-0 flex flex-col items-end text-right sm:flex-row-reverse sm:items-center gap-2 sm:gap-4 justify-self-end">
                     <div className="flex items-center gap-2.5 sm:contents">
                       <button
                         type="button"
@@ -474,13 +474,9 @@ export function CompatibilityView({
                 <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-stone">
                   Match index
                 </span>
-                <span
-                  className={`font-serif text-[clamp(2.5rem,8vw,4.5rem)] leading-[0.92] tracking-tight tabular-nums ${
-                    specialPairing ? 'text-[var(--color-mirror)]' : 'text-teal-text'
-                  }`}
-                >
-                  {scorePct}
-                  <span className="text-[0.5em] text-silver/85">%</span>
+                <span className="inline-flex items-baseline font-serif text-5xl sm:text-6xl font-semibold tracking-tight leading-[0.92] tabular-nums text-silver yz-match-score-glow">
+                  <span>{scorePct}</span>
+                  <span className="ml-0.5 text-2xl sm:text-3xl opacity-80">%</span>
                 </span>
               </div>
             </div>
@@ -1102,11 +1098,12 @@ export function CompatibilityView({
             <p className="text-[13px] text-stone">{compatCopy.matrixHint}</p>
           </div>
 
-          <div className="yz-match-matrix overflow-x-auto border border-silver/12 rounded-xl bg-vellum/85">
-            <table className="w-full border-collapse text-xs tabular-nums">
+          <p className="px-1 text-[11px] text-stone/75 sm:hidden">Swipe horizontally to see all 16 types →</p>
+          <div className="yz-match-matrix w-full max-w-full overflow-x-auto border border-silver/12 rounded-xl bg-vellum/85">
+            <table className="w-max min-w-[780px] border-separate border-spacing-0 text-xs tabular-nums">
               <thead>
                 <tr>
-                  <th className="sticky left-0 z-10 bg-vellum p-1.5 text-left text-xs text-stone border-b border-r border-silver/12">
+                  <th className="sticky top-0 left-0 z-30 bg-[#000000] p-1.5 text-left text-xs text-stone border-b border-r border-silver/20">
                     ×
                   </th>
                   {COMPAT_ORDER.map((colCode) => {
@@ -1114,7 +1111,7 @@ export function CompatibilityView({
                     return (
                       <th
                         key={colCode}
-                        className={`p-1.5 font-serif text-xs font-semibold border-b border-silver/12 min-w-[44px] sm:min-w-[38px] ${
+                        className={`sticky top-0 z-20 bg-[#000000] p-1.5 font-serif text-xs font-semibold border-b border-silver/12 min-w-[48px] ${
                           isColActive ? 'text-teal-text' : 'text-silver/85'
                         }`}
                       >
@@ -1130,7 +1127,7 @@ export function CompatibilityView({
                   return (
                     <tr key={rowCode}>
                       <th
-                        className={`sticky left-0 z-10 bg-vellum p-1.5 font-serif text-xs font-semibold text-left border-r border-b border-silver/12 ${
+                        className={`sticky left-0 z-10 bg-[#000000] p-1.5 font-serif text-xs font-semibold text-left border-r border-b border-silver/20 min-w-[56px] ${
                           isRowActive ? 'text-teal-text' : 'text-silver/85'
                         }`}
                       >
@@ -1158,7 +1155,7 @@ export function CompatibilityView({
                               }}
                               aria-label={`${rowCode} with ${colCode}: ${pct}%`}
                               style={getMatrixCellStyle(pct, isSelected, isCrosshair)}
-                               className="w-11 h-11 sm:w-full sm:h-9 flex items-center justify-center font-medium cursor-pointer hover:ring-1 hover:ring-silver/60 focus-visible:outline-2 focus-visible:outline-teal-text"
+                               className="w-11 min-w-[44px] h-11 min-h-[44px] flex items-center justify-center font-medium rounded-md cursor-pointer hover:ring-1 hover:ring-silver/60 focus-visible:outline-2 focus-visible:outline-teal-text"
                             >
                               {pct}
                             </button>
