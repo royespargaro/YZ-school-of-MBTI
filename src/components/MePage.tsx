@@ -228,7 +228,7 @@ export function MePage({
 
       {/* 4. Close call neighbours (only if any axis is Close call) */}
       {closeCallAxes.length > 0 && (
-        <section className="rounded-md border border-silver/12 bg-vellum p-6 space-y-4">
+        <section className="rounded-md border border-silver/12 bg-vellum p-4 sm:p-6 space-y-4">
           <p className="text-[15px] sm:text-base text-silver/90">{copy.profile.near}</p>
           <div className="flex flex-wrap gap-2">
             {closeCallAxes.map(({ pair, flippedLetter, neighbourCode }) => (
@@ -356,15 +356,15 @@ export function MePage({
       </section>
 
       {/* 8. Sticky action bar: Share card + Copy link */}
-      <div className="no-print sticky bottom-[calc(12px+env(safe-area-inset-bottom))] md:bottom-4 z-30">
-        <div className="rounded-md border border-silver/15 bg-vellum-elevated p-2 sm:p-2.5 shadow-[0_-8px_24px_#000000] space-y-1.5">
+      <div className="yz-result-dock no-print sticky bottom-[calc(12px+env(safe-area-inset-bottom))] md:bottom-4 z-30">
+        <div className="yz-result-dock__bar rounded-2xl border border-silver/12 p-1.5 sm:p-2 space-y-1.5">
           <div className="flex items-center gap-2">
-            <Button variant="primary" className="flex-1 min-w-0 px-3 text-[13px] sm:text-sm" onClick={handleShareCard}>
+            <Button variant="primary" className="yz-result-dock__share flex-1 min-w-0 px-3 text-[13px] sm:text-sm" onClick={handleShareCard}>
               <Share2 className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="truncate">{copy.profile.shareCard}</span>
             </Button>
 
-            <Button variant="secondary" className="flex-1 min-w-0 px-3 text-[13px] sm:text-sm" onClick={handleCopyLink}>
+            <Button variant="secondary" className="yz-result-dock__copy flex-1 min-w-0 px-3 text-[13px] sm:text-sm" onClick={handleCopyLink}>
               <Link2 className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="truncate">{copy.profile.copyLink}</span>
             </Button>

@@ -1,6 +1,6 @@
 import type { SVGProps } from 'react';
 
-export type EditorialIconName = 'mirror' | 'axis' | 'external';
+export type EditorialIconName = 'mirror' | 'axis' | 'external' | 'forward';
 
 interface EditorialIconProps extends Omit<SVGProps<SVGSVGElement>, 'name' | 'width' | 'height'> {
   name: EditorialIconName;
@@ -8,7 +8,7 @@ interface EditorialIconProps extends Omit<SVGProps<SVGSVGElement>, 'name' | 'wid
 }
 
 export function EditorialIcon({ name, size, className, ...props }: EditorialIconProps) {
-  const dimension = size ?? (name === 'external' ? 16 : 14);
+  const dimension = size ?? (name === 'external' || name === 'forward' ? 16 : 14);
 
   return (
     <svg
@@ -27,24 +27,30 @@ export function EditorialIcon({ name, size, className, ...props }: EditorialIcon
     >
       {name === 'mirror' && (
         <>
-          <path d="M4.25 3.25H2.75v9.5h1.5" />
-          <path d="M11.75 3.25h1.5v9.5h-1.5" />
-          <path d="M6.25 5.25 8 8l-1.75 2.75" />
-          <path d="M9.75 5.25 8 8l1.75 2.75" />
+          <path d="M3 5.25h10" />
+          <path d="M10.5 2.75 13 5.25 10.5 7.75" />
+          <path d="M13 10.75H3" />
+          <path d="M5.5 8.25 3 10.75 5.5 13.25" />
         </>
       )}
       {name === 'axis' && (
         <>
-          <path d="M3 8h10" />
-          <circle cx="2.5" cy="8" r="1" fill="currentColor" stroke="none" />
-          <circle cx="13.5" cy="8" r="1" fill="currentColor" stroke="none" />
-          <path d="M8 5.5v5" />
+          <path d="M2.5 8h11" />
+          <path d="M8 4v8" />
+          <path d="M4.25 6.25v3.5" />
+          <path d="M11.75 6.25v3.5" />
         </>
       )}
       {name === 'external' && (
         <>
           <path d="M5 11 11.25 4.75" />
           <path d="M6.25 4.75h5v5" />
+        </>
+      )}
+      {name === 'forward' && (
+        <>
+          <path d="M3.25 8h9.5" />
+          <path d="M9 4.25 12.75 8 9 11.75" />
         </>
       )}
     </svg>

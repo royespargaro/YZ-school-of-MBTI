@@ -1,5 +1,8 @@
 import { useMemo, useState } from 'react';
 import {
+  ArrowLeftRight,
+  ArrowUpDown,
+  Check,
   Grid3X3,
   Info,
   Sparkles,
@@ -258,16 +261,16 @@ export function CompatibilityView({
         <div
           role="group"
           aria-label={compatCopy.modeAria}
-          className="grid grid-cols-2 sm:inline-flex items-center w-full sm:w-auto border border-silver/15 rounded-lg bg-vellum/75 backdrop-blur-md p-1 gap-1"
+          className="yz-compat-mode-switch grid grid-cols-2 sm:inline-flex items-center w-full sm:w-auto gap-3 sm:gap-5 pt-1"
         >
           <button
             type="button"
             aria-pressed={mode === 'studio'}
             onClick={() => setMode('studio')}
-            className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-md transition-all duration-150 ${
+            className={`yz-mode-tab inline-flex items-center justify-center sm:justify-start gap-2 min-h-[44px] px-1 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer border-b-2 transition-all duration-150 ${
               mode === 'studio'
-                ? 'bg-teal text-silver font-semibold shadow-[0_0_20px_rgba(11, 106, 137, 0.45)] border border-teal-text/40'
-                : 'text-stone hover:text-silver hover:bg-silver/[0.04]'
+                ? 'yz-mode-tab--active text-silver font-semibold border-silver'
+                : 'text-stone hover:text-silver border-transparent hover:border-silver/25'
             }`}
           >
             <Sparkles className="w-4 h-4" aria-hidden="true" />
@@ -277,10 +280,10 @@ export function CompatibilityView({
             type="button"
             aria-pressed={mode === 'matrix'}
             onClick={() => setMode('matrix')}
-            className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-md transition-all duration-150 ${
+            className={`yz-mode-tab inline-flex items-center justify-center sm:justify-start gap-2 min-h-[44px] px-1 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer border-b-2 transition-all duration-150 ${
               mode === 'matrix'
-                ? 'bg-teal text-silver font-semibold shadow-[0_0_20px_rgba(11, 106, 137, 0.45)] border border-teal-text/40'
-                : 'text-stone hover:text-silver hover:bg-silver/[0.04]'
+                ? 'yz-mode-tab--active text-silver font-semibold border-silver'
+                : 'text-stone hover:text-silver border-transparent hover:border-silver/25'
             }`}
           >
             <Grid3X3 className="w-4 h-4" aria-hidden="true" />
@@ -289,8 +292,8 @@ export function CompatibilityView({
         </div>
       </header>
 
-      {/* Unified Pair Selector Cards + Main Hero Study */}
-      <div className="yz-match-workspace space-y-3.5">
+      {/* Unified Pair Selector Bar + Seamless Study Readout */}
+      <div className="yz-match-workspace space-y-6 sm:space-y-8">
         <div className="yz-match-selectors grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-2.5 items-stretch">
           <div
             data-mbti={typeA}
@@ -341,9 +344,10 @@ export function CompatibilityView({
               onClick={handleSwap}
               aria-label={compatCopy.swap}
               title={compatCopy.swap}
-              className="yz-match-swap min-w-[44px] min-h-[44px] w-full sm:w-11 sm:h-11 inline-flex items-center justify-center gap-2 px-3 border border-silver/18 rounded-xl bg-vellum-elevated/70 backdrop-blur-md text-stone hover:text-silver hover:border-teal-text/60 hover:bg-teal/25 active:scale-95 transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
+              className="yz-match-swap min-w-[44px] min-h-[44px] w-full sm:w-11 sm:h-11 inline-flex items-center justify-center gap-2 px-3 border border-silver/15 rounded-xl bg-ink/80 text-stone hover:text-silver hover:border-teal-text/50 hover:bg-teal/15 active:scale-95 transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
             >
-              <EditorialIcon name="mirror" size={16} className="shrink-0" />
+              <ArrowUpDown className="w-4 h-4 sm:hidden shrink-0" aria-hidden="true" />
+              <ArrowLeftRight className="hidden sm:block w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="sm:hidden text-[13px] font-medium">{compatCopy.swap}</span>
             </button>
           </div>
@@ -382,9 +386,7 @@ export function CompatibilityView({
         </div>
 
         {mode === 'studio' && (
-          <div className="yz-match-result compatibility-hero relative isolate min-w-0 overflow-hidden rounded-xl border border-silver/15 px-4 py-5 sm:px-8 sm:py-8 space-y-6 sm:space-y-7 backdrop-blur-md">
-            <div aria-hidden="true" className="compatibility-hero__glow pointer-events-none absolute inset-0 -z-10" />
-
+          <div className="yz-match-result compatibility-hero relative min-w-0 border-y border-silver/12 py-6 sm:py-8 space-y-6 sm:space-y-7">
             <div className="flex items-center justify-between gap-3 border-b border-silver/12 pb-3.5">
               <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] uppercase text-teal-text">
                 Compatibility study
@@ -396,42 +398,58 @@ export function CompatibilityView({
 
             <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(140px,auto)] items-center gap-5 sm:gap-8">
               <div className="min-w-0 space-y-4 sm:space-y-5">
-                <div className="flex min-w-0 flex-wrap items-center gap-2.5 sm:gap-5">
-                  <button
-                    type="button"
-                    data-mbti={typeA}
-                    onClick={() => onSelectType(typeA)}
-                    title={`${typeA} — ${compatCopy.openProfile}`}
-                    className="compatibility-hero__type-mark shrink-0 cursor-pointer transition-transform duration-150 hover:scale-105"
-                  >
-                    <MbtiEmblem code={typeA} strokeWidth={1.85} className="w-7 h-7 sm:w-9 sm:h-9" />
-                  </button>
-                  <div className="min-w-0">
-                    <div className="font-serif text-[clamp(1.65rem,6vw,3.15rem)] leading-[0.94] tracking-tight text-silver">
-                      {typeA}
+                <div className="yz-match-pair-head grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-5 min-w-0">
+                  <div className="min-w-0 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
+                    <div className="flex items-center gap-2.5 sm:contents">
+                      <button
+                        type="button"
+                        data-mbti={typeA}
+                        onClick={() => onSelectType(typeA)}
+                        title={`${typeA} — ${compatCopy.openProfile}`}
+                        className="compatibility-hero__type-mark shrink-0 cursor-pointer transition-transform duration-150 hover:scale-105"
+                      >
+                        <MbtiEmblem code={typeA} strokeWidth={1.85} className="w-6 h-6 sm:w-9 sm:h-9" />
+                      </button>
+                      <div className="font-serif text-[clamp(1.5rem,6vw,3.15rem)] leading-[0.94] tracking-tight text-silver sm:hidden">
+                        {typeA}
+                      </div>
                     </div>
-                    <div className="mt-1 text-xs sm:text-sm text-stone leading-snug break-words">
-                      {infoA.title[lang]}
+                    <div className="min-w-0">
+                      <div className="hidden sm:block font-serif text-[clamp(1.65rem,6vw,3.15rem)] leading-[0.94] tracking-tight text-silver">
+                        {typeA}
+                      </div>
+                      <div className="sm:mt-1 text-xs sm:text-sm text-stone leading-snug break-words">
+                        {infoA.title[lang]}
+                      </div>
                     </div>
                   </div>
-                  <span className="font-serif italic text-xl sm:text-3xl text-teal-text/75 px-0.5 sm:px-1" aria-hidden="true">
+
+                  <span className="font-serif italic text-xl sm:text-3xl text-teal-text/75 px-0.5 sm:px-1 self-center" aria-hidden="true">
                     ×
                   </span>
-                  <button
-                    type="button"
-                    data-mbti={typeB}
-                    onClick={() => onSelectType(typeB)}
-                    title={`${typeB} — ${compatCopy.openProfile}`}
-                    className="compatibility-hero__type-mark shrink-0 cursor-pointer transition-transform duration-150 hover:scale-105"
-                  >
-                    <MbtiEmblem code={typeB} strokeWidth={1.85} className="w-7 h-7 sm:w-9 sm:h-9" />
-                  </button>
-                  <div className="min-w-0">
-                    <div className="font-serif text-[clamp(1.65rem,6vw,3.15rem)] leading-[0.94] tracking-tight text-silver">
-                      {typeB}
+
+                  <div className="min-w-0 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
+                    <div className="flex items-center gap-2.5 sm:contents">
+                      <button
+                        type="button"
+                        data-mbti={typeB}
+                        onClick={() => onSelectType(typeB)}
+                        title={`${typeB} — ${compatCopy.openProfile}`}
+                        className="compatibility-hero__type-mark shrink-0 cursor-pointer transition-transform duration-150 hover:scale-105"
+                      >
+                        <MbtiEmblem code={typeB} strokeWidth={1.85} className="w-6 h-6 sm:w-9 sm:h-9" />
+                      </button>
+                      <div className="font-serif text-[clamp(1.5rem,6vw,3.15rem)] leading-[0.94] tracking-tight text-silver sm:hidden">
+                        {typeB}
+                      </div>
                     </div>
-                    <div className="mt-1 text-xs sm:text-sm text-stone leading-snug break-words">
-                      {infoB.title[lang]}
+                    <div className="min-w-0">
+                      <div className="hidden sm:block font-serif text-[clamp(1.65rem,6vw,3.15rem)] leading-[0.94] tracking-tight text-silver">
+                        {typeB}
+                      </div>
+                      <div className="sm:mt-1 text-xs sm:text-sm text-stone leading-snug break-words">
+                        {infoB.title[lang]}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -452,7 +470,7 @@ export function CompatibilityView({
                 </div>
               </div>
 
-              <div className="compatibility-hero__score yz-match-result__score self-stretch flex flex-col justify-center md:text-right md:pl-7 md:border-l border-silver/12">
+              <div className="compatibility-hero__score yz-match-result__score self-stretch flex flex-row md:flex-col items-baseline md:items-end justify-between md:justify-center gap-2 pt-3 md:pt-0 border-t md:border-t-0 md:text-right md:pl-7 md:border-l border-silver/12">
                 <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-stone">
                   Match index
                 </span>
@@ -488,22 +506,24 @@ export function CompatibilityView({
               )}
             </div>
 
-            {/* 3 Key Pair Metrics: Clean, layered translucent metric plates on desktop & mobile */}
-            <div className="yz-match-metrics grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5 border-t border-silver/12 pt-5 min-w-0">
+            {/* 3 Key Pair Metrics: Uniform alignment across mobile stacked & desktop 3-column layouts */}
+            <div className="yz-match-metrics grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-3.5 border-t border-silver/12 pt-5 min-w-0">
               {/* Shared Letters */}
-              <div className="yz-match-metric yz-match-metric--letters relative overflow-hidden rounded-lg border border-silver/14 p-3.5 sm:p-4 flex flex-col justify-between gap-2">
-                <div className="flex items-baseline justify-between gap-3 min-w-0">
-                  <span className="text-[12px] sm:text-[13px] font-medium text-stone truncate">
+              <div className="yz-match-metric yz-match-metric--letters relative overflow-hidden rounded-lg border p-3.5 sm:p-4 flex flex-col justify-start gap-2.5 min-w-0">
+                <div className="yz-match-metric__head flex items-baseline justify-between gap-3 w-full min-w-0">
+                  <span className="yz-match-metric__label text-[13px] font-medium text-stone leading-snug">
                     {compatCopy.sharedLetters}
                   </span>
-                  <span className="font-serif text-xl sm:text-2xl font-semibold text-silver tabular-nums leading-none shrink-0">
+                  <span className="yz-match-metric__value font-serif text-xl sm:text-2xl font-semibold text-silver tabular-nums leading-none whitespace-nowrap shrink-0">
                     {sharedLetters.length} / 4
                   </span>
                 </div>
-                <div className="space-y-1">
-                  <p className="font-mono text-[13px] tracking-[0.06em] font-medium text-silver/95">
-                    {sharedLetters.length > 0 ? sharedLetters.join(' · ') : compatCopy.noneLabel}
-                  </p>
+                <div className="yz-match-metric__body space-y-1.5 w-full min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[13px] leading-snug">
+                    <span className="font-mono tracking-[0.04em] font-medium text-silver/95">
+                      {sharedLetters.length > 0 ? sharedLetters.join(' · ') : compatCopy.noneLabel}
+                    </span>
+                  </div>
                   <p className="text-[12px] sm:text-[13px] text-stone/90 leading-snug">
                     {compatCopy.sharedLettersHint}
                   </p>
@@ -511,17 +531,17 @@ export function CompatibilityView({
               </div>
 
               {/* Shared Functions */}
-              <div className="yz-match-metric yz-match-metric--shared relative overflow-hidden rounded-lg border border-silver/16 p-3.5 sm:p-4 flex flex-col justify-between gap-2">
-                <div className="flex items-baseline justify-between gap-3 min-w-0">
-                  <span className="text-[12px] sm:text-[13px] font-medium text-stone truncate">
+              <div className="yz-match-metric yz-match-metric--shared relative overflow-hidden rounded-lg border p-3.5 sm:p-4 flex flex-col justify-start gap-2.5 min-w-0">
+                <div className="yz-match-metric__head flex items-baseline justify-between gap-3 w-full min-w-0">
+                  <span className="yz-match-metric__label text-[13px] font-medium text-stone leading-snug">
                     {compatCopy.sharedFuncs}
                   </span>
-                  <span className="font-serif text-xl sm:text-2xl font-semibold text-silver tabular-nums leading-none shrink-0">
+                  <span className="yz-match-metric__value font-serif text-xl sm:text-2xl font-semibold text-silver tabular-nums leading-none whitespace-nowrap shrink-0">
                     {stackMetrics.sharedFunctions.length} / 4
                   </span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[13px]">
+                <div className="yz-match-metric__body space-y-1.5 w-full min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[13px] leading-snug">
                     <span className="font-mono tracking-[0.04em] font-medium text-silver/95">
                       {stackMetrics.sharedFunctions.length > 0
                         ? stackMetrics.sharedFunctions.join(' · ')
@@ -539,19 +559,19 @@ export function CompatibilityView({
                 </div>
               </div>
 
-              {/* Mirror Functions — Distinct Luminous Sea-Glass Cyan (#D8E0DF) */}
-              <div className="yz-match-metric yz-match-metric--mirror relative overflow-hidden rounded-lg border p-3.5 sm:p-4 flex flex-col justify-between gap-2">
-                <div className="flex items-baseline justify-between gap-3 min-w-0">
-                  <span className="inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] font-semibold text-[var(--color-mirror)] truncate">
+              {/* Mirror Functions — Distinct Luminous Sea-Glass Cyan */}
+              <div className="yz-match-metric yz-match-metric--mirror relative overflow-hidden rounded-lg border p-3.5 sm:p-4 flex flex-col justify-start gap-2.5 min-w-0">
+                <div className="yz-match-metric__head flex items-baseline justify-between gap-3 w-full min-w-0">
+                  <span className="yz-match-metric__label inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--color-mirror)] leading-snug">
                     <EditorialIcon name="mirror" size={14} />
                     <span>{compatCopy.mirrorFuncsLabel}</span>
                   </span>
-                  <span className="yz-match-metric__value--mirror font-serif text-xl sm:text-2xl font-semibold tabular-nums leading-none shrink-0">
+                  <span className="yz-match-metric__value yz-match-metric__value--mirror font-serif text-xl sm:text-2xl font-semibold tabular-nums leading-none whitespace-nowrap shrink-0">
                     {stackMetrics.mirrorPairs.length} / 4
                   </span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[13px]">
+                <div className="yz-match-metric__body space-y-1.5 w-full min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[13px] leading-snug">
                     <span className="font-mono tracking-[0.03em] font-medium text-[var(--color-mirror)]">
                       {stackMetrics.mirrorPairs.length > 0
                         ? <MirrorText text={stackMetrics.mirrorPairs.join(' · ')} />
@@ -590,12 +610,13 @@ export function CompatibilityView({
                   return (
                     <div
                       key={idx}
-                      className={`yz-stack-mobile-row rounded-lg border p-3 space-y-2 ${
+                      data-stack-slot={idx}
+                      className={`yz-stack-mobile-row rounded-xl border p-3.5 space-y-2.5 ${
                         mirrored
                           ? 'yz-stack-mobile-row--mirror'
                           : identical
                           ? 'yz-stack-mobile-row--shared'
-                          : 'border-silver/12 bg-ink/40'
+                          : 'yz-stack-mobile-row--contrast'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -618,32 +639,21 @@ export function CompatibilityView({
                         )}
                       </div>
 
-                      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
-                        {onOpenFunction ? (
-                          <button
-                            type="button"
-                            onClick={() => onOpenFunction(fnA)}
-                            className="min-h-[44px] min-w-0 flex flex-col justify-center rounded-md px-2 py-1 text-left hover:bg-silver/[0.05] active:scale-[0.98] transition-all cursor-pointer"
-                          >
-                            <span className="font-mono text-[10px] text-muted">{typeA}</span>
-                            <span className="font-serif text-base font-semibold text-silver leading-tight">
-                              {fnA}{' '}
-                              <span className="font-sans text-[11px] font-normal text-stone">
-                                · {FUNCTIONS[fnA].name[lang]}
-                              </span>
-                            </span>
-                          </button>
-                        ) : (
-                          <div className="min-w-0 px-2 py-1">
-                            <span className="font-mono text-[10px] text-muted block">{typeA}</span>
-                            <span className="font-serif text-base font-semibold text-silver">
-                              {fnA}
-                            </span>
-                          </div>
-                        )}
+                      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-3 pt-0.5">
+                        <div className="min-w-0 flex flex-col items-start gap-1 text-left">
+                          <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-stone/75 leading-none">
+                            {typeA}
+                          </span>
+                          <span className="font-serif text-xl font-semibold text-silver leading-none tracking-tight">
+                            {fnA}
+                          </span>
+                          <span className="font-sans text-[12px] text-stone/90 leading-snug break-words">
+                            {FUNCTIONS[fnA].name[lang]}
+                          </span>
+                        </div>
 
                         <span
-                          className={`text-xs font-mono px-1 ${
+                          className={`mt-4 text-xs font-mono px-1 select-none ${
                             mirrored
                               ? 'text-[var(--color-mirror)]'
                               : identical
@@ -655,28 +665,17 @@ export function CompatibilityView({
                           {mirrored ? '↔' : identical ? '=' : '·'}
                         </span>
 
-                        {onOpenFunction ? (
-                          <button
-                            type="button"
-                            onClick={() => onOpenFunction(fnB)}
-                            className="min-h-[44px] min-w-0 flex flex-col justify-center items-end rounded-md px-2 py-1 text-right hover:bg-silver/[0.05] active:scale-[0.98] transition-all cursor-pointer"
-                          >
-                            <span className="font-mono text-[10px] text-muted">{typeB}</span>
-                            <span className="font-serif text-base font-semibold text-silver leading-tight">
-                              <span className="font-sans text-[11px] font-normal text-stone">
-                                {FUNCTIONS[fnB].name[lang]} ·{' '}
-                              </span>
-                              {fnB}
-                            </span>
-                          </button>
-                        ) : (
-                          <div className="min-w-0 px-2 py-1 text-right">
-                            <span className="font-mono text-[10px] text-muted block">{typeB}</span>
-                            <span className="font-serif text-base font-semibold text-silver">
-                              {fnB}
-                            </span>
-                          </div>
-                        )}
+                        <div className="min-w-0 flex flex-col items-end gap-1 text-right">
+                          <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-stone/75 leading-none">
+                            {typeB}
+                          </span>
+                          <span className="font-serif text-xl font-semibold text-silver leading-none tracking-tight">
+                            {fnB}
+                          </span>
+                          <span className="font-sans text-[12px] text-stone/90 leading-snug break-words">
+                            {FUNCTIONS[fnB].name[lang]}
+                          </span>
+                        </div>
                       </div>
                     </div>
                   );
@@ -781,7 +780,7 @@ export function CompatibilityView({
 
             {/* Four letters interactive dichotomy bar */}
             <div className="space-y-2 border-t border-silver/12 pt-4">
-              <div className="yz-match-dimensions grid grid-cols-2 sm:grid-cols-4 gap-2 min-w-0">
+              <div className="yz-match-dimensions grid grid-cols-2 sm:grid-cols-4 auto-rows-fr gap-2 min-w-0">
                 {PAIRS.map((pair, idx) => {
                   const lA = typeA[idx] as DichotomyLetter;
                   const lB = typeB[idx] as DichotomyLetter;
@@ -793,20 +792,28 @@ export function CompatibilityView({
                       type="button"
                       aria-pressed={isFocused}
                       onClick={() => setActiveAxisIdx(isFocused ? null : idx)}
-                      className={`min-h-[44px] px-2.5 py-2 text-center border rounded-lg transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text ${
+                      className={`h-full min-h-[82px] sm:min-h-[88px] px-2.5 py-2.5 flex flex-col items-center justify-center gap-1.5 text-center border rounded-lg transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text ${
                         isFocused
-                          ? 'border-teal-text bg-teal/30 shadow-[0_0_20px_rgba(11, 106, 137, 0.35)]'
+                          ? 'border-teal-text bg-teal/30 shadow-[0_0_20px_rgba(11,106,137,0.35)]'
                           : 'border-silver/14 bg-ink/45 hover:border-teal-text/45 hover:bg-vellum-elevated/70'
                       }`}
                     >
-                      <div className="flex flex-col items-center justify-center gap-1.5 min-h-[72px]">
-                        <div className="font-serif text-base sm:text-lg text-silver leading-tight whitespace-nowrap">
-                          {lA} / {lB}
-                        </div>
-                        <EditorialIcon name="axis" size={14} className={isFocused ? 'text-teal-text' : 'text-stone'} />
-                        <div className="text-xs text-stone leading-tight text-center">
-                          {aligned ? compatCopy.same : compatCopy.different}
-                        </div>
+                      <div className="font-serif text-base sm:text-lg text-silver leading-tight whitespace-nowrap">
+                        {lA} / {lB}
+                      </div>
+                      {aligned ? (
+                        <Check
+                          className={`w-3.5 h-3.5 ${isFocused ? 'text-teal-text' : 'text-stone'}`}
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <ArrowLeftRight
+                          className={`w-3.5 h-3.5 ${isFocused ? 'text-teal-text' : 'text-stone'}`}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <div className="text-xs text-stone leading-tight text-center">
+                        {aligned ? compatCopy.same : compatCopy.different}
                       </div>
                     </button>
                   );
@@ -993,7 +1000,7 @@ export function CompatibilityView({
                     onClick={() => setRangeFilter(key)}
                     className={`min-h-[44px] px-3.5 py-1.5 text-[13px] font-medium cursor-pointer rounded-md border transition-colors duration-150 ${
                       active
-                        ? 'bg-teal text-silver border-teal-text/50 font-semibold'
+                        ? 'yz-compat-chip--active text-silver border-teal-text/45 font-semibold'
                         : 'border-silver/12 bg-vellum/60 text-stone hover:text-silver hover:border-silver/25'
                     }`}
                   >
@@ -1044,12 +1051,12 @@ export function CompatibilityView({
                                 <span className="min-w-0 text-xs text-stone leading-snug truncate">{TYPES[code].title[lang]}</span>
                               </span>
                             </button>
-                            <span className="shrink-0 flex items-center justify-end gap-2 text-right whitespace-nowrap">
-                              <span className="text-[11px] sm:text-xs text-silver/75">
+                            <span className="shrink-0 flex flex-col items-end sm:flex-row sm:items-center sm:justify-end gap-0.5 sm:gap-2 text-right whitespace-nowrap">
+                              <span className="text-[11px] sm:text-xs text-silver/75 order-2 sm:order-1">
                                 {isSelf ? compatCopy.sameType : rowLevel.label[lang]}
                               </span>
                               <span
-                                className={`text-xs sm:text-sm font-semibold tabular-nums ${
+                                className={`text-xs sm:text-sm font-semibold tabular-nums order-1 sm:order-2 ${
                                   isMirrorPair ? 'text-[var(--color-mirror)]' : 'text-teal-text'
                                 }`}
                               >
@@ -1151,7 +1158,7 @@ export function CompatibilityView({
                               }}
                               aria-label={`${rowCode} with ${colCode}: ${pct}%`}
                               style={getMatrixCellStyle(pct, isSelected, isCrosshair)}
-                              className="w-full h-11 sm:h-9 flex items-center justify-center font-medium cursor-pointer hover:ring-1 hover:ring-silver/60 focus-visible:outline-2 focus-visible:outline-teal-text"
+                               className="w-11 h-11 sm:w-full sm:h-9 flex items-center justify-center font-medium cursor-pointer hover:ring-1 hover:ring-silver/60 focus-visible:outline-2 focus-visible:outline-teal-text"
                             >
                               {pct}
                             </button>

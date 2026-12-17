@@ -31,7 +31,7 @@ export function TopNav({ lang, route, hasResult, onNavigate, onOpenTestOrResult,
           <span className="yz-topbar__brand">YZ school of MBTI</span>
         </button>
 
-        <nav aria-label={copy.nav.primaryAria} className="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-start border-t border-ivory/10 md:border-t-0 pt-2 md:pt-0">
+        <nav aria-label={copy.nav.primaryAria} className="order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-start border-t border-silver/[0.07] md:border-t-0 pt-2 md:pt-0">
           {navItems.map((item, index) => (
             <button
               key={item.id}
@@ -45,14 +45,14 @@ export function TopNav({ lang, route, hasResult, onNavigate, onOpenTestOrResult,
           ))}
         </nav>
 
-        <div role="group" aria-label={copy.nav.languageAria} className="order-2 md:order-3 inline-flex items-center shrink-0">
+        <div role="group" aria-label={copy.nav.languageAria} className="yz-lang-switch order-2 md:order-3 inline-flex items-center gap-0.5 shrink-0">
           {(['en', 'id'] as const).map((code) => (
             <button
               key={code}
               type="button"
               aria-pressed={lang === code}
               onClick={() => onSetLang(code)}
-              className={`min-h-[40px] sm:min-h-[36px] min-w-[40px] sm:min-w-[36px] px-2 text-[10px] font-mono tracking-wider cursor-pointer ${lang === code ? 'bg-teal text-ivory font-medium' : 'text-stone hover:text-ivory'}`}
+              className={`yz-lang-switch__btn min-h-[44px] sm:min-h-[36px] min-w-[44px] sm:min-w-[36px] px-2 text-[10px] font-mono tracking-wider cursor-pointer border-b-2 border-transparent transition-colors duration-150 ${lang === code ? 'yz-lang-switch__btn--active text-ivory font-medium' : 'text-stone hover:text-ivory'}`}
             >
               {code.toUpperCase()}
             </button>

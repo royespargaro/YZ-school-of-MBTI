@@ -89,7 +89,7 @@ export function QuizView({
               onClick={() => canJump && onJumpToStep(sIdx)}
               aria-label={`${lang === 'id' ? 'Pertanyaan' : 'Question'} ${sIdx + 1}`}
               aria-current={isCurrent ? 'step' : undefined}
-              className={`min-h-[32px] flex items-center py-2 ${
+              className={`min-h-[44px] sm:min-h-[36px] flex items-center py-2 ${
                 canJump ? 'cursor-pointer' : 'cursor-default'
               }`}
             >
@@ -118,7 +118,7 @@ export function QuizView({
           type="button"
           aria-pressed={currentAnswer === valueForPosition(1)}
           onClick={() => onAnswer(qIndex, valueForPosition(1))}
-          className={`group relative w-full min-h-[108px] sm:min-h-[124px] px-4 sm:px-6 py-5 sm:py-7 rounded-md border text-center font-serif text-[clamp(1.35rem,3.6vw,2.1rem)] font-medium leading-tight transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text focus-visible:outline-offset-2 ${
+          className={`group relative w-full min-h-[96px] sm:min-h-[124px] px-4 sm:px-6 py-4 sm:py-7 rounded-md border text-center font-serif text-[clamp(1.2rem,4.6vw,2.1rem)] font-medium leading-tight transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text focus-visible:outline-offset-2 ${
             currentAnswer === valueForPosition(1)
               ? 'border-teal-text bg-teal/35 text-ivory'
               : 'border-ivory/15 bg-vellum text-ivory hover:border-teal-text/60 hover:bg-vellum-elevated'
@@ -183,7 +183,7 @@ export function QuizView({
           type="button"
           aria-pressed={currentAnswer === valueForPosition(5)}
           onClick={() => onAnswer(qIndex, valueForPosition(5))}
-          className={`group relative w-full min-h-[108px] sm:min-h-[124px] px-4 sm:px-6 py-5 sm:py-7 rounded-md border text-center font-serif text-[clamp(1.35rem,3.6vw,2.1rem)] font-medium leading-tight transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text focus-visible:outline-offset-2 ${
+          className={`group relative w-full min-h-[96px] sm:min-h-[124px] px-4 sm:px-6 py-4 sm:py-7 rounded-md border text-center font-serif text-[clamp(1.2rem,4.6vw,2.1rem)] font-medium leading-tight transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text focus-visible:outline-offset-2 ${
             currentAnswer === valueForPosition(5)
               ? 'border-teal-text bg-teal/35 text-ivory'
               : 'border-ivory/15 bg-vellum text-ivory hover:border-teal-text/60 hover:bg-vellum-elevated'

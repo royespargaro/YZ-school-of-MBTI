@@ -106,20 +106,20 @@ export function BrowseTypesView({
           e.preventDefault();
           onSelectType(code);
         }}
-        className={`yz-type-card group relative overflow-hidden p-5 sm:p-6 text-left border rounded-xl cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text focus-visible:outline-offset-2 ${
+        className={`yz-type-card group relative overflow-hidden p-4 sm:p-6 text-left border rounded-xl cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text focus-visible:outline-offset-2 ${
           isUserType
             ? 'yz-type-card--you border-teal-text/60 shadow-[0_18px_60px_-24px_color-mix(in_srgb,var(--color-teal-text)_55%,transparent)]'
             : 'border-[color-mix(in_srgb,var(--type-accent)_25%,transparent)] hover:border-[color-mix(in_srgb,var(--type-accent)_58%,transparent)]'
         }`}
       >
 
-        <div className="relative grid grid-cols-[104px_minmax(0,1fr)] sm:grid-cols-[132px_minmax(0,1fr)] xl:grid-cols-[148px_minmax(0,1fr)] items-center gap-4 sm:gap-6">
+        <div className="yz-type-card__layout relative grid grid-cols-[84px_minmax(0,1fr)] min-[440px]:grid-cols-[100px_minmax(0,1fr)] sm:grid-cols-[132px_minmax(0,1fr)] xl:grid-cols-[148px_minmax(0,1fr)] items-center gap-3.5 sm:gap-6">
           {/* Free-Floating Emblem */}
           <div className="relative flex items-center justify-center aspect-square w-full">
                 <MbtiEmblem
               code={code}
               strokeWidth={2.3}
-              className="relative w-24 h-24 sm:w-32 sm:h-32 xl:w-36 xl:h-36 text-[color-mix(in_srgb,var(--type-accent)_78%,var(--color-ivory))] transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+              className="relative w-20 h-20 min-[440px]:w-24 min-[440px]:h-24 sm:w-32 sm:h-32 xl:w-36 xl:h-36 text-[color-mix(in_srgb,var(--type-accent)_78%,var(--color-ivory))] transition-transform duration-500 ease-out group-hover:scale-[1.05]"
             />
           </div>
 
@@ -198,10 +198,10 @@ export function BrowseTypesView({
                 e.preventDefault();
                 onSelectGroupFilter('ALL');
               }}
-              className={`min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-amber-gold ${
+              className={`min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-teal-text ${
                 groupFilter === 'ALL'
-                  ? 'bg-amber-gold text-ink font-semibold'
-                  : 'text-stone hover:text-ivory'
+                  ? 'bg-teal text-silver font-semibold border border-silver/40'
+                  : 'text-stone hover:text-silver border border-transparent'
               }`}
             >
               {copy.browse.all}
@@ -219,10 +219,10 @@ export function BrowseTypesView({
                     e.preventDefault();
                     onSelectGroupFilter(groupId);
                   }}
-                  className={`min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-amber-gold ${
+                  className={`min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-teal-text ${
                     isActive
-                      ? 'bg-amber-gold text-ink font-semibold'
-                      : 'text-stone hover:text-ivory'
+                      ? 'bg-teal text-silver font-semibold border border-silver/40'
+                      : 'text-stone hover:text-silver border border-transparent'
                   }`}
                 >
                   {group.name[lang]}
@@ -243,14 +243,14 @@ export function BrowseTypesView({
               onChange={(e) => setQuery(e.target.value)}
               placeholder={copy.browse.searchPlaceholder}
               aria-label={copy.browse.searchPlaceholder}
-              className="w-full min-h-[44px] pl-10 pr-11 py-2 bg-vellum border border-ivory/15 rounded-lg text-[15px] text-ivory placeholder:text-stone/75 focus-visible:outline-2 focus-visible:outline-amber-gold"
+              className="w-full min-h-[44px] pl-10 pr-11 py-2 bg-vellum border border-silver/15 rounded-lg text-[15px] text-silver placeholder:text-stone/75 focus-visible:outline-2 focus-visible:outline-teal-text"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label={copy.browse.clearSearch}
-                className="absolute right-0 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-stone hover:text-ivory cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-gold"
+                className="absolute right-0 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-stone hover:text-silver cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -261,12 +261,12 @@ export function BrowseTypesView({
 
       {isSearching ? (
         searchMatches.length === 0 ? (
-          <div className="py-12 border-y border-ivory/12 text-center space-y-4">
+          <div className="py-12 border-y border-silver/12 text-center space-y-4">
             <p className="text-[15px] text-stone">{copy.browse.noMatches}</p>
             <button
               type="button"
               onClick={resetAll}
-              className="min-h-[44px] px-5 py-2 border border-ivory/15 rounded-md text-[13px] font-medium text-ivory hover:border-ivory/40 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-amber-gold"
+              className="min-h-[44px] px-5 py-2 border border-silver/15 rounded-md text-[13px] font-medium text-silver hover:border-silver/40 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-teal-text"
             >
               {copy.browse.resetFilters}
             </button>

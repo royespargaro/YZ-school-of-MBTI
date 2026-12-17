@@ -53,26 +53,12 @@ export function HomeView({
             <p className="yz-cover__lead">{copy.home.lead}</p>
             <div className="yz-cover__actions">
               <Button variant="primary" className="yz-primary-action" onClick={primaryAction}>
-                <span>{primaryLabel}</span><EditorialIcon name="external" size={16} />
+                <span>{primaryLabel}</span><EditorialIcon name="forward" size={16} />
               </Button>
               <button type="button" className="yz-text-action" onClick={onBrowseTypes}>
                 {copy.home.browse}<EditorialIcon name="external" size={16} />
               </button>
             </div>
-          </div>
-          <div className="yz-specimen" aria-label="Abstract cognitive instrument illustration">
-            <div className="yz-specimen__ring yz-specimen__ring--one" />
-            <div className="yz-specimen__ring yz-specimen__ring--two" />
-            <div className="yz-specimen__ring yz-specimen__ring--three" />
-            <div className="yz-specimen__axis yz-specimen__axis--h" />
-            <div className="yz-specimen__axis yz-specimen__axis--v" />
-            <div className="yz-specimen__cross yz-specimen__cross--a" />
-            <div className="yz-specimen__cross yz-specimen__cross--b" />
-            <div className="yz-specimen__core"><span>16</span><small>WAYS TO<br/>EXPLORE MIND</small></div>
-            <span className="yz-specimen__label yz-specimen__label--top">01 / PERCEPTION</span>
-            <span className="yz-specimen__label yz-specimen__label--right">02 / JUDGEMENT</span>
-            <span className="yz-specimen__label yz-specimen__label--bottom">03 / ATTITUDE</span>
-            <span className="yz-specimen__coordinate">FIG. 001 — A STUDY OF THE MIND</span>
           </div>
         </div>
         <div className="yz-cover__foot">
@@ -110,7 +96,7 @@ export function HomeView({
           <h2>{lang === 'en' ? <>The first step is<br/><em>paying attention.</em></> : copy.home.title}</h2>
         </div>
         <button type="button" className="yz-cta-circle" onClick={primaryAction} aria-label={primaryLabel}>
-          <EditorialIcon name="external" size={16} />
+          <EditorialIcon name="forward" size={16} />
         </button>
       </section>
 
