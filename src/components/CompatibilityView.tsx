@@ -474,13 +474,9 @@ export function CompatibilityView({
                 <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-stone">
                   Match index
                 </span>
-                <span
-                  className={`font-serif text-[clamp(2.5rem,8vw,4.5rem)] leading-[0.92] tracking-tight tabular-nums ${
-                    specialPairing ? 'text-[var(--color-mirror)]' : 'text-teal-text'
-                  }`}
-                >
-                  {scorePct}
-                  <span className="text-[0.5em] text-silver/85">%</span>
+                <span className="inline-flex items-baseline font-serif text-5xl sm:text-6xl font-semibold tracking-tight leading-[0.92] tabular-nums text-silver yz-match-score-glow">
+                  <span>{scorePct}</span>
+                  <span className="ml-0.5 text-2xl sm:text-3xl opacity-80">%</span>
                 </span>
               </div>
             </div>
