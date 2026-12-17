@@ -92,7 +92,7 @@ export function MbtiEmblem({
       strokeLinecap="round"
       strokeLinejoin="miter"
       aria-hidden="true"
-      className={className}
+      className={`yz-mbti-emblem ${className}`}
     >
       {shape.paths.map((d, idx) => (
         <path key={idx} d={d} />
