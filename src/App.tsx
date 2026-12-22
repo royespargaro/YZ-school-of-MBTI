@@ -178,6 +178,7 @@ export default function App() {
                 onResumeQuiz={handleOpenTestOrResult}
                 onSeeResult={() => navigate({ page: 'me' })}
                 onBrowseTypes={() => navigate({ page: 'types', group: 'ALL' })}
+                onSelectType={handleSelectType}
               />
             )}
 

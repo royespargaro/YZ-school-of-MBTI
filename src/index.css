@@ -3680,14 +3680,8 @@ body {
   -webkit-backdrop-filter: none !important;
 }
 .yz-editorial .yz-topbar::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  pointer-events: none;
-  background: linear-gradient(90deg, rgba(216, 224, 223, 0.14) 0%, rgba(216, 224, 223, 0.06) 52%, transparent 88%);
+  content: none;
+  display: none;
 }
 .yz-editorial .yz-topbar__brand,
 .yz-editorial .yz-topbar nav button {
@@ -4388,3 +4382,412 @@ body {
 .yz-editorial .yz-method .yz-inline-link:focus-visible::after {
   background: rgba(148, 217, 237, 0.8);
 }
+
+/* =========================================================
+   SINGLE-ROW HEADER + FULL-SCREEN MENU DRAWER
+   Minimal header: brand left, EN|ID + Menu button right.
+   ========================================================= */
+.yz-editorial .yz-topbar {
+  padding: 0.55rem 0 0.7rem !important;
+}
+.yz-editorial .yz-topbar > div.yz-topbar__row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.75rem !important;
+  min-height: 3.1rem !important;
+}
+.yz-editorial .yz-topbar__brand {
+  font-size: clamp(1.05rem, 2.2vw, 1.42rem) !important;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  color: #D8E0DF;
+  font-weight: 700;
+}
+.yz-editorial .yz-topbar__actions {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  flex-shrink: 0;
+}
+@media (min-width: 640px) {
+  .yz-editorial .yz-topbar__actions {
+    gap: 0.85rem !important;
+  }
+}
+
+.yz-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 999px !important;
+  border: 1px solid rgba(216, 224, 223, 0.22) !important;
+  background:
+    radial-gradient(ellipse 90% 120% at 86% 100%, rgba(148, 217, 237, 0.16), transparent 72%),
+    linear-gradient(142deg, #061318 0%, #0A2530 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(216, 224, 223, 0.14), 0 6px 20px rgba(0, 0, 0, 0.55) !important;
+  color: #D8E0DF !important;
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 220ms ease, box-shadow 220ms ease, transform 180ms ease !important;
+}
+@media (min-width: 640px) {
+  .yz-menu-trigger {
+    min-height: 38px;
+    padding: 0 1.05rem;
+    font-size: 0.8rem;
+  }
+}
+.yz-menu-trigger:hover,
+.yz-menu-trigger:focus-visible {
+  border-color: rgba(148, 217, 237, 0.52) !important;
+  background:
+    radial-gradient(ellipse 90% 120% at 86% 100%, rgba(148, 217, 237, 0.28), transparent 72%),
+    linear-gradient(142deg, #081C24 0%, #0D3A4A 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(148, 217, 237, 0.24), 0 8px 24px rgba(0, 0, 0, 0.72) !important;
+  outline: none;
+}
+.yz-menu-trigger--open {
+  border-color: rgba(148, 217, 237, 0.44) !important;
+  background:
+    radial-gradient(ellipse 90% 120% at 86% 100%, rgba(11, 106, 137, 0.26), transparent 72%),
+    rgba(6, 18, 24, 0.9) !important;
+}
+
+/* Full-screen overlay drawer (portaled to document.body) */
+.yz-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 68% 48% at 50% 48%, rgba(11, 106, 137, 0.24) 0%, rgba(11, 106, 137, 0.08) 42%, transparent 74%),
+    radial-gradient(ellipse 58% 44% at 88% 8%, rgba(148, 217, 237, 0.12) 0%, transparent 66%),
+    radial-gradient(ellipse 60% 46% at 12% 96%, rgba(11, 106, 137, 0.16) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(1, 5, 8, 0.94) 0%, rgba(0, 0, 0, 0.97) 52%, rgba(2, 11, 16, 0.96) 100%);
+  backdrop-filter: blur(26px) saturate(135%);
+  -webkit-backdrop-filter: blur(26px) saturate(135%);
+  box-shadow: inset 0 1px 0 rgba(216, 224, 223, 0.08), inset 0 -48px 120px rgba(0, 0, 0, 0.72);
+  color: #D8E0DF;
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  overflow-y: auto;
+}
+.yz-menu-overlay__inner {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 1rem clamp(1rem, 5vw, 5rem) calc(2rem + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.yz-menu-overlay__top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.1rem;
+  padding-bottom: 0.7rem;
+}
+.yz-menu-overlay__top::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(216, 224, 223, 0.14) 0%, rgba(148, 217, 237, 0.12) 50%, transparent 90%);
+}
+.yz-menu-overlay__top .yz-topbar__brand {
+  font-size: clamp(1.05rem, 2.2vw, 1.42rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: #D8E0DF;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+}
+.yz-menu-overlay .yz-lang-switch__btn {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: rgba(216, 224, 223, 0.58);
+}
+.yz-menu-overlay .yz-lang-switch__btn:hover {
+  color: #D8E0DF;
+}
+.yz-menu-overlay .yz-lang-switch__btn--active {
+  color: #D8E0DF;
+  border-bottom-color: #94D9ED;
+  background: linear-gradient(180deg, transparent 34%, rgba(11, 106, 137, 0.18) 100%);
+}
+.yz-menu-overlay__nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin: auto 0;
+  text-align: center;
+}
+.yz-menu-overlay__nav::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(76vw, 520px);
+  height: min(62vh, 420px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(11, 106, 137, 0.16) 0%, rgba(11, 106, 137, 0.04) 50%, transparent 72%);
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+}
+.yz-menu-overlay__link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0.25rem 1.15rem;
+  border: 0;
+  background: transparent;
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.04em;
+  color: rgba(216, 224, 223, 0.56);
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.85);
+  cursor: pointer;
+  transition: color 220ms ease, opacity 220ms ease, transform 240ms cubic-bezier(0.16, 1, 0.3, 1), text-shadow 220ms ease;
+}
+.yz-menu-overlay__link::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 4px;
+  height: 1px;
+  opacity: 0;
+  transform: scaleX(0.4);
+  background: linear-gradient(90deg, transparent, rgba(148, 217, 237, 0.85), transparent);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.yz-menu-overlay__nav:has(.yz-menu-overlay__link:hover) .yz-menu-overlay__link:not(:hover) {
+  opacity: 0.42;
+}
+.yz-menu-overlay__link:hover,
+.yz-menu-overlay__link:focus-visible {
+  color: #D8E0DF;
+  opacity: 1;
+  transform: translateY(-2px) scale(1.035);
+  text-shadow: 0 0 28px rgba(148, 217, 237, 0.32), 0 12px 32px rgba(0, 0, 0, 0.9);
+  outline: none;
+}
+.yz-menu-overlay__link:hover::after,
+.yz-menu-overlay__link:focus-visible::after,
+.yz-menu-overlay__link--active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.yz-menu-overlay__link--active {
+  color: #D8E0DF;
+  font-weight: 600;
+  text-shadow: 0 0 26px rgba(148, 217, 237, 0.28), 0 10px 28px rgba(0, 0, 0, 0.88);
+}
+.yz-menu-overlay__foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 1rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: rgba(216, 224, 223, 0.48);
+}
+.yz-menu-overlay__foot::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(82%, 420px);
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(216, 224, 223, 0.14), transparent);
+}
+.yz-menu-overlay__credit {
+  margin: 0;
+}
+
+@media (max-width: 1199px) {
+  .yz-menu-overlay__link {
+    font-size: 40px;
+    min-height: 52px;
+  }
+}
+
+@media (max-width: 809px) {
+  .yz-menu-overlay__link {
+    font-size: 32px;
+    min-height: 48px;
+  }
+}
+
+/* =========================================================
+   SEAMLESS MONOCHROME MBTI TICKER + CLICK RELIABILITY FIXES
+   Unboxed Mist Silver emblems & codes linking to #type-<code>,
+   positioned snugly below the header with zero click blockers.
+   ========================================================= */
+
+/* Keep header above page content so Menu and EN|ID are always clickable */
+.yz-editorial .yz-topbar {
+  position: relative;
+  z-index: 40 !important;
+}
+
+/* Prevent decorative pseudo-elements from ever intercepting pointer clicks */
+.yz-editorial .yz-topbar::after,
+.yz-editorial .yz-cover::before,
+.yz-editorial .yz-cover::after,
+.yz-editorial .yz-type-card::before,
+.yz-editorial .yz-type-card::after,
+.yz-editorial .yz-match-selector::after,
+.yz-editorial .yz-match-result::after,
+.yz-editorial .yz-institute-cta::after,
+.yz-editorial .yz-result-plate::before,
+.yz-editorial .yz-type-plate::before,
+.yz-editorial .yz-home-art__orbit--outer::before,
+.yz-editorial .yz-home-art__orbit--outer::after,
+.yz-editorial .yz-engraved-plate,
+.yz-editorial .yz-engraved-plate * {
+  pointer-events: none !important;
+}
+
+/* Stop active shrink-shift that can drop clicks when pressing near edges or moving items */
+.yz-editorial [data-editorial-page] button:active,
+.yz-editorial [data-editorial-page] a:active {
+  transform: none !important;
+}
+
+/* Tighten vertical gap between top header and Home cover/ticker */
+.yz-editorial [data-editorial-page="home"] {
+  padding-top: 0.75rem !important;
+}
+.yz-editorial .yz-cover {
+  padding-top: 0 !important;
+}
+.yz-editorial .yz-cover__body {
+  padding-top: clamp(1.1rem, 3vw, 2rem) !important;
+  padding-bottom: clamp(1.35rem, 3.5vw, 2.25rem) !important;
+}
+
+/* Seamless, unboxed monochrome horizontal marquee strip */
+.yz-editorial .yz-ticker {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-top: 0;
+  border-bottom: 0;
+  background: transparent;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+.yz-editorial .yz-ticker__marquee {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+.yz-editorial .yz-ticker__track {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding-right: 1.75rem;
+  flex-shrink: 0;
+}
+.yz-editorial .yz-ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgba(216, 224, 223, 0.72) !important;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+.yz-editorial .yz-ticker__item:hover,
+.yz-editorial .yz-ticker__item:focus-visible {
+  color: #D8E0DF !important;
+  outline: none;
+}
+.yz-editorial .yz-ticker__item:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.yz-editorial .yz-ticker__emblem {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: currentColor;
+}
+.yz-editorial .yz-ticker__code {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: currentColor;
+}
+
+@media (max-width: 767px) {
+  .yz-editorial [data-editorial-page="home"] {
+    padding-top: 0.35rem !important;
+  }
+  .yz-editorial .yz-cover__body {
+    padding-top: 1rem !important;
+  }
+  .yz-editorial .yz-ticker {
+    height: 44px;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  }
+  .yz-editorial .yz-ticker__track {
+    gap: 1.35rem;
+    padding-right: 1.35rem;
+  }
+}
+
+
+

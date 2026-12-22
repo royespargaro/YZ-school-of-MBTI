@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
-import { Lang, UI_COPY } from '../data/mbtiData';
+import { Lang, MbtiCode, UI_COPY } from '../data/mbtiData';
 import { EditorialIcon } from './shared/EditorialIcon';
+import { MbtiTicker } from './MbtiTicker';
 import { Button } from './ui';
 
 interface HomeViewProps {
@@ -14,11 +15,12 @@ interface HomeViewProps {
   onResumeQuiz: () => void;
   onSeeResult: () => void;
   onBrowseTypes: () => void;
+  onSelectType: (code: MbtiCode) => void;
 }
 
 export function HomeView({
   lang, hasResult, hasProgress, answeredCount, totalPlanned,
-  onStartQuiz, onResumeQuiz, onSeeResult, onBrowseTypes,
+  onStartQuiz, onResumeQuiz, onSeeResult, onBrowseTypes, onSelectType,
 }: HomeViewProps) {
   const copy = UI_COPY[lang];
   const [emailCopied, setEmailCopied] = useState(false);
@@ -41,12 +43,9 @@ export function HomeView({
   return (
     <div className="yz-institute-home">
       <section className="yz-cover">
-        <div className="yz-cover__meta">
-          <span>A STUDY OF HOW WE THINK</span>
-        </div>
+        <MbtiTicker lang={lang} onSelectType={onSelectType} />
         <div className="yz-cover__body">
           <div className="yz-cover__copy min-w-0">
-            <p className="yz-kicker"><span className="yz-kicker__dot" /> {copy.home.eyebrow}</p>
             <h1 tabIndex={-1}>
               {lang === 'en' ? <>Understand<br /><em>how you think.</em></> : copy.home.title}
             </h1>
