@@ -131,7 +131,7 @@ export function TopNav({
           initial={{ opacity: 0, pointerEvents: 'auto' }}
           animate={{ opacity: 1, pointerEvents: 'auto' }}
           exit={{ opacity: 0, pointerEvents: 'none' }}
-          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.16, ease: 'easeOut' }}
           className="yz-menu-overlay no-print"
         >
           <div className="yz-menu-overlay__inner">
@@ -161,24 +161,16 @@ export function TopNav({
             </div>
 
             <nav aria-label={copy.nav.primaryAria} className="yz-menu-overlay__nav">
-              {navItems.map((item, idx) => (
-                <motion.button
+              {navItems.map((item) => (
+                <button
                   key={item.id}
                   type="button"
                   aria-current={item.active ? 'page' : undefined}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 8 }}
-                  transition={{
-                    duration: 0.28,
-                    delay: 0.03 * idx,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
                   onClick={() => handleItemClick(item.onClick)}
                   className={`yz-menu-overlay__link ${item.active ? 'yz-menu-overlay__link--active' : ''}`}
                 >
                   {item.label}
-                </motion.button>
+                </button>
               ))}
             </nav>
 
