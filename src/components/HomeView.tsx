@@ -42,38 +42,40 @@ export function HomeView({
 
   return (
     <div className="yz-institute-home">
-      <section className="yz-cover">
-        <MbtiTicker lang={lang} onSelectType={onSelectType} />
-        <div className="yz-cover__body">
-          <div className="yz-cover__copy min-w-0">
-            <h1 tabIndex={-1}>
-              {lang === 'en' ? <>Understand<br /><em>how you think.</em></> : copy.home.title}
-            </h1>
-            <p className="yz-cover__lead">{copy.home.lead}</p>
-            <div className="yz-cover__actions">
-              <Button variant="primary" className="yz-primary-action" onClick={primaryAction}>
-                <span>{primaryLabel}</span><EditorialIcon name="forward" size={16} />
-              </Button>
-              <button type="button" className="yz-text-action" onClick={onBrowseTypes}>
-                {copy.home.browse}<EditorialIcon name="external" size={16} />
-              </button>
+      <div className="yz-hero-stack">
+        <section className="yz-cover">
+          <MbtiTicker lang={lang} onSelectType={onSelectType} />
+          <div className="yz-cover__body">
+            <div className="yz-cover__copy min-w-0">
+              <h1 tabIndex={-1}>
+                {lang === 'en' ? <>Understand<br /><em>how you think.</em></> : copy.home.title}
+              </h1>
+              <p className="yz-cover__lead">{copy.home.lead}</p>
+              <div className="yz-cover__actions">
+                <Button variant="primary" className="yz-primary-action" onClick={primaryAction}>
+                  <span>{primaryLabel}</span><EditorialIcon name="forward" size={16} />
+                </Button>
+                <button type="button" className="yz-text-action" onClick={onBrowseTypes}>
+                  {copy.home.browse}<EditorialIcon name="external" size={16} />
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="yz-cover__foot">
-          <span>A PERSONAL EXPLORATION OF COGNITIVE PREFERENCES</span>
-          <EditorialIcon name="axis" size={14} />
-        </div>
-      </section>
+          <div className="yz-cover__foot">
+            <span>A PERSONAL EXPLORATION OF COGNITIVE PREFERENCES</span>
+            <EditorialIcon name="axis" size={14} />
+          </div>
+        </section>
 
-      <section className="yz-principles" aria-label={copy.home.benefitsAria}>
-        {copy.home.benefits.map((benefit, index) => (
-          <article className="yz-principle" key={benefit}>
-            <span className="yz-principle__index">0{index + 1}</span>
-            <p>{benefit}</p>
-          </article>
-        ))}
-      </section>
+        <section className="yz-principles" aria-label={copy.home.benefitsAria}>
+          {copy.home.benefits.map((benefit, index) => (
+            <article className="yz-principle" key={benefit}>
+              <span className="yz-principle__index">0{index + 1}</span>
+              <p>{benefit}</p>
+            </article>
+          ))}
+        </section>
+      </div>
 
       <section className="yz-method">
         <div className="yz-section-index"><span>THE APPROACH</span><span>01 — 03</span></div>

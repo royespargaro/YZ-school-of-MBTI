@@ -106,7 +106,7 @@ export function MePage({
   };
 
   return (
-    <article className="space-y-14 sm:space-y-16 pb-8">
+    <article className="space-y-9 sm:space-y-14 pb-8">
       {/* Hero Result Strip */}
       <header
         data-mbti={code}

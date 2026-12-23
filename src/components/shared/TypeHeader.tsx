@@ -33,7 +33,7 @@ export function TypeHeader({ lang, code, onSelectTemperamentGroup }: TypeHeaderP
   return (
     <header
       data-mbti={code}
-      className="yz-type-plate relative overflow-hidden border border-[color-mix(in_srgb,var(--type-accent)_32%,transparent)] bg-transparent px-4 sm:px-7 py-7 sm:py-10 md:py-12"
+      className="yz-type-plate relative overflow-hidden border border-[color-mix(in_srgb,var(--type-accent)_32%,transparent)] bg-transparent px-4 sm:px-7 py-5 sm:py-9 md:py-11"
     >
       <div className="yz-type-plate__index"><span>THE TYPE ARCHIVE</span><span>{numeral} / 16</span></div>
       <div className="relative grid grid-cols-[84px_minmax(0,1fr)] sm:grid-cols-[156px_minmax(0,1fr)] md:grid-cols-[188px_minmax(0,1fr)] gap-x-4 gap-y-4 sm:gap-x-9 sm:gap-y-3 items-center text-left">

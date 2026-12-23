@@ -31,7 +31,7 @@
     --color-type-isfj: #D8E0DF;
     --color-type-estj: #D8E0DF;
     --color-type-esfj: #D8E0DF;
-    --color-type-istp: #0B6A89;
+    --color-type-istp: #D8E0DF;
     --color-type-isfp: #D8E0DF;
     --color-type-estp: #D8E0DF;
     --color-type-esfp: #D8E0DF;
@@ -3343,7 +3343,7 @@
   --color-type-isfj: #D8E0DF;
   --color-type-estj: #D8E0DF;
   --color-type-esfj: #D8E0DF;
-  --color-type-istp: #0B6A89;
+  --color-type-istp: #D8E0DF;
   --color-type-isfp: #D8E0DF;
   --color-type-estp: #D8E0DF;
   --color-type-esfp: #D8E0DF;
@@ -3360,7 +3360,7 @@
 .yz-editorial [data-mbti='ISFJ'] { --type-accent: #D8E0DF !important; }
 .yz-editorial [data-mbti='ESTJ'] { --type-accent: #D8E0DF !important; }
 .yz-editorial [data-mbti='ESFJ'] { --type-accent: #D8E0DF !important; }
-.yz-editorial [data-mbti='ISTP'] { --type-accent: #0B6A89 !important; }
+.yz-editorial [data-mbti='ISTP'] { --type-accent: #D8E0DF !important; }
 .yz-editorial [data-mbti='ISFP'] { --type-accent: #D8E0DF !important; }
 .yz-editorial [data-mbti='ESTP'] { --type-accent: #D8E0DF !important; }
 .yz-editorial [data-mbti='ESFP'] { --type-accent: #D8E0DF !important; }
@@ -4475,19 +4475,30 @@ body {
   color: #D8E0DF;
   font-family: "Manrope", system-ui, -apple-system, sans-serif;
   overflow-y: auto;
-  will-change: opacity;
 }
 .yz-menu-overlay__inner {
   position: relative;
   width: 100%;
-  max-width: 1440px;
+  max-width: 72rem;
   min-height: 100%;
   margin: 0 auto;
-  padding: 1rem clamp(1rem, 5vw, 5rem) calc(2rem + env(safe-area-inset-bottom));
+  padding: 1rem 1.25rem calc(2rem + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 1.5rem;
+}
+@media (min-width: 640px) {
+  .yz-menu-overlay__inner {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .yz-menu-overlay__inner {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
 }
 .yz-menu-overlay__top {
   position: relative;
@@ -4873,6 +4884,49 @@ body {
   }
 }
 
+/* Unified hero + principles stack: removes dead space between Explore the 16 types and benefits */
+.yz-editorial .yz-hero-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.yz-editorial .yz-hero-stack .yz-cover {
+  padding-bottom: 0 !important;
+}
+.yz-editorial .yz-hero-stack .yz-cover__body {
+  padding-bottom: clamp(1.1rem, 2.6vh, 1.75rem) !important;
+}
+.yz-editorial .yz-hero-stack .yz-cover__foot {
+  padding: 0.7rem 0 !important;
+  border-top: 1px solid rgba(216, 224, 223, 0.08);
+}
+.yz-editorial .yz-hero-stack .yz-principles {
+  margin-top: 0 !important;
+}
+.yz-editorial .yz-hero-stack .yz-principle {
+  min-height: 0 !important;
+  padding: 1.05rem 1.4rem 1.05rem 0 !important;
+  gap: 0.75rem !important;
+}
+.yz-editorial .yz-hero-stack .yz-principle + .yz-principle {
+  padding-left: 1.4rem !important;
+}
+
+@media (max-width: 767px) {
+  .yz-editorial .yz-hero-stack .yz-cover__body {
+    padding: 0.9rem 0 1.05rem !important;
+  }
+  .yz-editorial .yz-hero-stack .yz-cover__foot {
+    padding: 0.65rem 0 !important;
+  }
+  .yz-editorial .yz-hero-stack .yz-principle {
+    padding: 0.78rem 0 !important;
+  }
+  .yz-editorial .yz-hero-stack .yz-principle + .yz-principle {
+    padding-left: 0 !important;
+  }
+}
+
 @media (max-width: 439px) {
   .yz-editorial .yz-cover__actions {
     flex-direction: column;
@@ -4882,4 +4936,14 @@ body {
     justify-content: flex-start !important;
     min-height: 40px;
   }
+}
+
+/* Mobile-first baseline polish: no accidental horizontal scroll, crisp taps */
+html,
+body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+.yz-editorial [data-editorial-page] {
+  min-width: 0;
 }

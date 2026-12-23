@@ -23,7 +23,7 @@ export function FunctionsView({ lang, highlightedFn, onSelectType }: FunctionsVi
   const copy = UI_COPY[lang];
 
   return (
-    <section className="space-y-14 sm:space-y-16">
+    <section className="space-y-9 sm:space-y-14">
       <header className="relative pb-6 space-y-2">
         <div
           aria-hidden="true"
@@ -122,7 +122,7 @@ export function FunctionsView({ lang, highlightedFn, onSelectType }: FunctionsVi
                     <div
                       key={fnCode}
                       id={`learn-${fnCode.toLowerCase()}`}
-                      className={`scroll-mt-20 p-5 sm:p-6 rounded-md border flex flex-col justify-between gap-4 transition-colors duration-150 ${
+                      className={`scroll-mt-20 p-4 sm:p-6 rounded-md border flex flex-col justify-between gap-4 transition-colors duration-150 ${
                         isHighlighted
                           ? 'border-teal-text/65 bg-teal/20'
                           : 'border-ivory/12 bg-vellum'
@@ -173,7 +173,7 @@ export function FunctionsView({ lang, highlightedFn, onSelectType }: FunctionsVi
                         </p>
                       </div>
 
-                      <div className="pt-3 border-t border-ivory/10 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-stone">
+                      <div className="pt-3 border-t border-ivory/10 flex flex-col sm:flex-row sm:flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-stone">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                           <span>{copy.functions.domIn}:</span>
                           {domTypes.map((typeCode) => (

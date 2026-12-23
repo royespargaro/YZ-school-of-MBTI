@@ -65,7 +65,7 @@ export function TypePage({
   };
 
   return (
-    <article className="space-y-10">
+    <article className="space-y-7 sm:space-y-10">
       <TypeHeader
         lang={lang}
         code={code}

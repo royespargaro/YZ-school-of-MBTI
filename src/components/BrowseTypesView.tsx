@@ -174,7 +174,7 @@ export function BrowseTypesView({
   };
 
   return (
-    <section className="space-y-14 sm:space-y-16">
+    <section className="space-y-8 sm:space-y-14">
       <header className="relative pb-2 space-y-2">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h1 tabIndex={-1} className="text-[10px] sm:text-[11px] uppercase tracking-[.2em] text-stone/75 focus:outline-none">THE TYPE ARCHIVE / 16</h1>
@@ -198,7 +198,7 @@ export function BrowseTypesView({
                 e.preventDefault();
                 onSelectGroupFilter('ALL');
               }}
-              className={`min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-teal-text ${
+              className={`col-span-2 sm:col-span-1 min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 text-[13px] font-medium whitespace-nowrap cursor-pointer rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-teal-text ${
                 groupFilter === 'ALL'
                   ? 'bg-teal text-silver font-semibold border border-silver/40'
                   : 'text-stone hover:text-silver border border-transparent'

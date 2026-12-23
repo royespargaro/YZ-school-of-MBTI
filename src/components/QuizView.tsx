@@ -61,7 +61,7 @@ export function QuizView({
   const maxReachableStep = plan.reduce((acc, idx, sIdx) => (answers[idx] > 0 ? sIdx + 1 : acc), 0);
 
   return (
-    <section className="max-w-2xl mx-auto py-4 sm:py-8">
+    <section className="max-w-2xl mx-auto py-2 sm:py-7">
       <div className="flex items-center justify-between gap-4 text-xs tracking-[0.2em] uppercase text-stone">
         <span className="tabular-nums">
           {String(stepIndex + 1).padStart(2, '0')} / {String(plan.length).padStart(2, '0')}
@@ -73,7 +73,7 @@ export function QuizView({
 
       {/* Interactive segmented step rail */}
       <div
-        className="mt-2 mb-5 grid gap-1"
+        className="mt-1.5 mb-4 grid gap-[3px] sm:gap-1"
         style={{ gridTemplateColumns: `repeat(${plan.length}, minmax(0, 1fr))` }}
       >
         {plan.map((planQIdx, sIdx) => {
@@ -118,7 +118,7 @@ export function QuizView({
           type="button"
           aria-pressed={currentAnswer === valueForPosition(1)}
           onClick={() => onAnswer(qIndex, valueForPosition(1))}
-          className={`group relative w-full min-h-[96px] sm:min-h-[124px] px-4 sm:px-6 py-4 sm:py-7 rounded-md border text-center font-serif text-[clamp(1.2rem,4.6vw,2.1rem)] font-medium leading-tight transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text focus-visible:outline-offset-2 ${
+          className={`group relative w-full min-h-[88px] sm:min-h-[120px] px-4 sm:px-6 py-4 sm:py-7 rounded-md border text-center font-serif text-[clamp(1.15rem,4.6vw,2rem)] font-medium leading-tight transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text focus-visible:outline-offset-2 ${
             currentAnswer === valueForPosition(1)
               ? 'border-teal-text bg-teal/35 text-ivory'
               : 'border-ivory/15 bg-vellum text-ivory hover:border-teal-text/60 hover:bg-vellum-elevated'
@@ -183,7 +183,7 @@ export function QuizView({
           type="button"
           aria-pressed={currentAnswer === valueForPosition(5)}
           onClick={() => onAnswer(qIndex, valueForPosition(5))}
-          className={`group relative w-full min-h-[96px] sm:min-h-[124px] px-4 sm:px-6 py-4 sm:py-7 rounded-md border text-center font-serif text-[clamp(1.2rem,4.6vw,2.1rem)] font-medium leading-tight transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text focus-visible:outline-offset-2 ${
+          className={`group relative w-full min-h-[88px] sm:min-h-[120px] px-4 sm:px-6 py-4 sm:py-7 rounded-md border text-center font-serif text-[clamp(1.15rem,4.6vw,2rem)] font-medium leading-tight transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-text focus-visible:outline-offset-2 ${
             currentAnswer === valueForPosition(5)
               ? 'border-teal-text bg-teal/35 text-ivory'
               : 'border-ivory/15 bg-vellum text-ivory hover:border-teal-text/60 hover:bg-vellum-elevated'
