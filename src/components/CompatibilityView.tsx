@@ -151,36 +151,36 @@ export function CompatibilityView({
 
     if (typeA === typeB) {
       return lang === 'id'
-        ? `Keempat fungsi berada di posisi yang persis sama (${stackA.join(' → ')}). Awalnya terasa sangat nyambung, tetapi kekuatan serta titik buta Inferior ${stackA[3]} yang identik membuat penyeimbang alami lebih sedikit—itu sebabnya tipe identik bernilai 76%, bukan 100%.`
+        ? `Keempat fungsinya ada di posisi yang sama persis (${stackA.join(' → ')}). Awalnya emang langsung klik, tapi kebiasaan dan titik rawan stres Inferior ${stackA[3]}-nya juga sama persis—makanya skornya 76%, bukan 100%.`
         : `All 4 functions sit in the exact same stack order (${stackA.join(' → ')}). That brings quick recognition, yet identical habits and the same Inferior ${stackA[3]} blind spot leave less counterweight under stress—why identical types score 76% rather than 100%.`;
     }
 
     if (alignedMirrorCount === 4) {
       return lang === 'id'
-        ? `Keempat posisi fungsi saling mencerminkan secara sejajar (${mirrorPairs.join(', ')}) dengan ${sharedLetters.length}/4 huruf yang sama. Setiap pihak memimpin dengan arah berlawanan di ranah yang sepadan—memaksimalkan saling melengkapi tanpa menumpuk titik buta yang sama.`
+        ? `Keempat posisi fungsinya saling cermin sejajar (${mirrorPairs.join(', ')}) dengan ${sharedLetters.length}/4 huruf sama. Yang satu condong ke dalam, yang satu ke luar di bidang yang sama—jadi beneran saling nutupin kelemahan.`
         : `All 4 stack positions mirror each other side by side (${mirrorPairs.join(', ')}) alongside ${sharedLetters.length}/4 shared letters. Each partner brings the opposite orientation at matching priorities, maximizing balance without duplicating blind spots.`;
     }
 
     if (mirrorPairs.length === 4 && alignedMirrorCount === 0) {
       return lang === 'id'
-        ? `Keempat keluarga fungsi saling mencerminkan lintas posisi (${mirrorPairs.join(', ')}) disertai ${sharedLetters.length}/4 huruf yang sama. Hubungan tetap saling menyeimbangkan secara alami, meski posisi Dominan dan Pendukungnya bergeser.`
+        ? `Keempat keluarga fungsinya saling cermin meski posisinya geser (${mirrorPairs.join(', ')}), plus ${sharedLetters.length}/4 huruf sama. Tetap saling menyeimbangkan dengan enak, cuma urutan prioritasnya agak beda.`
         : `All 4 cognitive families mirror across shifted positions (${mirrorPairs.join(', ')}) alongside ${sharedLetters.length}/4 shared letters—creating strong mutual balance with slightly different priority pacing.`;
     }
 
     if (sameSlotShared.length > 0 && mirrorPairs.length > 0) {
       return lang === 'id'
-        ? `Kalian berbagi ${sameSlotShared.join(', ')} di posisi yang sama—cepat terasa akrab namun berisiko berbagi titik buta serupa—sementara ${mirrorPairs.join(', ')} saling mencerminkan di ranah lainnya.`
+        ? `Kalian punya ${sameSlotShared.join(', ')} di posisi yang sama—cepet terasa akrab tapi kelemahannya juga mirip—sementara ${mirrorPairs.join(', ')} saling cermin di sisi lainnya.`
         : `Both types share ${sameSlotShared.join(', ')} in the exact same position—bringing quick familiarity alongside similar blind spots—while ${mirrorPairs.join(', ')} mirror across the remaining axes.`;
     }
 
     if (sharedFunctions.length === 4 && sameSlotShared.length === 0) {
       return lang === 'id'
-        ? `Kedua tipe memakai 4 fungsi yang sama (${sharedFunctions.join(', ')}) dalam urutan berbeda dengan 0/4 fungsi cermin—bahasa berpikir terasa akrab, tetapi urutan prioritasnya bertolak belakang.`
+        ? `Dua tipe ini pakai 4 fungsi yang sama (${sharedFunctions.join(', ')}) tapi urutannya beda dan 0/4 fungsi cermin—caranya terasa akrab, cuma prioritas utamanya kebalik.`
         : `Both types use the exact same 4 functions (${sharedFunctions.join(', ')}) in reordered slots with 0/4 mirror axes—familiar tools arranged in contrasting priorities.`;
     }
 
     return lang === 'id'
-      ? `Berbagi ${sharedLetters.length}/4 huruf, ${sharedFunctions.length}/4 fungsi kognitif (${sharedFunctions.join(', ') || compatCopy.noneLabel.toLowerCase()}), dan ${mirrorPairs.length}/4 fungsi cermin pada posisi yang bergeser—membutuhkan komunikasi sadar untuk menjembatani perbedaan prioritas.`
+      ? `Sama di ${sharedLetters.length}/4 huruf, ${sharedFunctions.length}/4 fungsi (${sharedFunctions.join(', ') || compatCopy.noneLabel.toLowerCase()}), dan ${mirrorPairs.length}/4 fungsi cermin dengan posisi beda—perlu sering ngobrol biar nggak salah paham soal prioritas.`
       : `Shares ${sharedLetters.length}/4 letters, ${sharedFunctions.length}/4 cognitive functions (${sharedFunctions.join(', ') || 'none'}), and ${mirrorPairs.length}/4 mirror axes across shifted stack positions—rewarding conscious translation between priorities.`;
   }, [typeA, typeB, stackA, stackMetrics, sharedLetters.length, lang, compatCopy.noneLabel]);
 

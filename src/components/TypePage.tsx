@@ -8,7 +8,7 @@ import {
   UI_COPY,
 } from '../data/mbtiData';
 import { TypeTab } from '../hooks/useHashRoute';
-import { shareOrDownloadTypeCard } from '../utils/exportCard';
+import { ShareCardModal } from './ShareCardModal';
 import { TypeHeader } from './shared/TypeHeader';
 import { Button, TabOption, Tabs } from './ui';
 import { TypeOverviewTab } from './TypeOverviewTab';
@@ -41,6 +41,7 @@ export function TypePage({
 }: TypePageProps) {
   const copy = UI_COPY[lang];
   const [statusMsg, setStatusMsg] = useState<string>('');
+  const [shareOpen, setShareOpen] = useState<boolean>(false);
 
   const tabs: readonly TabOption<TypeTab>[] = [
     { id: 'overview', label: copy.profile.tabOverview },
@@ -59,9 +60,8 @@ export function TypePage({
     }
   };
 
-  const handleShareCard = async () => {
-    const outcome = await shareOrDownloadTypeCard(code, lang);
-    setStatusMsg(outcome === 'shared' ? copy.profile.cardShared : copy.profile.cardDownloaded);
+  const handleShareCard = () => {
+    setShareOpen(true);
   };
 
   return (
@@ -134,6 +134,13 @@ export function TypePage({
           )}
         </p>
       </footer>
+
+      <ShareCardModal
+        open={shareOpen}
+        onClose={() => setShareOpen(false)}
+        code={code}
+        lang={lang}
+      />
     </article>
   );
 }

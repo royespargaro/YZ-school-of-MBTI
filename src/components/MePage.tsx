@@ -20,7 +20,7 @@ import {
   getLeanLevel,
   PairScore,
 } from '../utils/scoring';
-import { shareOrDownloadTypeCard } from '../utils/exportCard';
+import { ShareCardModal } from './ShareCardModal';
 import { MbtiEmblem } from './MbtiEmblem';
 import { EditorialIcon } from './shared/EditorialIcon';
 import { LetterStrip } from './shared/LetterStrip';
@@ -58,6 +58,7 @@ export function MePage({
   const topMatches = getRankedMatches(code).slice(0, 3);
 
   const [statusMsg, setStatusMsg] = useState<string>('');
+  const [shareOpen, setShareOpen] = useState<boolean>(false);
   const [confirmingRetake, setConfirmingRetake] = useState<boolean>(false);
   const retakeTimerRef = useRef<number | null>(null);
 
@@ -79,9 +80,8 @@ export function MePage({
     }
   };
 
-  const handleShareCard = async () => {
-    const outcome = await shareOrDownloadTypeCard(code, lang, scores);
-    setStatusMsg(outcome === 'shared' ? copy.profile.cardShared : copy.profile.cardDownloaded);
+  const handleShareCard = () => {
+    setShareOpen(true);
   };
 
   const handleRetakeClick = () => {
@@ -381,6 +381,14 @@ export function MePage({
           )}
         </div>
       </div>
+
+      <ShareCardModal
+        open={shareOpen}
+        onClose={() => setShareOpen(false)}
+        code={code}
+        lang={lang}
+        scores={scores}
+      />
     </article>
   );
 }
